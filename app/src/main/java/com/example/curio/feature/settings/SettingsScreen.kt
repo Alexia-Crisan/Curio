@@ -47,6 +47,7 @@ import com.example.curio.R
 import com.example.curio.domain.DailyMode
 import com.example.curio.feature.onboarding.modeDescription
 import com.example.curio.feature.onboarding.modeLabel
+import com.example.curio.hardware.LightSensor
 import com.example.curio.hardware.VibrationMotor
 import com.example.curio.ui.theme.Spacing
 import com.example.curio.ui.theme.curioCardBorder
@@ -64,6 +65,8 @@ fun SettingsScreen(
     onHapticsToggle: (Boolean) -> Unit,
     tiltEnabled: Boolean = true,
     onTiltToggle: (Boolean) -> Unit = {},
+    autoLightEnabled: Boolean = false,
+    onAutoLightToggle: (Boolean) -> Unit = {},
     darkMode: String = "SYSTEM",
     onDarkModeChange: (String) -> Unit = {},
 ) {
@@ -80,6 +83,11 @@ fun SettingsScreen(
             }
             snackbar.showSnackbar(text)
         }
+    }
+
+    val context = LocalContext.current
+    val hasLightSensor = remember {
+        LightSensor(context).isAvailable
     }
 
     Scaffold(snackbarHost = { SnackbarHost(snackbar) }) { padding ->
@@ -130,24 +138,45 @@ fun SettingsScreen(
                         }
                         Switch(checked = hapticsEnabled, onCheckedChange = onHapticsToggle)
                     }
+
+                    if (hasLightSensor) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(stringResource(R.string.settings_auto_light_title), style = MaterialTheme.typography.titleMedium)
+                                Text(stringResource(R.string.settings_auto_light_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            Switch(checked = autoLightEnabled, onCheckedChange = onAutoLightToggle)
+                        }
+                    }
                 }
             }
 
             Text(stringResource(R.string.settings_appearance), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-            val modes = listOf("SYSTEM", "LIGHT", "DARK")
-            val labels = listOf<Int>(R.string.appearance_system, R.string.appearance_light, R.string.appearance_dark)
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                modes.forEachIndexed { i, mode ->
-                    SegmentedButton(
-                        selected = darkMode == mode,
-                        onClick = { onDarkModeChange(mode) },
-                        shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-                    ) { Text(stringResource(labels[i])) }
+            if (autoLightEnabled) {
+                Text(
+                    stringResource(R.string.settings_appearance_auto),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                val modes = listOf("SYSTEM", "LIGHT", "DARK")
+                val labels = listOf<Int>(R.string.appearance_system, R.string.appearance_light, R.string.appearance_dark)
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    modes.forEachIndexed { i, mode ->
+                        SegmentedButton(
+                            selected = darkMode == mode,
+                            onClick = { onDarkModeChange(mode) },
+                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
+                        ) { Text(stringResource(labels[i])) }
+                    }
                 }
             }
 
             Text(stringResource(R.string.settings_sensors), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-            val context = LocalContext.current
             val hasAccelerometer = remember {
                 (context.getSystemService(Context.SENSOR_SERVICE) as SensorManager)
                     .getDefaultSensor(Sensor.TYPE_ACCELEROMETER) != null
@@ -182,6 +211,12 @@ fun SettingsScreen(
                         headlineContent = { Text(stringResource(R.string.sensor_vibration)) },
                         supportingContent = {
                             Text(stringResource(if (hasVibration) R.string.sensor_vibration_use else R.string.sensor_missing))
+                        },
+                    )
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.sensor_light)) },
+                        supportingContent = {
+                            Text(stringResource(if (hasLightSensor) R.string.sensor_light_use else R.string.sensor_missing))
                         },
                     )
                 }

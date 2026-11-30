@@ -90,6 +90,9 @@
     <string name="appearance_system">Sistem</string>
     <string name="appearance_light">Luminos</string>
     <string name="appearance_dark">Întunecat</string>
+    <string name="settings_auto_light_title">Temă după lumină</string>
+    <string name="settings_auto_light_desc">Senzorul de lumină alege tema luminoasă sau întunecată</string>
+    <string name="settings_appearance_auto">Tema urmează lumina din cameră</string>
     <string name="settings_shake_title">Scutură pentru a descoperi</string>
     <string name="settings_shake_desc">Scutură telefonul pentru un card bonus</string>
     <string name="settings_tilt_title">Înclină cardurile</string>
@@ -105,6 +108,8 @@
     <string name="sensor_gyroscope_use">Înclină cardul pentru un detaliu ascuns</string>
     <string name="sensor_vibration">Motor de vibrații</string>
     <string name="sensor_vibration_use">Actuator: un puls la bonus, alt tipar la ziua completă</string>
+    <string name="sensor_light">Senzor de lumină</string>
+    <string name="sensor_light_use">Alege tema luminoasă sau întunecată după lumina din cameră</string>
     <string name="sensor_missing">Indisponibil pe acest telefon</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_mode">Modul zilnic</string>

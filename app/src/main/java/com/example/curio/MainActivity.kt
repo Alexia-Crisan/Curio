@@ -1,20 +1,25 @@
 package com.example.curio
 
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.curio.feature.feed.FeedViewModel
 import com.example.curio.feature.progress.TreeViewModel
+import com.example.curio.hardware.AutoDarkDecider
 import com.example.curio.navigation.CurioNavHost
 import com.example.curio.ui.theme.CurioTheme
 import kotlinx.coroutines.launch
@@ -31,11 +36,22 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val darkMode by container.settingsRepository.darkMode.collectAsStateWithLifecycle(initialValue = "SYSTEM")
-            val dark = when (darkMode) {
+            val autoLightEnabled by container.settingsRepository.autoLightEnabled.collectAsStateWithLifecycle(initialValue = false)
+            val systemDark = isSystemInDarkTheme()
+            val manualDark = when (darkMode) {
                 "DARK" -> true
                 "LIGHT" -> false
-                else -> isSystemInDarkTheme()
+                else -> systemDark
             }
+            val useLight = autoLightEnabled && container.lightSensor.isAvailable
+            val lightDark by produceState(initialValue = manualDark, useLight, manualDark) {
+                if (!useLight) { value = manualDark; return@produceState }
+                val decider = AutoDarkDecider(initialDark = manualDark)
+                lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                    container.lightSensor.lux().collect { value = decider.update(it, SystemClock.elapsedRealtime()) }
+                }
+            }
+            val dark = if (useLight) lightDark else manualDark
 
             CurioTheme(darkTheme = dark) {
                 val scope = rememberCoroutineScope()
@@ -79,6 +95,10 @@ class MainActivity : ComponentActivity() {
                         tiltEnabled = tiltEnabled,
                         onTiltToggle = { enabled ->
                             scope.launch { container.settingsRepository.setTiltEnabled(enabled) }
+                        },
+                        autoLightEnabled = autoLightEnabled,
+                        onAutoLightToggle = { enabled ->
+                            scope.launch { container.settingsRepository.setAutoLightEnabled(enabled) }
                         },
                         darkMode = darkMode,
                         onDarkModeChange = { mode ->

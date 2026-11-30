@@ -23,6 +23,7 @@ class SettingsRepository(private val context: Context) {
         val SHAKE_ENABLED = booleanPreferencesKey("shake_enabled")
         val HAPTICS_ENABLED = booleanPreferencesKey("haptics_enabled")
         val TILT_ENABLED = booleanPreferencesKey("tilt_enabled")
+        val AUTO_LIGHT_ENABLED = booleanPreferencesKey("auto_light_enabled")
         val DARK_MODE = stringPreferencesKey("dark_mode")
         val TREE_LAST_VISITED_AT = longPreferencesKey("tree_last_visited_at")
     }
@@ -51,8 +52,13 @@ class SettingsRepository(private val context: Context) {
         prefs[Keys.TILT_ENABLED] ?: true
     }
 
+    val autoLightEnabled: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[Keys.AUTO_LIGHT_ENABLED] ?: false
+    }
+
     val darkMode: Flow<String> = context.dataStore.data.map { prefs ->
-        prefs[Keys.DARK_MODE] ?: "SYSTEM"
+        val value = prefs[Keys.DARK_MODE] ?: "SYSTEM"
+        if (value == "AUTO_LIGHT") "SYSTEM" else value
     }
 
     val treeLastVisitedAt: Flow<Long?> = context.dataStore.data.map { prefs ->
@@ -81,6 +87,10 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setTiltEnabled(enabled: Boolean) {
         context.dataStore.edit { prefs -> prefs[Keys.TILT_ENABLED] = enabled }
+    }
+
+    suspend fun setAutoLightEnabled(enabled: Boolean) {
+        context.dataStore.edit { prefs -> prefs[Keys.AUTO_LIGHT_ENABLED] = enabled }
     }
 
     suspend fun setDarkMode(mode: String) {
