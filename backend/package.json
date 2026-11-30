@@ -1,0 +1,15 @@
+{
+  "name": "curio-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-curio \"vitest run\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^3.0.4",
+    "firebase": "^11.10.0",
+    "firebase-tools": "^13.35.1",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  }
+}

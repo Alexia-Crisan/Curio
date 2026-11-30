@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isModerator() {
+      return signedIn()
+        && exists(/databases/$(db)/documents/users/$(me()))
+        && get(/databases/$(db)/documents/users/$(me())).data.role == 'moderator';
+    }
+    function validSource(d) {
+      return !('sourceUrl' in d)
+        || (d.sourceUrl is string && d.sourceUrl.matches('https://.+') && d.sourceUrl.size() <= 500);
+    }
+    function validThread(d) {
+      return d.title is string && d.title.size() >= 3 && d.title.size() <= 120
+        && d.body is string && d.body.size() >= 1 && d.body.size() <= 2000
+        && d.themeId is string && d.themeId.size() > 0
+        && validSource(d);
+    }
+    function validReply(d) {
+      return d.body is string && d.body.size() >= 1 && d.body.size() <= 2000 && validSource(d);
+    }
+    function onlyModerationChanged() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'moderation']);
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if me() == uid && request.resource.data.role == 'user';
+      allow update: if me() == uid && request.resource.data.role == resource.data.role;
+      allow delete: if me() == uid;
+    }
+
+    match /threads/{t} {
+      allow read: if resource.data.status == 'approved'
+        || (signedIn() && resource.data.authorUid == me())
+        || isModerator();
+      allow create: if signedIn()
+        && request.resource.data.authorUid == me()
+        && request.resource.data.status == 'pending'
+        && validThread(request.resource.data);
+      allow update: if (signedIn()
+          && resource.data.authorUid == me()
+          && request.resource.data.authorUid == me()
+          && request.resource.data.status == 'pending'
+          && validThread(request.resource.data))
+        || (isModerator() && onlyModerationChanged());
+      allow delete: if signedIn() && (resource.data.authorUid == me() || isModerator());
+
+      match /replies/{r} {
+        allow read: if resource.data.status == 'approved'
+          || (signedIn() && resource.data.authorUid == me())
+          || isModerator();
+        allow create: if signedIn()
+          && request.resource.data.authorUid == me()
+          && request.resource.data.status == 'pending'
+          && validReply(request.resource.data);
+        allow update: if (signedIn()
+            && resource.data.authorUid == me()
+            && request.resource.data.authorUid == me()
+            && request.resource.data.status == 'pending'
+            && validReply(request.resource.data))
+          || (isModerator() && onlyModerationChanged());
+        allow delete: if signedIn() && (resource.data.authorUid == me() || isModerator());
+      }
+    }
+
+    match /reports/{r} {
+      allow create: if signedIn() && request.resource.data.reporterUid == me();
+      allow read, delete: if isModerator();
+    }
+  }
+}

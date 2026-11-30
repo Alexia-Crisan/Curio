@@ -1,0 +1,2 @@
+Project: Curio. Do NOT run git commands and do NOT change anything under app/.
+Create the folder backend/ exactly as described in docs/DEV_A_NEXT_STEP_forum_backend.md, section 3 (copy the file contents verbatim), add the .gitignore lines from section 4, then run `npm install --save-dev firebase-tools vitest @firebase/rules-unit-testing firebase typescript` and `npm test` from backend/ and show me the result. If a test fails, show me the failing test and the rule it checks; do not edit the tests.
