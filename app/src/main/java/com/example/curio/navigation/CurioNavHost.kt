@@ -96,6 +96,8 @@ fun CurioNavHost(
     onHapticsToggle: (Boolean) -> Unit,
     tiltEnabled: Boolean = true,
     onTiltToggle: (Boolean) -> Unit = {},
+    autoLightEnabled: Boolean = false,
+    onAutoLightToggle: (Boolean) -> Unit = {},
     darkMode: String = "SYSTEM",
     onDarkModeChange: (String) -> Unit = {},
 ) {
@@ -308,6 +310,8 @@ fun CurioNavHost(
                         onHapticsToggle = onHapticsToggle,
                         tiltEnabled = tiltEnabled,
                         onTiltToggle = onTiltToggle,
+                        autoLightEnabled = autoLightEnabled,
+                        onAutoLightToggle = onAutoLightToggle,
                         darkMode = darkMode,
                         onDarkModeChange = onDarkModeChange,
                     )

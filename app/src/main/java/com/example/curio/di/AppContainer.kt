@@ -32,6 +32,7 @@ import com.example.curio.domain.SettingsStore
 import com.example.curio.domain.Theme
 import com.example.curio.domain.TouchQueue
 import com.example.curio.domain.TreeVisitStore
+import com.example.curio.hardware.LightSensor
 import com.example.curio.hardware.ShakeSensor
 import com.example.curio.hardware.TiltSensor
 import com.example.curio.hardware.VibrationMotor
@@ -52,6 +53,7 @@ class AppContainer(context: Context) {
     val shakeSensor: ShakeSensor = ShakeSensor(context)
     val tiltSensor: TiltSensor = TiltSensor(context)
     val vibrationMotor: VibrationMotor = VibrationMotor(context)
+    val lightSensor: LightSensor = LightSensor(context)
 
     val database: CurioDatabase = CurioDatabase.create(context)
     val contentIndex: ContentIndex = ContentBootstrap.index(context)
