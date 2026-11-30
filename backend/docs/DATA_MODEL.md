@@ -18,3 +18,13 @@ Timestamps are `serverTimestamp()` when written from the app.
 | My posts | `threads` where `authorUid == me` order by `createdAt desc` |
 | Thread replies | `threads/{id}/replies` where `status == "approved"` order by `createdAt asc`, plus a second query where `authorUid == me` |
 | Moderator queue | `threads` where `status == "needs_review"` order by `createdAt asc` (moderators only) |
+
+## Server-side moderation (A5)
+
+- Functions in `backend/functions` (region europe-west3) moderate every thread/reply whose `status` becomes `pending` or whose content changes while pending.
+- They write `status` (`approved` | `rejected` | `needs_review`) and `moderation: { reason, sourceSupports, by: "auto" | "reports", at }`. Moderators from the app write `by: "<their uid>"`.
+- `reason` is a short Romanian text the app shows to the author when `status == "rejected"`.
+- `replyCount` on a thread = number of approved replies (kept by `countReplies`).
+- `reportCount` is incremented by `onReport`; at 3 distinct reporters an approved post goes to `needs_review`.
+- Deleting a thread deletes its replies (`cleanupThread`).
+- The app must NOT write `replyCount` or `reportCount` after creation (create them as 0).

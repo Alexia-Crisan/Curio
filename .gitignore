@@ -17,3 +17,6 @@ backend/node_modules/
 backend/*.log
 firebase-debug.log
 firestore-debug.log
+backend/functions/node_modules/
+backend/functions/lib/
+backend/functions/.secret.local

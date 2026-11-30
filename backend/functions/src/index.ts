@@ -1,0 +1,139 @@
+import { setGlobalOptions, logger } from "firebase-functions/v2";
+import { onDocumentWritten, onDocumentCreated, onDocumentDeleted } from "firebase-functions/v2/firestore";
+import { defineSecret } from "firebase-functions/params";
+import { initializeApp } from "firebase-admin/app";
+import { getFirestore, FieldValue, Timestamp, type DocumentData, type DocumentReference } from "firebase-admin/firestore";
+import Anthropic from "@anthropic-ai/sdk";
+import { moderatePost, type Outcome } from "./moderate";
+import { classify } from "./llm";
+import { fetchSourceText } from "./source";
+import type { Post } from "./checks";
+
+initializeApp();
+setGlobalOptions({ region: "europe-west3", maxInstances: 3 });
+
+const ANTHROPIC_API_KEY = defineSecret("ANTHROPIC_API_KEY");
+const db = getFirestore();
+const FAILED_PRECONDITION = 9;
+
+function needsModeration(before: DocumentData | undefined, after: DocumentData | undefined): boolean {
+  if (!after || after.status !== "pending") return false;
+  if (!before) return true;
+  return before.status !== "pending"
+    || before.title !== after.title
+    || before.body !== after.body
+    || before.sourceUrl !== after.sourceUrl;
+}
+
+async function countRecent(uid: string): Promise<number> {
+  const since = Timestamp.fromMillis(Date.now() - 24 * 60 * 60 * 1000);
+  const [threads, replies] = await Promise.all([
+    db.collection("threads").where("authorUid", "==", uid).where("createdAt", ">=", since).count().get(),
+    db.collectionGroup("replies").where("authorUid", "==", uid).where("createdAt", ">=", since).count().get(),
+  ]);
+  return threads.data().count + replies.data().count;
+}
+
+async function runModeration(ref: DocumentReference, post: Post, updateTime: Timestamp): Promise<void> {
+  const client = new Anthropic({ apiKey: ANTHROPIC_API_KEY.value(), timeout: 20_000, maxRetries: 1 });
+  let outcome: Outcome;
+  try {
+    outcome = await moderatePost(post, {
+      countRecent,
+      fetchSourceText: (u) => fetchSourceText(u),
+      classify: (input) => classify(client, input),
+    });
+  } catch (e) {
+    logger.error("moderation failed", { path: ref.path, error: String(e) });
+    outcome = { status: "needs_review", reason: "Verificarea automată nu a reușit", sourceSupports: null };
+  }
+  try {
+    await ref.update(
+      {
+        status: outcome.status,
+        moderation: { reason: outcome.reason, sourceSupports: outcome.sourceSupports, by: "auto", at: FieldValue.serverTimestamp() },
+      },
+      { lastUpdateTime: updateTime },
+    );
+    logger.info("moderated", { path: ref.path, status: outcome.status });
+  } catch (e: unknown) {
+    if ((e as { code?: number }).code === FAILED_PRECONDITION) return;
+    throw e;
+  }
+}
+
+export const moderateThread = onDocumentWritten(
+  { document: "threads/{threadId}", secrets: [ANTHROPIC_API_KEY], timeoutSeconds: 60 },
+  async (event) => {
+    const after = event.data?.after;
+    const data = after?.data();
+    if (!after?.exists || !data || !needsModeration(event.data?.before.data(), data)) return;
+    await runModeration(after.ref, {
+      kind: "thread",
+      themeId: String(data.themeId ?? ""),
+      title: String(data.title ?? ""),
+      body: String(data.body ?? ""),
+      sourceUrl: typeof data.sourceUrl === "string" ? data.sourceUrl : undefined,
+      authorUid: String(data.authorUid ?? ""),
+    }, after.updateTime!);
+  },
+);
+
+export const moderateReply = onDocumentWritten(
+  { document: "threads/{threadId}/replies/{replyId}", secrets: [ANTHROPIC_API_KEY], timeoutSeconds: 60 },
+  async (event) => {
+    const after = event.data?.after;
+    const data = after?.data();
+    if (!after?.exists || !data || !needsModeration(event.data?.before.data(), data)) return;
+    const thread = await db.doc(`threads/${event.params.threadId}`).get();
+    if (!thread.exists) return;
+    await runModeration(after.ref, {
+      kind: "reply",
+      themeId: String(thread.get("themeId") ?? ""),
+      title: String(thread.get("title") ?? ""),
+      body: String(data.body ?? ""),
+      sourceUrl: typeof data.sourceUrl === "string" ? data.sourceUrl : undefined,
+      authorUid: String(data.authorUid ?? ""),
+    }, after.updateTime!);
+  },
+);
+
+export const countReplies = onDocumentWritten("threads/{threadId}/replies/{replyId}", async (event) => {
+  const was = event.data?.before.data()?.status === "approved";
+  const now = event.data?.after.data()?.status === "approved";
+  if (was === now) return;
+  const thread = db.doc(`threads/${event.params.threadId}`);
+  try {
+    await thread.update({ replyCount: FieldValue.increment(now ? 1 : -1) });
+  } catch {
+  }
+});
+
+export const onReport = onDocumentCreated("reports/{reportId}", async (event) => {
+  const report = event.data;
+  const data = report?.data();
+  if (!report || !data) return;
+  const path = String(data.path ?? "");
+  const reporter = String(data.reporterUid ?? "");
+  if (!/^threads\/[A-Za-z0-9_-]+(\/replies\/[A-Za-z0-9_-]+)?$/.test(path)) { await report.ref.delete(); return; }
+
+  const same = await db.collection("reports").where("reporterUid", "==", reporter).where("path", "==", path).count().get();
+  if (same.data().count > 1) { await report.ref.delete(); return; }
+
+  const target = db.doc(path);
+  await db.runTransaction(async (tx) => {
+    const snap = await tx.get(target);
+    if (!snap.exists) return;
+    const n = Number(snap.get("reportCount") ?? 0) + 1;
+    const update: DocumentData = { reportCount: n };
+    if (n >= 3 && snap.get("status") === "approved") {
+      update.status = "needs_review";
+      update.moderation = { reason: "Raportată de 3 utilizatori", sourceSupports: null, by: "reports", at: FieldValue.serverTimestamp() };
+    }
+    tx.update(target, update);
+  });
+});
+
+export const cleanupThread = onDocumentDeleted("threads/{threadId}", async (event) => {
+  await db.recursiveDelete(db.collection(`threads/${event.params.threadId}/replies`));
+});
