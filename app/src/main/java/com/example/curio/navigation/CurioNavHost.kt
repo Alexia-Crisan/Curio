@@ -72,7 +72,7 @@ import com.example.curio.feature.tree.TreeScreenViewModel
 import java.time.LocalDate
 import kotlinx.coroutines.launch
 
-data class NavTab(val route: Route, @StringRes val labelRes: Int, val icon: ImageVector)
+data class NavTab(val route: Route, @param:StringRes val labelRes: Int, val icon: ImageVector)
 
 val navTabs = listOf(
     NavTab(Route.Feed, R.string.tab_feed, Icons.Default.Home),
@@ -95,6 +95,8 @@ fun CurioNavHost(
     onHapticsToggle: (Boolean) -> Unit,
     tiltEnabled: Boolean = true,
     onTiltToggle: (Boolean) -> Unit = {},
+    autoLightEnabled: Boolean = false,
+    onAutoLightToggle: (Boolean) -> Unit = {},
     darkMode: String = "SYSTEM",
     onDarkModeChange: (String) -> Unit = {},
 ) {
@@ -114,7 +116,7 @@ fun CurioNavHost(
                 if (currentRoute != null && !currentRoute.contains("Onboarding") && !currentRoute.contains("Sources") && !currentRoute.contains("Tree") && !onAchievements && !onFeedDay) {
                     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
                         navTabs.forEach { tab ->
-                            val selected = currentDestination?.hierarchy?.any { it.hasRoute(tab.route::class) } == true
+                            val selected = currentDestination.hierarchy.any { it.hasRoute(tab.route::class) }
                             NavigationBarItem(
                                 selected = selected,
                                 onClick = {
@@ -301,6 +303,8 @@ fun CurioNavHost(
                         onHapticsToggle = onHapticsToggle,
                         tiltEnabled = tiltEnabled,
                         onTiltToggle = onTiltToggle,
+                        autoLightEnabled = autoLightEnabled,
+                        onAutoLightToggle = onAutoLightToggle,
                         darkMode = darkMode,
                         onDarkModeChange = onDarkModeChange,
                     )
