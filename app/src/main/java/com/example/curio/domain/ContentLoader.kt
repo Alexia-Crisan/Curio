@@ -143,16 +143,21 @@ object ContentLoader {
         val finalDiscoveries = mutableListOf<Discovery>()
         for (sub in subs.values.sortedWith(compareBy({ it.order }, { it.position }))) {
             val items = byTopic[sub.id].orEmpty()
-            if (items.size != DAILY_FEED_SIZE) {
-                issue("subcategory ${sub.id}", "needs exactly $DAILY_FEED_SIZE valid discoveries, has ${items.size}", true)
+            val (extra, daily) = items.partition { it.bonus }
+            if (daily.size != DAILY_FEED_SIZE) {
+                issue("subcategory ${sub.id}", "needs exactly $DAILY_FEED_SIZE valid daily discoveries, has ${daily.size}", true)
                 continue
             }
-            if (items.none { it.type == ContentType.KNOWLEDGE }) {
+            if (daily.none { it.type == ContentType.KNOWLEDGE }) {
                 issue("subcategory ${sub.id}", "needs at least one KNOWLEDGE discovery", true)
                 continue
             }
+            if (extra.size > ShakeBonusSelector.MAX_BONUS_PER_DAY) {
+                issue("subcategory ${sub.id}", "has ${extra.size} bonus discoveries, maximum is ${ShakeBonusSelector.MAX_BONUS_PER_DAY}, keeping first ${ShakeBonusSelector.MAX_BONUS_PER_DAY}", false)
+            }
+            val keptExtra = extra.take(ShakeBonusSelector.MAX_BONUS_PER_DAY)
             topics += Topic(sub.id, themeId, sub.title)
-            finalDiscoveries += items
+            finalDiscoveries += daily + keptExtra
         }
         if (declaredAvailable && topics.isEmpty()) {
             issue("theme", "declared available but has no complete topic", false)
@@ -187,6 +192,11 @@ object ContentLoader {
         val type = o.str("type")?.let { raw -> ContentType.entries.firstOrNull { it.name == raw } }
         if (type == null) {
             issue(label, "unknown or missing type", true)
+            return null
+        }
+        val isBonus = o.bool("bonus") ?: false
+        if (isBonus && type != ContentType.FACT) {
+            issue(label, "bonus discovery must be type FACT, got $type", true)
             return null
         }
         val title = o.str("title")?.trim().orEmpty()
@@ -249,6 +259,7 @@ object ContentLoader {
             source = source,
             accentColor = accentValue,
             mediaAlt = mediaAlt,
+            bonus = isBonus,
         )
     }
 

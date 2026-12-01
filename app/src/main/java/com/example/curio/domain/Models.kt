@@ -32,6 +32,7 @@ data class Discovery(
     val source: Source,
     val accentColor: Long = 0xFF3B82F6,
     val mediaAlt: String? = null,
+    val bonus: Boolean = false,
 ) {
     val topicId: String get() = subcategoryId
 }

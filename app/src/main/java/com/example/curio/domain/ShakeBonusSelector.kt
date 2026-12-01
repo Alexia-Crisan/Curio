@@ -26,9 +26,18 @@ object ShakeBonusSelector {
             .toSet()
         if (shownAsBonusToday.size >= maxPerDay) return Result.CapReached
 
-        val candidates = allDiscoveries
-            .filter { it.themeId == themeId && it.topicId != todayTopicId && it.id !in shownAsBonusToday }
-            .sortedBy { it.id }
+        val topicHasBonus = allDiscoveries.any { it.bonus && it.topicId == todayTopicId }
+        val candidates = if (topicHasBonus) {
+            // same topic as the day: its bonus cards not yet shown today
+            allDiscoveries
+                .filter { it.bonus && it.topicId == todayTopicId && it.id !in shownAsBonusToday }
+                .sortedBy { it.id }
+        } else {
+            // old behaviour for topics without bonus cards: other topics of the theme, daily cards only
+            allDiscoveries
+                .filter { !it.bonus && it.themeId == themeId && it.topicId != todayTopicId && it.id !in shownAsBonusToday }
+                .sortedBy { it.id }
+        }
         if (candidates.isEmpty()) return Result.NothingLeft
 
         val viewedIds = events.map { it.discoveryId }.toSet()
