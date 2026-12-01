@@ -126,7 +126,7 @@ fun CurioNavHost(
                                 selected = selected,
                                 onClick = {
                                     navController.navigate(tab.route) {
-                                        popUpTo(navController.graph.findStartDestination().id) {
+                                        popUpTo(Route.Feed) {
                                             saveState = true
                                         }
                                         launchSingleTop = true
@@ -187,7 +187,15 @@ fun CurioNavHost(
                             if (hapticsEnabled) container.vibrationMotor.play(VibrationPattern.DAY_COMPLETE)
                         },
                         onCelebrationVisible = { celebrating = it },
-                        onOpenProgress = { navController.navigate(Route.Progress) { launchSingleTop = true } },
+                        onOpenProgress = {
+                            navController.navigate(Route.Progress) {
+                                popUpTo(Route.Feed) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
                     )
                 }
 
