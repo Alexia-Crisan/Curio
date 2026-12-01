@@ -171,6 +171,36 @@
     <string name="badge_tree_empty">Unlock achievements to grow the tree</string>
     <string name="badge_tree_summary">%1$d of %2$d badges unlocked</string>
 
+    <string name="account_title">User account</string>
+    <string name="account_login_title">Sign in</string>
+    <string name="account_register_title">Create account</string>
+    <string name="account_profile_title">My Profile</string>
+    <string name="account_email">Email</string>
+    <string name="account_password">Password</string>
+    <string name="account_display_name">Display name</string>
+    <string name="account_select_themes">Followed themes</string>
+    <string name="account_login_button">Sign in</string>
+    <string name="account_register_button">Create account</string>
+    <string name="account_no_account">Don\'t have an account? Register</string>
+    <string name="account_have_account">Already have an account? Sign in</string>
+    <string name="account_sign_out">Sign out</string>
+    <string name="account_delete">Delete account</string>
+    <string name="account_delete_confirm_title">Delete account?</string>
+    <string name="account_delete_confirm_desc">This action will permanently delete your account data.</string>
+    <string name="account_save_themes">Save themes</string>
+    <string name="account_entry">User account</string>
+
+    <string name="account_err_email">Invalid email address</string>
+    <string name="account_err_password_short">Password must be at least 8 characters</string>
+    <string name="account_err_name_empty">Enter a name</string>
+    <string name="account_err_name_long">Name is too long (max 30 characters)</string>
+    <string name="account_err_no_theme">Pick at least one theme</string>
+    <string name="account_err_wrong_password">Wrong email or password</string>
+    <string name="account_err_email_used">Email address is already in use</string>
+    <string name="account_err_weak_password">Password is too weak</string>
+    <string name="account_err_network">No network connection</string>
+    <string name="account_err_recent_login">Please sign out and sign in again to delete your account.</string>
+
     <plurals name="tree_growth_new">
         <item quantity="one">%1$d new discovery since your last visit</item>
         <item quantity="other">%1$d new discoveries since your last visit</item>
@@ -178,7 +208,8 @@
     <string name="tree_growth_stage">Your tree reached: %1$s</string>
     <plurals name="teaser_leaves_today">
         <item quantity="one">Today: +%1$d leaf on your tree</item>
-        <item quantity="other">Today: +%1$d leaves on your tree</item>
+        <item quantity="few">Today: +%1$d leaves on your tree</item>
+        <item quantity="other">Today: +%1$d of leaves on your tree</item>
     </plurals>
     <string name="teaser_stage">Your tree reached: %1$s</string>
     <string name="teaser_next">Next on your path: %1$s on %2$s</string>

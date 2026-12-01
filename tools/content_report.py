@@ -54,8 +54,12 @@ def main():
             total_topics += 1
 
             topic_discoveries = [d for d in discoveries if d.get("subcategoryId") == sub_id]
-            count = len(topic_discoveries)
-            knowledge_count = sum(1 for d in topic_discoveries if d.get("type") == "KNOWLEDGE")
+            daily_discoveries = [d for d in topic_discoveries if not d.get("bonus", False)]
+            bonus_discoveries = [d for d in topic_discoveries if d.get("bonus", False)]
+
+            count = len(daily_discoveries)
+            bonus_count = len(bonus_discoveries)
+            knowledge_count = sum(1 for d in daily_discoveries if d.get("type") == "KNOWLEDGE")
 
             status_notes = []
             if count < 6:
@@ -74,7 +78,12 @@ def main():
                     incomplete_count += 1
                     total_errors += 1
 
-            print(f"  Topic: {sub_name} (id: {sub_id}) -> {count} cards, {knowledge_count} KNOWLEDGE [{status_str}]")
+            bonus_str = f", +{bonus_count} bonus" if bonus_count > 0 else ""
+            print(f"  Topic: {sub_name} (id: {sub_id}) -> {count} cards{bonus_str}, {knowledge_count} KNOWLEDGE [{status_str}]")
+
+            if bonus_count > 0 and bonus_count != 3:
+                print(f"    WARNING: topic '{sub_id}' has {bonus_count} bonus cards (expected 3)")
+                total_warnings += 1
 
         incomplete_topics_by_theme[theme_id] = incomplete_count
 
@@ -97,6 +106,10 @@ def main():
             sub_id = d.get("subcategoryId")
             if sub_id not in topic_ids:
                 file_errors.append(f"{d_id}: subcategoryId '{sub_id}' is not a topic of theme '{theme_id}'")
+                total_errors += 1
+
+            if d.get("bonus", False) and d.get("type") != "FACT":
+                file_errors.append(f"{d_id}: bonus card type is '{d.get('type')}', must be 'FACT'")
                 total_errors += 1
 
             title = d.get("title", "")

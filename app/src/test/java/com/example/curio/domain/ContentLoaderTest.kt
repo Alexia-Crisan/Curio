@@ -65,6 +65,35 @@ class ContentLoaderTest {
     }
 
     @Test
+    fun sixDailyAndThreeBonusCardsLoadCorrectly() {
+        val daily = topicCards("s.a", "a")
+        val bonus = (1..3).map { n -> fact("s.a.b$n", "a", extra = ""","bonus":true""") }
+        val r = load("space.json" to theme("space", subs(sub("a")), daily + bonus))
+        assertTrue(r.issues.toString(), r.issues.isEmpty())
+        assertEquals(6, r.index.discoveriesOf("a").size)
+        assertEquals(3, r.index.bonusOf("a").size)
+    }
+
+    @Test
+    fun fourBonusCardsGeneratesAWarningAndKeepsOnlyFirstThree() {
+        val daily = topicCards("s.a", "a")
+        val bonus = (1..4).map { n -> fact("s.a.b$n", "a", extra = ""","bonus":true""") }
+        val r = load("space.json" to theme("space", subs(sub("a")), daily + bonus))
+        assertEquals(6, r.index.discoveriesOf("a").size)
+        assertEquals(3, r.index.bonusOf("a").size)
+        assertTrue(r.issues.any { !it.fatal && it.message.contains("maximum is 3") })
+    }
+
+    @Test
+    fun aBonusCardOfTypeQuizIsRejected() {
+        val daily = topicCards("s.a", "a")
+        val bonusQuiz = """{"id":"s.a.bq","subcategoryId":"a","type":"QUIZ","title":"T","bonus":true,"quiz":{"question":"Q?","options":["A","B"],"correctIndex":0,"explanation":"E"},"source":${source()}}"""
+        val r = load("space.json" to theme("space", subs(sub("a")), daily + listOf(bonusQuiz)))
+        assertNull(r.index.discovery("s.a.bq"))
+        assertTrue(r.issues.any { it.fatal && it.message.contains("bonus discovery must be type FACT") })
+    }
+
+    @Test
     fun topicsFollowGuidedOrderThenFileOrder() {
         val text = theme(
             "space",

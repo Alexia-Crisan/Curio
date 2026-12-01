@@ -170,6 +170,36 @@
     <string name="badge_tree_empty">Deblochează realizări pentru a crește arborele</string>
     <string name="badge_tree_summary">%1$d din %2$d insigne deblocate</string>
 
+    <string name="account_title">Cont de utilizator</string>
+    <string name="account_login_title">Intră în cont</string>
+    <string name="account_register_title">Creează cont</string>
+    <string name="account_profile_title">Profilul meu</string>
+    <string name="account_email">Email</string>
+    <string name="account_password">Parolă</string>
+    <string name="account_display_name">Nume afișat</string>
+    <string name="account_select_themes">Teme urmărite</string>
+    <string name="account_login_button">Intră în cont</string>
+    <string name="account_register_button">Creează cont</string>
+    <string name="account_no_account">Nu ai cont? Înregistrează-te</string>
+    <string name="account_have_account">Ai deja cont? Conectează-te</string>
+    <string name="account_sign_out">Deconectare</string>
+    <string name="account_delete">Șterge contul</string>
+    <string name="account_delete_confirm_title">Ștergi contul?</string>
+    <string name="account_delete_confirm_desc">Această acțiune va șterge ireversibil datele contului.</string>
+    <string name="account_save_themes">Salvează temele</string>
+    <string name="account_entry">Cont de utilizator</string>
+
+    <string name="account_err_email">Adresă de email nevalidă</string>
+    <string name="account_err_password_short">Parola trebuie să aibă cel puțin 8 caractere</string>
+    <string name="account_err_name_empty">Introdu un nume</string>
+    <string name="account_err_name_long">Numele este prea lung (maxim 30 caractere)</string>
+    <string name="account_err_no_theme">Alege cel puțin o temă</string>
+    <string name="account_err_wrong_password">Email sau parolă greșită</string>
+    <string name="account_err_email_used">Adresa de email este deja folosită</string>
+    <string name="account_err_weak_password">Parolă prea slabă</string>
+    <string name="account_err_network">Nu există conexiune la rețea</string>
+    <string name="account_err_recent_login">Deconectează-te și conectează-te din nou pentru a putea șterge contul.</string>
+
     <plurals name="tree_growth_new">
         <item quantity="one">%1$d descoperire nouă de la ultima ta vizită</item>
         <item quantity="few">%1$d descoperiri noi de la ultima ta vizită</item>
