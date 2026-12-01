@@ -11,7 +11,7 @@ class HardCodedColorsTest {
         "src/main/java/com/example/curio/ui/components",
     )
 
-    private val gradientScreens = setOf("FeedCards.kt", "FeedScreen.kt", "TiltCard.kt", "LibraryScreen.kt")
+    private val gradientScreens = setOf("FeedCards.kt", "FeedScreen.kt", "TiltCard.kt", "LibraryScreen.kt", "DayCompleteCelebration.kt")
 
     private val legacyFiles = setOf("feature/progress/TreeCard.kt", "ui/components/BadgeTree.kt")
 

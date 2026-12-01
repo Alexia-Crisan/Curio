@@ -16,6 +16,7 @@ import com.example.curio.domain.DailyModeSource
 import com.example.curio.domain.DayChoice
 import com.example.curio.domain.DayCompletionWatcher
 import com.example.curio.domain.DayPlan
+import com.example.curio.domain.DayStreak
 import com.example.curio.domain.Discovery
 import com.example.curio.domain.DwellTracker
 import com.example.curio.domain.EndCardTeaser
@@ -65,6 +66,13 @@ class FeedViewModel(
     private val _state = MutableStateFlow<FeedUiState>(FeedUiState.Loading)
     val state: StateFlow<FeedUiState> = _state.asStateFlow()
 
+    val todayComplete: StateFlow<Boolean> =
+        if (!isLive) MutableStateFlow(false)
+        else activity.observeSnapshot()
+            .map { LocalDate.now(clock) in it.completedDays }
+            .distinctUntilChanged()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
     private val _events = MutableSharedFlow<FeedEvent>(extraBufferCapacity = 4)
     val events: SharedFlow<FeedEvent> = _events.asSharedFlow()
 
@@ -102,11 +110,12 @@ class FeedViewModel(
             viewModelScope.launch {
                 val watcher = DayCompletionWatcher()
                 activity.observeSnapshot()
-                    .map { LocalDate.now(clock) in it.completedDays }
-                    .distinctUntilChanged()
-                    .collect { complete ->
+                    .map { snap -> snap to (LocalDate.now(clock) in snap.completedDays) }
+                    .distinctUntilChanged { a, b -> a.second == b.second }
+                    .collect { (snap, complete) ->
                         if (watcher.update(complete)) {
-                            _events.emit(FeedEvent.DayCompleted)
+                            val topicId = (_state.value as? FeedUiState.Ready)?.topicId ?: return@collect
+                            _events.emit(FeedEvent.DayCompleted(topicId, DayStreak.current(snap.completedDays, LocalDate.now(clock))))
                         }
                     }
             }
@@ -114,6 +123,8 @@ class FeedViewModel(
             viewModelScope.launch { loadPast(forDate!!) }
         }
     }
+
+    fun topicTitle(topicId: String): String = content.topics.firstOrNull { it.id == topicId }?.title.orEmpty()
 
     private suspend fun loadLive() {
         var themeId = lastTheme

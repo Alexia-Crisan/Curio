@@ -23,8 +23,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -111,6 +113,8 @@ fun CurioNavHost(
     val onAchievements = navBackStackEntry?.destination?.hasRoute<Route.Achievements>() == true
     val onFeedDay = navBackStackEntry?.destination?.hasRoute<Route.FeedDay>() == true
 
+    var celebrating by remember { mutableStateOf(false) }
+
     Box(Modifier.fillMaxSize()) {
         Scaffold(
             bottomBar = {
@@ -182,6 +186,8 @@ fun CurioNavHost(
                         onDayCompleted = {
                             if (hapticsEnabled) container.vibrationMotor.play(VibrationPattern.DAY_COMPLETE)
                         },
+                        onCelebrationVisible = { celebrating = it },
+                        onOpenProgress = { navController.navigate(Route.Progress) { launchSingleTop = true } },
                     )
                 }
 
@@ -380,6 +386,7 @@ fun CurioNavHost(
             onShown = {
                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
             },
+            paused = celebrating,
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .statusBarsPadding(),

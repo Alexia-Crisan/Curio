@@ -38,6 +38,7 @@ fun UnlockBannerHost(
     onOpenAchievements: () -> Unit,
     modifier: Modifier = Modifier,
     onShown: () -> Unit = {},
+    paused: Boolean = false,
 ) {
     val pendingFlow = remember(source) { source.observeNextPending() }
     val pending by pendingFlow.collectAsStateWithLifecycle(initialValue = null)
@@ -48,8 +49,8 @@ fun UnlockBannerHost(
     val def = pending
     val visual = def?.let { AchievementVisuals.of(it.id) }
 
-    LaunchedEffect(def?.id, suppress) {
-        if (def == null) { visible = false; return@LaunchedEffect }
+    LaunchedEffect(def?.id, suppress, paused) {
+        if (def == null || paused) { visible = false; return@LaunchedEffect }
         if (suppress || visual == null) { source.markNotified(def.id); return@LaunchedEffect }
         visible = true
         onShown()
@@ -61,7 +62,7 @@ fun UnlockBannerHost(
 
     Box(modifier.fillMaxWidth()) {
         AnimatedVisibility(
-            visible = visible && def != null && visual != null,
+            visible = visible && def != null && visual != null && !paused,
             enter = if (animate) slideInVertically { -it } + fadeIn() else EnterTransition.None,
             exit = if (animate) slideOutVertically { -it } + fadeOut() else ExitTransition.None,
         ) {

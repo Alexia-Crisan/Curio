@@ -50,6 +50,10 @@
 | AC-U2  | Progress calendar: filled circle = complete day, outline = started day                               | none                                                                     | Preset `almost_there`, open Progress                                          | `MonthCalendar`, `DayCell`, `ProgressViewModel`                               |
 | AC-U3  | Dark mode applies at once; all text readable in light mode                                           | `ThemeContrastTest`                                                      | Switch each mode, force-stop, reopen                                          | `DARK_MODE`, `CurioTheme`                                                     |
 | AC-U4  | Every feed card seen for 3 s is counted; bonus jump lands on new card                                | none                                                                     | Swipe through 6 cards (3 s each), check Progress                              | `rememberPagerState`, `FeedPager`                                             |
+| AC-D1  | Finishing today's 6th card shows a "Zi completă" overlay with topic and streak, plus the vibration | `DayCompleteCelebrationTest`, `FeedViewModelTest` | Step 8.2 | `DayCompleteCelebration`, `FeedEvent.DayCompleted` |
+| AC-D2  | For the rest of the day the feed shows green segments and a "Zi completă" chip | none | Step 8.4 | `SegmentedProgress(complete)`, `todayComplete` |
+| AC-D3  | The Full-day badge banner waits for the overlay and is never lost | `UnlockBannerHostTest` | Step 8.3 | `UnlockBannerHost(paused)` |
+| AC-D4  | With animations off there is no confetti; the overlay is announced once by TalkBack | none | Steps 8.6–8.7 | `areAnimatorsEnabled`, `liveRegion` |
 
 ## Gaps
 - AC-A10: Manual accessibility checks reserved for Developer B's final UI pass.

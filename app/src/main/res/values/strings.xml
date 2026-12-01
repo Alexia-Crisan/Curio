@@ -183,4 +183,14 @@
     </plurals>
     <string name="teaser_stage">Arborele tău a ajuns la: %1$s</string>
     <string name="teaser_next">Pe drumul tău, urmează: %1$s la %2$s</string>
+    <string name="day_complete_title">Zi completă!</string>
+    <string name="day_complete_body">Ai terminat cele 6 descoperiri despre %1$s.</string>
+    <string name="day_complete_open_progress">Vezi progresul</string>
+    <string name="day_complete_continue">Continuă</string>
+    <string name="day_complete_chip">✓ Zi completă</string>
+    <plurals name="day_streak">
+        <item quantity="one">🔥 %d zi la rând</item>
+        <item quantity="few">🔥 %d zile la rând</item>
+        <item quantity="other">🔥 %d de zile la rând</item>
+    </plurals>
 </resources>
