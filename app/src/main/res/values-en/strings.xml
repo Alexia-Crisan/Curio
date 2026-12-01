@@ -188,7 +188,7 @@
     <string name="day_complete_continue">Keep going</string>
     <string name="day_complete_chip">✓ Day complete</string>
     <plurals name="day_streak">
-        <item quantity="one">🔥 %d day in a row</item>
-        <item quantity="other">🔥 %d days in a row</item>
+        <item quantity="one">⭐ %d day in a row</item>
+        <item quantity="other">⭐ %d days in a row</item>
     </plurals>
 </resources>

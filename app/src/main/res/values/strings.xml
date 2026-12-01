@@ -189,8 +189,8 @@
     <string name="day_complete_continue">Continuă</string>
     <string name="day_complete_chip">✓ Zi completă</string>
     <plurals name="day_streak">
-        <item quantity="one">🔥 %d zi la rând</item>
-        <item quantity="few">🔥 %d zile la rând</item>
-        <item quantity="other">🔥 %d de zile la rând</item>
+        <item quantity="one">⭐ %d zi consecutivă</item>
+        <item quantity="few">⭐ %d zile consecutive</item>
+        <item quantity="other">⭐ %d de zile consecutive</item>
     </plurals>
 </resources>
