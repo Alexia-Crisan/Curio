@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "curio"
-  }
+    "default": "curio-65354"
+  },
+  "targets": {},
+  "etags": {}
 }
