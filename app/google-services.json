@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "123456789012",
-    "project_id": "curio-app",
-    "storage_bucket": "curio-app.appspot.com"
+    "project_number": "888436983144",
+    "project_id": "curio-65354",
+    "storage_bucket": "curio-65354.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:123456789012:android:abcdef1234567890",
+        "mobilesdk_app_id": "1:888436983144:android:bf6fc2b6ff1e967ac042dd",
         "android_client_info": {
           "package_name": "com.example.curio"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDummyApiKeyForCurioFirebaseApp"
+          "current_key": "AIzaSyD2eEH7JB8xV6FO4TyT-Iy8rHlqLEI_QB4"
         }
       ],
       "services": {

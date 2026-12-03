@@ -32,10 +32,14 @@ import com.example.curio.domain.SettingsStore
 import com.example.curio.domain.Theme
 import com.example.curio.domain.TouchQueue
 import com.example.curio.domain.TreeVisitStore
+import com.example.curio.data.account.FirebaseAccountRepository
+import com.example.curio.domain.AccountRepository
 import com.example.curio.hardware.LightSensor
 import com.example.curio.hardware.ShakeSensor
 import com.example.curio.hardware.TiltSensor
 import com.example.curio.hardware.VibrationMotor
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -50,6 +54,7 @@ class AppContainer(context: Context) {
     val discoveryRepository: DiscoveryRepository = FakeDiscoveryRepository()
     val interactionRepository: InteractionRepository = FakeInteractionRepository()
     val settingsRepository: SettingsRepository = SettingsRepository(context)
+    val accounts: AccountRepository = FirebaseAccountRepository(FirebaseAuth.getInstance(), FirebaseFirestore.getInstance())
     val shakeSensor: ShakeSensor = ShakeSensor(context)
     val tiltSensor: TiltSensor = TiltSensor(context)
     val vibrationMotor: VibrationMotor = VibrationMotor(context)

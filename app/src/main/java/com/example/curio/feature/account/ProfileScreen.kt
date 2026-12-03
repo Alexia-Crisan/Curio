@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +19,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -44,6 +46,9 @@ import com.example.curio.R
 import com.example.curio.domain.Theme
 import com.example.curio.domain.UserProfile
 import com.example.curio.ui.theme.Spacing
+import com.example.curio.ui.theme.curioCardBorder
+import com.example.curio.ui.theme.curioCardColors
+import com.example.curio.ui.theme.curioCardElevation
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -54,6 +59,8 @@ fun ProfileScreen(
     onUpdateThemes: (List<String>) -> Unit,
     onSignOut: () -> Unit,
     onDeleteAccount: () -> Unit,
+    onSendEmailVerification: () -> Unit,
+    onReloadUser: () -> Unit,
     onBack: () -> Unit,
 ) {
     val selectedThemes = remember(user.themes) { mutableStateListOf(*user.themes.toTypedArray()) }
@@ -81,6 +88,33 @@ fun ProfileScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(user.displayName, style = MaterialTheme.typography.headlineMedium)
+
+            if (!user.isEmailVerified) {
+                Card(
+                    colors = curioCardColors(),
+                    elevation = curioCardElevation(),
+                    border = curioCardBorder(false),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(
+                        Modifier.padding(Spacing.md),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+                    ) {
+                        Text(stringResource(R.string.account_verify_email_prompt), style = MaterialTheme.typography.bodyMedium)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.sm, Alignment.End),
+                        ) {
+                            TextButton(onClick = onSendEmailVerification) {
+                                Text(stringResource(R.string.account_resend_email))
+                            }
+                            TextButton(onClick = onReloadUser) {
+                                Text(stringResource(R.string.account_check_verified))
+                            }
+                        }
+                    }
+                }
+            }
 
             Column(Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.account_select_themes), style = MaterialTheme.typography.titleSmall)

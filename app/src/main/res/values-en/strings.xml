@@ -200,6 +200,13 @@
     <string name="account_err_weak_password">Password is too weak</string>
     <string name="account_err_network">No network connection</string>
     <string name="account_err_recent_login">Please sign out and sign in again to delete your account.</string>
+    <string name="account_error_generic">Could not complete. Try again.</string>
+    <string name="account_verify_email_prompt">Verify your email to post in the forum</string>
+    <string name="account_resend_email">Resend email</string>
+    <string name="account_check_verified">I\'ve verified</string>
+    <string name="account_show_password">Show password</string>
+    <string name="account_hide_password">Hide password</string>
+    <string name="account_row_title">Account</string>
 
     <plurals name="tree_growth_new">
         <item quantity="one">%1$d new discovery since your last visit</item>

@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.curio.R
 import com.example.curio.domain.DailyMode
+import com.example.curio.domain.UserProfile
 import com.example.curio.feature.onboarding.modeDescription
 import com.example.curio.feature.onboarding.modeLabel
 import com.example.curio.hardware.LightSensor
@@ -58,6 +59,9 @@ import com.example.curio.ui.theme.curioCardElevation
 @Composable
 fun SettingsScreen(
     viewModel: SettingsViewModel,
+    currentUser: UserProfile? = null,
+    onOpenProfile: () -> Unit = {},
+    onOpenLogin: () -> Unit = {},
     onOpenSources: () -> Unit,
     shakeEnabled: Boolean,
     onShakeToggle: (Boolean) -> Unit,
@@ -284,6 +288,28 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) {
                 Text(stringResource(R.string.settings_reset), style = MaterialTheme.typography.labelLarge)
+            }
+
+            Text(stringResource(R.string.account_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            Card(colors = curioCardColors(), elevation = curioCardElevation(), border = curioCardBorder(false)) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clickable(
+                            role = Role.Button,
+                            onClick = {
+                                if (currentUser != null) onOpenProfile() else onOpenLogin()
+                            }
+                        )
+                        .padding(Spacing.lg),
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Text(stringResource(R.string.account_row_title), style = MaterialTheme.typography.titleMedium)
+                    if (currentUser != null) {
+                        Text(currentUser.displayName, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
             }
 
             Card(colors = curioCardColors(), elevation = curioCardElevation(), border = curioCardBorder(false)) {

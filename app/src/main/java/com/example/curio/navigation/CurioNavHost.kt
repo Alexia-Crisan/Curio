@@ -50,6 +50,10 @@ import com.example.curio.R
 import com.example.curio.di.AppContainer
 import com.example.curio.domain.AchievementSource
 import com.example.curio.domain.SourcesBuilder
+import com.example.curio.feature.account.AccountViewModel
+import com.example.curio.feature.account.LoginScreen
+import com.example.curio.feature.account.ProfileScreen
+import com.example.curio.feature.account.RegisterScreen
 import com.example.curio.feature.achievements.AchievementsScreen
 import com.example.curio.feature.achievements.AchievementsViewModel
 import com.example.curio.feature.achievements.BadgeSummary
@@ -315,8 +319,12 @@ fun CurioNavHost(
                             initializer { SettingsViewModel(container.availableThemes, container.settingsStore, container.progressResetter) }
                         }
                     )
+                    val currentUser by container.accounts.currentUser.collectAsStateWithLifecycle(initialValue = null)
                     SettingsScreen(
                         viewModel = settingsVm,
+                        currentUser = currentUser,
+                        onOpenProfile = { navController.navigate(Route.Profile) { launchSingleTop = true } },
+                        onOpenLogin = { navController.navigate(Route.Login) { launchSingleTop = true } },
                         onOpenSources = { navController.navigate(Route.Sources) { launchSingleTop = true } },
                         shakeEnabled = shakeEnabled,
                         onShakeToggle = onShakeToggle,
@@ -329,6 +337,92 @@ fun CurioNavHost(
                         darkMode = darkMode,
                         onDarkModeChange = onDarkModeChange,
                     )
+                }
+
+                composable<Route.Login> {
+                    val vm: AccountViewModel = viewModel(
+                        factory = viewModelFactory {
+                            initializer { AccountViewModel(container.accounts, container.availableThemes) }
+                        }
+                    )
+                    val uiState by vm.uiState.collectAsStateWithLifecycle()
+                    LoginScreen(
+                        uiState = uiState,
+                        onSignIn = { email, password ->
+                            vm.signIn(email, password) {
+                                navController.navigate(Route.Profile) {
+                                    popUpTo(Route.Feed)
+                                }
+                            }
+                        },
+                        onGoToRegister = {
+                            navController.navigate(Route.Register)
+                        },
+                        onBack = { navController.popBackStack() },
+                    )
+                }
+
+                composable<Route.Register> {
+                    val vm: AccountViewModel = viewModel(
+                        factory = viewModelFactory {
+                            initializer { AccountViewModel(container.accounts, container.availableThemes) }
+                        }
+                    )
+                    val uiState by vm.uiState.collectAsStateWithLifecycle()
+                    RegisterScreen(
+                        availableThemes = container.availableThemes,
+                        uiState = uiState,
+                        onRegister = { name, email, password, themes ->
+                            vm.register(name, email, password, themes) {
+                                navController.navigate(Route.Profile) {
+                                    popUpTo(Route.Feed)
+                                }
+                            }
+                        },
+                        onGoToLogin = {
+                            navController.navigate(Route.Login) {
+                                popUpTo(Route.Register) { inclusive = true }
+                            }
+                        },
+                        onBack = { navController.popBackStack() },
+                    )
+                }
+
+                composable<Route.Profile> {
+                    val vm: AccountViewModel = viewModel(
+                        factory = viewModelFactory {
+                            initializer { AccountViewModel(container.accounts, container.availableThemes) }
+                        }
+                    )
+                    val currentUser by vm.currentUser.collectAsStateWithLifecycle()
+                    val uiState by vm.uiState.collectAsStateWithLifecycle()
+
+                    if (currentUser == null) {
+                        LaunchedEffect(Unit) {
+                            navController.navigate(Route.Login) {
+                                popUpTo(Route.Profile) { inclusive = true }
+                            }
+                        }
+                    } else {
+                        ProfileScreen(
+                            user = currentUser!!,
+                            availableThemes = container.availableThemes,
+                            uiState = uiState,
+                            onUpdateThemes = vm::updateThemes,
+                            onSignOut = {
+                                vm.signOut()
+                                navController.popBackStack()
+                            },
+                            onDeleteAccount = {
+                                vm.deleteAccount {
+                                    navController.popBackStack()
+                                }
+                            },
+                            onSendEmailVerification = vm::sendEmailVerification,
+                            onReloadUser = vm::reloadUser,
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
                 }
 
                 composable<Route.Sources> {

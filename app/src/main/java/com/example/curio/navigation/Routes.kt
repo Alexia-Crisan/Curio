@@ -25,6 +25,15 @@ sealed interface Route {
     data object Sources : Route
 
     @Serializable
+    data object Login : Route
+
+    @Serializable
+    data object Register : Route
+
+    @Serializable
+    data object Profile : Route
+
+    @Serializable
     data class Tree(val themeId: String? = null) : Route
 
     @Serializable

@@ -199,6 +199,13 @@
     <string name="account_err_weak_password">Parolă prea slabă</string>
     <string name="account_err_network">Nu există conexiune la rețea</string>
     <string name="account_err_recent_login">Deconectează-te și conectează-te din nou pentru a putea șterge contul.</string>
+    <string name="account_error_generic">Nu s-a putut finaliza. Încearcă din nou.</string>
+    <string name="account_verify_email_prompt">Verifică-ți e-mailul ca să poți posta în forum</string>
+    <string name="account_resend_email">Retrimite e-mailul</string>
+    <string name="account_check_verified">Am verificat</string>
+    <string name="account_show_password">Arată parola</string>
+    <string name="account_hide_password">Ascunde parola</string>
+    <string name="account_row_title">Cont</string>
 
     <plurals name="tree_growth_new">
         <item quantity="one">%1$d descoperire nouă de la ultima ta vizită</item>
