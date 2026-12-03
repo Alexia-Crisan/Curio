@@ -92,6 +92,18 @@ class AccountViewModel(
         accounts.signOut()
     }
 
+    fun sendEmailVerification() {
+        viewModelScope.launch {
+            accounts.sendEmailVerification()
+        }
+    }
+
+    fun reloadUser() {
+        viewModelScope.launch {
+            accounts.reloadUser()
+        }
+    }
+
     fun deleteAccount(onSuccess: () -> Unit) {
         _uiState.value = _uiState.value.copy(isLoading = true, generalErrorMessage = null)
         viewModelScope.launch {

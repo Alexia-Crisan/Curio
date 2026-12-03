@@ -14,6 +14,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -34,8 +36,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.curio.R
 import com.example.curio.ui.theme.Spacing
@@ -50,6 +55,10 @@ fun LoginScreen(
 ) {
     var email by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
+    var passwordVisible by rememberSaveable { mutableStateOf(false) }
+
+    val emailErrorText = uiState.emailErrorRes?.let { stringResource(it) }
+    val passwordErrorText = uiState.passwordErrorRes?.let { stringResource(it) }
 
     Scaffold(
         topBar = {
@@ -80,7 +89,11 @@ fun LoginScreen(
                 supportingText = uiState.emailErrorRes?.let { res -> { Text(stringResource(res), modifier = Modifier.testTag("email_error")) } },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("email_field"),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .then(if (emailErrorText != null) Modifier.semantics { error(emailErrorText) } else Modifier)
+                    .testTag("email_field"),
             )
 
             OutlinedTextField(
@@ -89,10 +102,22 @@ fun LoginScreen(
                 label = { Text(stringResource(R.string.account_password)) },
                 isError = uiState.passwordErrorRes != null,
                 supportingText = uiState.passwordErrorRes?.let { res -> { Text(stringResource(res), modifier = Modifier.testTag("password_error")) } },
-                visualTransformation = PasswordVisualTransformation(),
+                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                trailingIcon = {
+                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                        Icon(
+                            imageVector = if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                            contentDescription = stringResource(if (passwordVisible) R.string.account_hide_password else R.string.account_show_password)
+                        )
+                    }
+                },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("password_field"),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .then(if (passwordErrorText != null) Modifier.semantics { error(passwordErrorText) } else Modifier)
+                    .testTag("password_field"),
             )
 
             uiState.generalErrorMessage?.let { msg ->

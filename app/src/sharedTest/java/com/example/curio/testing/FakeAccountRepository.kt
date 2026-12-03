@@ -9,14 +9,20 @@ class FakeAccountRepository : AccountRepository {
     val userFlow = MutableStateFlow<UserProfile?>(null)
     var signInError: Throwable? = null
     var registerError: Throwable? = null
+    var isEmailVerified: Boolean = false
 
     override val currentUser: Flow<UserProfile?> = userFlow
 
     override suspend fun signIn(email: String, password: String): Result<Unit> {
         val err = signInError
-        return if (err != null) Result.failure(err)
-        else {
-            userFlow.value = UserProfile("uid1", "Test User", listOf("space"))
+        return if (err != null) {
+            val mappedMsg = when {
+                err.message?.contains("wrong", ignoreCase = true) == true -> "Email sau parolă greșită."
+                else -> "Nu s-a putut finaliza. Încearcă din nou."
+            }
+            Result.failure(Exception(mappedMsg, err))
+        } else {
+            userFlow.value = UserProfile("uid1", "Test User", listOf("space"), isEmailVerified = isEmailVerified)
             Result.success(Unit)
         }
     }
@@ -28,15 +34,30 @@ class FakeAccountRepository : AccountRepository {
         themes: List<String>,
     ): Result<Unit> {
         val err = registerError
-        return if (err != null) Result.failure(err)
-        else {
-            userFlow.value = UserProfile("uid1", displayName, themes)
+        return if (err != null) {
+            val mappedMsg = when {
+                err.message?.contains("wrong", ignoreCase = true) == true -> "Email sau parolă greșită."
+                else -> "Nu s-a putut finaliza. Încearcă din nou."
+            }
+            Result.failure(Exception(mappedMsg, err))
+        } else {
+            userFlow.value = UserProfile("uid1", displayName, themes, isEmailVerified = isEmailVerified)
             Result.success(Unit)
         }
     }
 
     override suspend fun updateThemes(themes: List<String>): Result<Unit> {
         userFlow.value = userFlow.value?.copy(themes = themes)
+        return Result.success(Unit)
+    }
+
+    override suspend fun sendEmailVerification(): Result<Unit> {
+        return Result.success(Unit)
+    }
+
+    override suspend fun reloadUser(): Result<Unit> {
+        isEmailVerified = true
+        userFlow.value = userFlow.value?.copy(isEmailVerified = true)
         return Result.success(Unit)
     }
 
