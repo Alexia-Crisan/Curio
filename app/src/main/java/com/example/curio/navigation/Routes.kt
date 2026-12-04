@@ -41,4 +41,16 @@ sealed interface Route {
 
     @Serializable
     data class FeedDay(val date: String) : Route
+
+    @Serializable
+    data object Forum : Route
+
+    @Serializable
+    data class Thread(val id: String) : Route
+
+    @Serializable
+    data class Compose(val threadId: String? = null) : Route
+
+    @Serializable
+    data object Moderation : Route
 }

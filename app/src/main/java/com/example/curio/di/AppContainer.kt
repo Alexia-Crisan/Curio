@@ -33,7 +33,9 @@ import com.example.curio.domain.Theme
 import com.example.curio.domain.TouchQueue
 import com.example.curio.domain.TreeVisitStore
 import com.example.curio.data.account.FirebaseAccountRepository
+import com.example.curio.data.forum.FirestoreForumRepository
 import com.example.curio.domain.AccountRepository
+import com.example.curio.domain.ForumRepository
 import com.example.curio.hardware.LightSensor
 import com.example.curio.hardware.ShakeSensor
 import com.example.curio.hardware.TiltSensor
@@ -55,6 +57,7 @@ class AppContainer(context: Context) {
     val interactionRepository: InteractionRepository = FakeInteractionRepository()
     val settingsRepository: SettingsRepository = SettingsRepository(context)
     val accounts: AccountRepository = FirebaseAccountRepository(FirebaseAuth.getInstance(), FirebaseFirestore.getInstance())
+    val forumRepository: ForumRepository = FirestoreForumRepository(FirebaseAuth.getInstance(), FirebaseFirestore.getInstance())
     val shakeSensor: ShakeSensor = ShakeSensor(context)
     val tiltSensor: TiltSensor = TiltSensor(context)
     val vibrationMotor: VibrationMotor = VibrationMotor(context)

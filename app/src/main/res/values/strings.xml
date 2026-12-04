@@ -230,4 +230,35 @@
         <item quantity="few">⭐ %d zile consecutive</item>
         <item quantity="other">⭐ %d de zile consecutive</item>
     </plurals>
+
+    <string name="tab_forum">Forum</string>
+    <string name="forum_title">Forum</string>
+    <string name="forum_my_posts">Postările mele</string>
+    <string name="forum_new_thread">Discuție nouă</string>
+    <string name="forum_empty_threads">Nu există discuții.</string>
+    <string name="forum_status_pending">În verificare</string>
+    <string name="forum_status_under_review">În verificare</string>
+    <string name="forum_status_approved">Publică</string>
+    <string name="forum_status_rejected">Respinsă</string>
+    <string name="forum_status_needs_review">La moderatori</string>
+    <string name="forum_moderation">Moderare</string>
+    <string name="forum_report">Raportează</string>
+    <string name="forum_reply">Răspunde</string>
+    <string name="forum_source">Sursă: %1$s</string>
+    <string name="forum_signed_out_message">Trebuie să fii autentificat pentru a accesa forumul.</string>
+    <string name="forum_sign_in">Intră în cont</string>
+    <string name="forum_error_title_short">Titlul este prea scurt (minim 3 caractere).</string>
+    <string name="forum_error_title_long">Titlul este prea lung (maxim 120 caractere).</string>
+    <string name="forum_error_body_empty">Conținutul nu poate fi gol.</string>
+    <string name="forum_error_body_long">Conținutul este prea lung (maxim 2000 caractere).</string>
+    <string name="forum_error_source_not_https">Sursa trebuie să înceapă cu https://</string>
+    <string name="forum_error_source_long">Sursa este prea lungă (maxim 500 caractere).</string>
+    <string name="forum_submit">Trimite</string>
+    <string name="forum_edit">Editează</string>
+    <string name="forum_delete">Șterge</string>
+    <string name="forum_approve">Aprobă</string>
+    <string name="forum_reject">Respinge</string>
+    <string name="forum_reason_hint">Motivul...</string>
+    <string name="forum_status_published">Publicată</string>
+    <string name="forum_submit_success">Trimis. Apare pentru ceilalți după verificare.</string>
 </resources>
