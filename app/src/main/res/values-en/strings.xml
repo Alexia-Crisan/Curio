@@ -229,4 +229,34 @@
         <item quantity="one">⭐ %d day in a row</item>
         <item quantity="other">⭐ %d days in a row</item>
     </plurals>
+
+    <string name="tab_forum">Forum</string>
+    <string name="forum_title">Forum</string>
+    <string name="forum_my_posts">My posts</string>
+    <string name="forum_new_thread">New thread</string>
+    <string name="forum_empty_threads">No discussions found.</string>
+    <string name="forum_status_pending">Pending</string>
+    <string name="forum_status_under_review">Under review</string>
+    <string name="forum_status_approved">Public</string>
+    <string name="forum_status_rejected">Rejected</string>
+    <string name="forum_status_needs_review">Needs review</string>
+    <string name="forum_moderation">Moderation</string>
+    <string name="forum_report">Report</string>
+    <string name="forum_reply">Reply</string>
+    <string name="forum_source">Source: %1$s</string>
+    <string name="forum_signed_out_message">You must be signed in to access the forum.</string>
+    <string name="forum_sign_in">Sign in</string>
+    <string name="forum_error_title_short">Title is too short (minimum 3 characters).</string>
+    <string name="forum_error_title_long">Title is too long (maximum 120 characters).</string>
+    <string name="forum_error_body_empty">Body cannot be empty.</string>
+    <string name="forum_error_body_long">Body is too long (maximum 2000 characters).</string>
+    <string name="forum_error_source_not_https">Source must start with https://</string>
+    <string name="forum_error_source_long">Source is too long (maximum 500 characters).</string>
+    <string name="forum_submit">Submit</string>
+    <string name="forum_edit">Edit</string>
+    <string name="forum_delete">Delete</string>
+    <string name="forum_approve">Approve</string>
+    <string name="forum_reject">Reject</string>
+    <string name="forum_reason_hint">Reason...</string>
+    <string name="forum_submit_success">Sent. Others will see it after review.</string>
 </resources>

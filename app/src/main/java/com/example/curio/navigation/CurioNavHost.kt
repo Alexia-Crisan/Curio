@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.List
@@ -17,6 +18,8 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -75,6 +78,14 @@ import com.example.curio.feature.settings.SourcesScreen
 import com.example.curio.feature.tree.TreeScreen
 import com.example.curio.feature.tree.TreeScreenEvent
 import com.example.curio.feature.tree.TreeScreenViewModel
+import com.example.curio.feature.forum.ComposeScreen
+import com.example.curio.feature.forum.ComposeViewModel
+import com.example.curio.feature.forum.ForumHomeScreen
+import com.example.curio.feature.forum.ForumViewModel
+import com.example.curio.feature.forum.ModeratorScreen
+import com.example.curio.feature.forum.ModeratorViewModel
+import com.example.curio.feature.forum.ThreadScreen
+import com.example.curio.feature.forum.ThreadViewModel
 import com.example.curio.hardware.VibrationPattern
 import java.time.LocalDate
 import kotlinx.coroutines.launch
@@ -85,6 +96,7 @@ val navTabs = listOf(
     NavTab(Route.Feed, R.string.tab_feed, Icons.Default.Home),
     NavTab(Route.Library, R.string.tab_library, Icons.Default.Favorite),
     NavTab(Route.Progress, R.string.tab_progress, Icons.Default.List),
+    NavTab(Route.Forum, R.string.tab_forum, Icons.Default.Chat),
     NavTab(Route.Settings, R.string.tab_settings, Icons.Default.Settings),
 )
 
@@ -118,9 +130,13 @@ fun CurioNavHost(
     val onFeedDay = navBackStackEntry?.destination?.hasRoute<Route.FeedDay>() == true
 
     var celebrating by remember { mutableStateOf(false) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val submitSuccessText = stringResource(R.string.forum_submit_success)
+    val scope = rememberCoroutineScope()
 
     Box(Modifier.fillMaxSize()) {
         Scaffold(
+            snackbarHost = { SnackbarHost(snackbarHostState) },
             bottomBar = {
                 if (currentRoute != null && !currentRoute.contains("Onboarding") && !currentRoute.contains("Sources") && !currentRoute.contains("Tree") && !onAchievements && !onFeedDay) {
                     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
@@ -319,12 +335,8 @@ fun CurioNavHost(
                             initializer { SettingsViewModel(container.availableThemes, container.settingsStore, container.progressResetter) }
                         }
                     )
-                    val currentUser by container.accounts.currentUser.collectAsStateWithLifecycle(initialValue = null)
                     SettingsScreen(
                         viewModel = settingsVm,
-                        currentUser = currentUser,
-                        onOpenProfile = { navController.navigate(Route.Profile) { launchSingleTop = true } },
-                        onOpenLogin = { navController.navigate(Route.Login) { launchSingleTop = true } },
                         onOpenSources = { navController.navigate(Route.Sources) { launchSingleTop = true } },
                         shakeEnabled = shakeEnabled,
                         onShakeToggle = onShakeToggle,
@@ -336,6 +348,92 @@ fun CurioNavHost(
                         onAutoLightToggle = onAutoLightToggle,
                         darkMode = darkMode,
                         onDarkModeChange = onDarkModeChange,
+                    )
+                }
+
+                composable<Route.Forum> {
+                    val forumVm: ForumViewModel = viewModel(
+                        factory = viewModelFactory {
+                            initializer { ForumViewModel(container.forumRepository, container.accounts, container.availableThemes) }
+                        }
+                    )
+                    val uiState by forumVm.uiState.collectAsStateWithLifecycle()
+                    ForumHomeScreen(
+                        uiState = uiState,
+                        availableThemes = container.availableThemes,
+                        onSelectTheme = forumVm::selectTheme,
+                        onOpenThread = { id -> navController.navigate(Route.Thread(id)) },
+                        onOpenCompose = { threadId -> navController.navigate(Route.Compose(threadId)) },
+                        onOpenProfile = { navController.navigate(Route.Profile) { launchSingleTop = true } },
+                        onOpenLogin = { navController.navigate(Route.Login) { launchSingleTop = true } },
+                        onOpenModeration = { navController.navigate(Route.Moderation) { launchSingleTop = true } },
+                    )
+                }
+
+                composable<Route.Thread> { backStackEntry ->
+                    val route = backStackEntry.toRoute<Route.Thread>()
+                    val threadVm: ThreadViewModel = viewModel(
+                        factory = viewModelFactory {
+                            initializer { ThreadViewModel(container.forumRepository, container.accounts, route.id) }
+                        }
+                    )
+                    val uiState by threadVm.uiState.collectAsStateWithLifecycle()
+                    ThreadScreen(
+                        uiState = uiState,
+                        onBack = { navController.popBackStack() },
+                        onEditThread = { navController.navigate(Route.Compose(route.id)) },
+                        onDeleteThread = {
+                            threadVm.deleteThread {
+                                navController.popBackStack()
+                            }
+                        },
+                        onCreateReply = { body, source ->
+                            threadVm.createReply(body, source) { _ -> }
+                        },
+                        onUpdateReply = { replyId, body, source ->
+                            threadVm.updateReply(replyId, body, source) { _ -> }
+                        },
+                        onDeleteReply = { replyId ->
+                            threadVm.deleteReply(replyId) { _ -> }
+                        },
+                        onReport = { path, reason ->
+                            threadVm.report(path, reason) { _ -> }
+                        }
+                    )
+                }
+
+                composable<Route.Compose> { backStackEntry ->
+                    val route = backStackEntry.toRoute<Route.Compose>()
+                    val selectedThemeId = container.settingsStore.observe().collectAsStateWithLifecycle(initialValue = null).value?.themeId
+                        ?: container.availableThemes.firstOrNull { it.available }?.id ?: "space"
+                    val composeVm: ComposeViewModel = viewModel(
+                        factory = viewModelFactory {
+                            initializer { ComposeViewModel(container.forumRepository, selectedThemeId, route.threadId) }
+                        }
+                    )
+                    ComposeScreen(
+                        viewModel = composeVm,
+                        onBack = { navController.popBackStack() },
+                        onSuccess = {
+                            scope.launch {
+                                navController.popBackStack()
+                                snackbarHostState.showSnackbar(submitSuccessText)
+                            }
+                        }
+                    )
+                }
+
+                composable<Route.Moderation> {
+                    val moderatorVm: ModeratorViewModel = viewModel(
+                        factory = viewModelFactory {
+                            initializer { ModeratorViewModel(container.forumRepository) }
+                        }
+                    )
+                    val queue by moderatorVm.queue.collectAsStateWithLifecycle()
+                    ModeratorScreen(
+                        viewModel = moderatorVm,
+                        queue = queue,
+                        onBack = { navController.popBackStack() }
                     )
                 }
 
