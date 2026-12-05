@@ -79,38 +79,38 @@
       "id": "space.mars.image.01",
       "subcategoryId": "mars",
       "type": "IMAGE",
-      "title": "Imagine reprezentativă pentru Marte",
-      "body": "O înregistrare vizuală capturată în timpul misiunilor spațiale.",
+      "title": "Peisaj marțian capturat de roverul Opportunity",
+      "body": "Suprafața roșie a planetei Marte fotografiată de misiunea de explorare a NASA.",
       "media": "mars/image.jpg",
-      "mediaAlt": "Imagine spațială detaliată înfățișând Marte.",
+      "mediaAlt": "Fotografie panoramică pe suprafața roșie a planetei Marte cu roci și dune de nisip.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/mars/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/mars/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Peisaj marțian capturat de roverul Opportunity",
+        "url": "https://images-assets.nasa.gov/image/PIA07081/PIA07081~orig.jpg",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
       "id": "space.mars.video.01",
       "subcategoryId": "mars",
       "type": "VIDEO",
-      "title": "Videoclip oficial Marte",
-      "body": "Secvență video surprinsă în spațiul cosmic.",
+      "title": "Zborul elicopterului Ingenuity pe Marte",
+      "body": "Secvență video capturată în timpul misiunii istorice de explorare pe Marte.",
       "media": "mars/video.mp4",
-      "mediaAlt": "Videoclip demonstrativ cu Marte.",
+      "mediaAlt": "Secvență video scurtă înfățișând zborul elicopterului Ingenuity pe Marte.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/mars/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/mars/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Zborul elicopterului Ingenuity pe Marte",
+        "url": "https://images-assets.nasa.gov/video/JPL-20210430-TECHs-0002-Ingenuity%204th%20Flight%20Recap/JPL-20210430-TECHs-0002-Ingenuity%204th%20Flight%20Recap~mobile.mp4",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
@@ -214,38 +214,38 @@
       "id": "space.moon.image.01",
       "subcategoryId": "moon",
       "type": "IMAGE",
-      "title": "Imagine reprezentativă pentru Luna",
-      "body": "O înregistrare vizuală capturată în timpul misiunilor spațiale.",
+      "title": "Răsăritul Pământului văzut din orbita Lunii",
+      "body": "Imagini spectaculoase capturate din spațiul cosmic în timpul misiunilor Artemis.",
       "media": "moon/image.jpg",
-      "mediaAlt": "Imagine spațială detaliată înfățișând Luna.",
+      "mediaAlt": "Celebrul răsărit al Pământului albastru deasupra orizontului pustiu al Lunii.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/moon/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/moon/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Răsăritul Pământului văzut din orbita Lunii",
+        "url": "https://images-assets.nasa.gov/image/art002e016299/art002e016299~orig.jpg",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
       "id": "space.moon.video.01",
       "subcategoryId": "moon",
       "type": "VIDEO",
-      "title": "Videoclip oficial Luna",
-      "body": "Secvență video surprinsă în spațiul cosmic.",
+      "title": "Survol orbital deasupra craterelor lunare",
+      "body": "Înregistrare orbitală a suprafeței lunare realizată de sonda LROC.",
       "media": "moon/video.mp4",
-      "mediaAlt": "Videoclip demonstrativ cu Luna.",
+      "mediaAlt": "Clip video scurt înfățișând craterele și suprafața Lunii.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/moon/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/moon/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Survol orbital deasupra craterelor lunare",
+        "url": "https://images-assets.nasa.gov/video/GSFC_20140717_LROC_m11612_Lunar_Pit/GSFC_20140717_LROC_m11612_Lunar_Pit~mobile.mp4",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
@@ -349,38 +349,38 @@
       "id": "space.sun.image.01",
       "subcategoryId": "sun",
       "type": "IMAGE",
-      "title": "Imagine reprezentativă pentru Soarele",
-      "body": "O înregistrare vizuală capturată în timpul misiunilor spațiale.",
+      "title": "Erupție solară capturată în ultraviolet",
+      "body": "Captură în ultraviolet realizată de observatorul spațial SDO al NASA.",
       "media": "sun/image.jpg",
-      "mediaAlt": "Imagine spațială detaliată înfățișând Soarele.",
+      "mediaAlt": "Imagine spectaculoasă a Soarelui în raze ultraviolete cu erupții solare la margine.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/sun/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/sun/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Erupție solară capturată în ultraviolet",
+        "url": "https://images-assets.nasa.gov/image/PIA26681/PIA26681~orig.jpg",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
       "id": "space.sun.video.01",
       "subcategoryId": "sun",
       "type": "VIDEO",
-      "title": "Videoclip oficial Soarele",
-      "body": "Secvență video surprinsă în spațiul cosmic.",
+      "title": "Dinamica erupțiilor solare în ultraviolet",
+      "body": "Animație time-lapse a activității solare înfățișând erupțiile de plasmă.",
       "media": "sun/video.mp4",
-      "mediaAlt": "Videoclip demonstrativ cu Soarele.",
+      "mediaAlt": "Videoclip uimitor înfățișând bulele de plasmă și erupțiile solare.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/sun/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/sun/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Dinamica erupțiilor solare în ultraviolet",
+        "url": "https://images-assets.nasa.gov/video/GSFC_20140404_SDO_m11517_Flare/GSFC_20140404_SDO_m11517_Flare~mobile.mp4",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
@@ -484,38 +484,38 @@
       "id": "space.jupiter.image.01",
       "subcategoryId": "jupiter",
       "type": "IMAGE",
-      "title": "Imagine reprezentativă pentru Jupiter",
-      "body": "O înregistrare vizuală capturată în timpul misiunilor spațiale.",
+      "title": "Furtunile uriașe din atmosfera lui Jupiter",
+      "body": "Imagini de înaltă rezoluție transmise de sonda spațială Juno.",
       "media": "jupiter/image.jpg",
-      "mediaAlt": "Imagine spațială detaliată înfățișând Jupiter.",
+      "mediaAlt": "Fotografie din spațiu a norilor învolburați și a Marii Pete Roșii de pe Jupiter.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/jupiter/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/jupiter/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Furtunile uriașe din atmosfera lui Jupiter",
+        "url": "https://images-assets.nasa.gov/image/PIA21771/PIA21771~orig.jpg",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
       "id": "space.jupiter.video.01",
       "subcategoryId": "jupiter",
       "type": "VIDEO",
-      "title": "Videoclip oficial Jupiter",
-      "body": "Secvență video surprinsă în spațiul cosmic.",
+      "title": "Misiunea spațială spre jupiter",
+      "body": "Secvențe de imagini asamblate prezentând explorarea sistemului jupiterian.",
       "media": "jupiter/video.mp4",
-      "mediaAlt": "Videoclip demonstrativ cu Jupiter.",
+      "mediaAlt": "Secvență video înfățișând atmosfera planetei Jupiter și sateliții săi.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/jupiter/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/jupiter/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Misiunea spațială spre jupiter",
+        "url": "https://images-assets.nasa.gov/video/Lucy_EP6_Into_the_Unknown/Lucy_EP6_Into_the_Unknown~mobile.mp4",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
@@ -619,38 +619,38 @@
       "id": "space.saturn.image.01",
       "subcategoryId": "saturn",
       "type": "IMAGE",
-      "title": "Imagine reprezentativă pentru Saturn",
-      "body": "O înregistrare vizuală capturată în timpul misiunilor spațiale.",
+      "title": "Inelele maiestuoase ale lui Saturn",
+      "body": "Viziune uimitoare transmisă de misiunea internațională Cassini.",
       "media": "saturn/image.jpg",
-      "mediaAlt": "Imagine spațială detaliată înfățișând Saturn.",
+      "mediaAlt": "Vedere panoramică a planetei Saturn cu inelele sale strălucitoare de gheață.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/saturn/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/saturn/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Inelele maiestuoase ale lui Saturn",
+        "url": "https://images-assets.nasa.gov/image/PIA22766/PIA22766~orig.jpg",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
       "id": "space.saturn.video.01",
       "subcategoryId": "saturn",
       "type": "VIDEO",
-      "title": "Videoclip oficial Saturn",
-      "body": "Secvență video surprinsă în spațiul cosmic.",
+      "title": "Survol al sondei Cassini lângă inelele lui Saturn",
+      "body": "Secvență video capturată în timpul orbitării planetei Saturn.",
       "media": "saturn/video.mp4",
-      "mediaAlt": "Videoclip demonstrativ cu Saturn.",
+      "mediaAlt": "Clip video cu inelele lui Saturn și umbra planetei.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/saturn/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/saturn/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Survol al sondei Cassini lângă inelele lui Saturn",
+        "url": "https://images-assets.nasa.gov/video/ksc_082404_newmoons/ksc_082404_newmoons~mobile.mp4",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
@@ -754,38 +754,38 @@
       "id": "space.venus.image.01",
       "subcategoryId": "venus",
       "type": "IMAGE",
-      "title": "Imagine reprezentativă pentru Venus",
-      "body": "O înregistrare vizuală capturată în timpul misiunilor spațiale.",
+      "title": "Harta radar globală a suprafeței lui Venus",
+      "body": "Hartă topografică a suprafeței lui Venus generată prin semnale radar.",
       "media": "venus/image.jpg",
-      "mediaAlt": "Imagine spațială detaliată înfățișând Venus.",
+      "mediaAlt": "Imagine radar a planetei Venus evidențiind structurile vulcanice.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/venus/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/venus/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Harta radar globală a suprafeței lui Venus",
+        "url": "https://images-assets.nasa.gov/image/PIA00207/PIA00207~orig.jpg",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
       "id": "space.venus.video.01",
       "subcategoryId": "venus",
       "type": "VIDEO",
-      "title": "Videoclip oficial Venus",
-      "body": "Secvență video surprinsă în spațiul cosmic.",
+      "title": "Atmosfera fierbinte a planetei Venus",
+      "body": "Observații atmosferice înfățișând structura și suprafața fierbinte a lui Venus.",
       "media": "venus/video.mp4",
-      "mediaAlt": "Videoclip demonstrativ cu Venus.",
+      "mediaAlt": "Animație video a planetei Venus și a atmosferei sale dense.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/venus/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/venus/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Atmosfera fierbinte a planetei Venus",
+        "url": "https://images-assets.nasa.gov/video/Why%20is%20Venus%20so%20Hot/Why%20is%20Venus%20so%20Hot~mobile.mp4",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
@@ -889,38 +889,38 @@
       "id": "space.comets.image.01",
       "subcategoryId": "comets",
       "type": "IMAGE",
-      "title": "Imagine reprezentativă pentru Comete",
-      "body": "O înregistrare vizuală capturată în timpul misiunilor spațiale.",
+      "title": "Cometa NEOWISE strălucind pe cerul nocturn",
+      "body": "Fotografie astronomică a unei comete strălucitoare apropiate de Soare.",
       "media": "comets/image.jpg",
-      "mediaAlt": "Imagine spațială detaliată înfățișând Comete.",
+      "mediaAlt": "Fotografie a cometei NEOWISE cu coada sa dublă de praf și gaz pe cerul nopții.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/comets/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/comets/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Cometa NEOWISE strălucind pe cerul nocturn",
+        "url": "https://images-assets.nasa.gov/image/PIA18032/PIA18032~orig.jpg",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
       "id": "space.comets.video.01",
       "subcategoryId": "comets",
       "type": "VIDEO",
-      "title": "Videoclip oficial Comete",
-      "body": "Secvență video surprinsă în spațiul cosmic.",
+      "title": "Sosirea misiunii Deep Impact la cometă",
+      "body": "Înregistrări ale misiunii Deep Impact întâlnind nucleul cometei.",
       "media": "comets/video.mp4",
-      "mediaAlt": "Videoclip demonstrativ cu Comete.",
+      "mediaAlt": "Secvență video înfățișând coada cometei împinsă de vântul solar.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/comets/",
         "license": "Public domain (NASA); credit NASA"
       },
       "mediaSource": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/comets/",
-        "license": "Public domain (NASA); credit NASA"
+        "name": "NASA Image and Video Library, Sosirea misiunii Deep Impact la cometă",
+        "url": "https://images-assets.nasa.gov/video/ksc_112904_di_arrives/ksc_112904_di_arrives~orig.mp4",
+        "license": "Public domain (NASA media usage guidelines)"
       }
     },
     {
