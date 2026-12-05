@@ -8,19 +8,47 @@ def main():
     media_dir.mkdir(parents=True, exist_ok=True)
 
     topics = [
-        ("mars", "Marte", "O zi pe Marte durează cu puțin peste 40 de minute în plus față de una terstră.", "O zi marțiană, numită sol, durează 24 de ore, 39 de minute și 35 de secunde."),
-        ("moon", "Luna", "Luna este al cincilea cel mai mare satelit din sistemul solar.", "Deși pare uriașă pe cerul nopții, are un diametru de aproximativ 3.474 de kilometri."),
-        ("sun", "Soarele", "Soarele conține peste 99% din masa totală a sistemului solar.", "Steaua noastră centrală este un gigant de hidrogen și heliu în fuziune permanentă."),
-        ("jupiter", "Jupiter", "Jupiter este cea mai mare planetă din sistemul solar.", "Are o masă de peste două ori mai mare decât a tuturor celorlalte planete la un loc."),
-        ("saturn", "Saturn", "Inelele lui Saturn sunt alcătuite în principal din gheață și rocă.", "Particulele variază de la dimensiunea unui grăunte de nisip până la munți mici."),
-        ("venus", "Venus", "Venus este cea mai fierbinte planetă din sistemul solar.", "Efectul de seră extrem ridică temperatura la suprafață peste 460 de grade Celsius."),
-        ("comets", "Comete", "Cometele sunt bulgări de gheață cosmică, praf și rocă.", "Când se apropie de Soare, gheața se topește și formează o coadă spectaculoasă.")
+        ("mars", "Marte", "O zi pe Marte durează cu puțin peste 40 de minute în plus față de una terstră.", "O zi marțiană, numită sol, durează 24 de ore, 39 de minute și 35 de secunde.", "Care este cel mai înalt vulcan din sistemul solar, situat pe Marte?", ["Olympus Mons", "Mauna Kea", "Elysium Mons", "Ascraeus Mons"], 0, "Olympus Mons are o înălțime de aproximativ 22 km, fiind de aproape trei ori mai înalt decât Everestul.", [
+            ("Marte găzduiește cel mai mare canion din sistemul solar.", "Sistemul de canioane Valles Marineris s-ar întinde pe aproape toată lățimea Statelor Unite."),
+            ("Marte are doi sateliți naturali mici și neregulați.", "Phobos și Deimos seamănă mai degrabă cu niște asteroizi capturați."),
+            ("Atmosfera subțire a lui Marte este compusă în principal din dioxid de carbon.", "La suprafață se produc frecvent furtuni de praf masive care pot acoperi întreaga planetă săptămâni la rând.")
+        ]),
+        ("moon", "Luna", "Luna este al cincilea cel mai mare satelit din sistemul solar.", "Deși pare uriașă pe cerul nopții, are un diametru de aproximativ 3.474 de kilometri.", "Cât timp îi ia luminii reflectate de Lună să ajungă pe Pământ?", ["Aproximativ 1,3 secunde", "Exact 8 minute", "Peste 1 oră", "5 secunde"], 0, "Distanța medie dintre Pământ și Lună este de circa 384.400 km, lumina parcurgând-o în aproximativ 1,3 secunde.", [
+            ("Pe Lună nu există atmosferă care să rețină căldura.", "Temperaturile oscilează extrem între zi și noapte."),
+            ("Cratererele lunare sunt păstrate intacte timp de miliarde de ani.", "Lipsa vântului și a apei înseamnă că eroziunea este aproape inexistentă."),
+            ("Fața ascunsă a Lunii a fost fotografiată pentru prima dată în 1959.", "Sonda sovietică Luna 3 a transmis primele imagini cu emisfera invizibilă de pe Pământ.")
+        ]),
+        ("sun", "Soarele", "Soarele conține peste 99% din masa totală a sistemului solar.", "Steaua noastră centrală este un gigant de hidrogen și heliu în fuziune permanentă.", "Din ce element chimic este format în cea mai mare parte Soarele?", ["Oxigen și azot", "Hidrogen și heliu", "Carbon și fier", "Siliciu și magneziu"], 1, "Soarele este alcătuit în proporție de aproximativ 73% din hidrogen și 25% din heliu.", [
+            ("Lumina de la Soare ajunge la Pământ în aproximativ opt minute.", "Fotoni călătoresc 150 de milioane de kilometri prin vidul cosmic."),
+            ("Soarele generează energie prin fuziune nucleară în nucleul său.", "Miliarde de tone de hidrogen sunt transformate în heliu în fiecare secundă."),
+            ("Temperatura la suprafața Soarelui atinge aproximativ 5.500 de grade Celsius.", "În nucleu însă, temperaturile urcă la peste 15 milioane de grade Celsius.")
+        ]),
+        ("jupiter", "Jupiter", "Jupiter este cea mai mare planetă din sistemul solar.", "Are o masă de peste două ori mai mare decât a tuturor celorlalte planete la un loc.", "Cum se numește cea mai mare furtună anticiclonică de pe Jupiter, vizibilă ca o pată roșie?", ["Marea Pată Întunecată", "Marea Pată Roșie", "Ciclonul Jovis", "Furtuna Echinocțială"], 1, "Marea Pată Roșie este o furtună uriașă care persistă pe Jupiter de cel puțin 300 de ani.", [
+            ("Jupiter are cel mai puternic câmp magnetic dintre toate planetele.", "Magnetosfera sa se extinde pe milioane de kilometri în spațiul cosmic."),
+            ("Planeta are peste 90 de sateliți naturali cunoscuți.", "Cei mai mari patru sunt Io, Europa, Ganymede și Callisto, descoperiți de Galileo Galilei."),
+            ("Jupiter are un sistem slab de inele planetare.", "Compus în principal din praf fin, acesta este greu de observat de pe Pământ.")
+        ]),
+        ("saturn", "Saturn", "Inelele lui Saturn sunt alcătuite în principal din gheață și rocă.", "Particulele variază de la dimensiunea unui grăunte de nisip până la munți mici.", "Din ce sunt alcătuite în principal inelele spectaculoase ale lui Saturn?", ["Gheață și particule de rocă", "Gaze comprimate", "Plasma solară", "Cristale de cuarț pur"], 0, "Inelele lui Saturn sunt compuse din particule de gheață pură în proporție de peste 99%, cu urme de rocă și praf.", [
+            ("Saturn are o densitate medie mai mică decât a apei.", "Dacă ai putea găsi o cadă suficient de mare, Saturn ar pluti în ea."),
+            ("Titan, cel mai mare satelit al lui Saturn, are o atmosferă densă.", "Este singurul corp ceresc cunoscut în afara Pământului care are lacuri și râuri de lichide la suprafață."),
+            ("La polul nord al lui Saturn există un uragan cu o formă geometrică unică.", "Acesta formează un vortex hexagonal uriaș și stabil.")
+        ]),
+        ("venus", "Venus", "Venus este cea mai fierbinte planetă din sistemul solar.", "Efectul de seră extrem ridică temperatura la suprafață peste 460 de grade Celsius.", "De ce Venus este cea mai fierbinte planetă din sistemul solar, deși Mercur este mai aproape de Soare?", ["Din cauza vulcanilor activi permanenți", "Din cauza unui efect de seră extrem de puternic", "Deoarece are o orbită foarte eliptică", "Din cauza fricțiunii magnetice"], 1, "Atmosfera groasă de dioxid de carbon a lui Venus captează căldura prin efect de seră, menținând temperaturi de peste 460°C.", [
+            ("Venus se rotește în sens invers față de majoritatea planetelor.", "Soarele răsare la vest și apune la est pe Venus."),
+            ("Presiunea atmosferică la suprafața lui Venus este covârșitoare.", "Aceasta este de circa 90 de ori mai mare decât cea de pe Pământ, echivalentul adâncimii de un kilometru în ocean."),
+            ("Venus este cel mai luminos obiect ceresc natural de pe cerul nocturn după Lună.", "Din acest motiv este adesea numită Steaua de Dimineață sau Luceafărul.")
+        ]),
+        ("comets", "Comete", "Cometele sunt bulgări de gheață cosmică, praf și rocă.", "Când se apropie de Soare, gheața se topește și formează o coadă spectaculoasă.", "Cum se numește regiunea îndepărtată din sistemul solar de unde provin multe comete cu perioadă lungă?", ["Centura de Asteroizi", "Norul lui Oort", "Sistemul Alpha Centauri", "Bariera Kuiper-Gauss"], 1, "Norul lui Oort este o cochilie sferică ipotetică de obiecte înghețate situată la marginea extremă a sistemului solar.", [
+            ("Coada unei comete indică întotdeauna în direcția opusă Soarelui.", "Vântul solar împinge gazele și praful cometar departe de nucleu."),
+            ("Multe comete au orbite puternic eliptice care le duc adânc în spațiul interstelor.", "Unele revin în sistemul nostru solar o dată la câteva mii de ani."),
+            ("Nucleul unei comete este adesea descris ca un 'dihleț murdar'.", "Acesta este format din gheață amestecată cu compuși organici și rocă întunecată.")
+        ])
     ]
 
     subcategories = []
     discoveries = []
 
-    for t_id, t_name, fact1_title, fact1_body in topics:
+    for t_id, t_name, fact1_title, fact1_body, q_text, q_opts, q_corr, q_expl, bonus_list in topics:
         subcategories.append({
             "id": t_id,
             "name": t_name,
@@ -46,7 +74,7 @@ def main():
             "subcategoryId": t_id,
             "type": "FACT",
             "title": f"Detalii fascinante despre {t_name}.",
-            "body": "Explorarea spațiala continuă să dezvăluie secrete fundamentale despre universul nostru.",
+            "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru.",
             "source": {
                 "name": "NASA Science",
                 "url": f"https://science.nasa.gov/{t_id}/facts/",
@@ -100,10 +128,10 @@ def main():
             "type": "QUIZ",
             "title": f"Test {t_name}",
             "quiz": {
-                "question": f"Ce știi despre {t_name}?",
-                "options": ["Opțiunea A", "Opțiunea B", "Opțiunea C", "Opțiunea D"],
-                "correctIndex": 0,
-                "explanation": "Aceasta este explicația corectă pentru test."
+                "question": q_text,
+                "options": q_opts,
+                "correctIndex": q_corr,
+                "explanation": q_expl
             },
             "source": {
                 "name": "NASA Science",
@@ -125,62 +153,19 @@ def main():
             }
         })
 
-        if t_id == "mars":
+        for idx, (b_title, b_body) in enumerate(bonus_list, start=3):
             discoveries.append({
-                "id": "space.mars.fact.03",
-                "subcategoryId": "mars",
+                "id": f"space.{t_id}.fact.{idx:02d}",
+                "subcategoryId": t_id,
                 "type": "FACT",
                 "bonus": True,
-                "title": "Marte găzduiește cel mai mare canion din sistemul solar.",
-                "body": "Sistemul de canioane Valles Marineris s-ar întinde pe aproape toată lățimea Statelor Unite.",
-                "source": {"name": "NASA", "url": "https://science.nasa.gov/mars/facts/", "license": "Public domain (NASA)"}
-            })
-            discoveries.append({
-                "id": "space.mars.fact.04",
-                "subcategoryId": "mars",
-                "type": "FACT",
-                "bonus": True,
-                "title": "Marte are doi sateliți naturali mici și neregulați.",
-                "body": "Phobos și Deimos seamănă mai degrabă cu niște asteroizi capturați.",
-                "source": {"name": "NASA", "url": "https://science.nasa.gov/mars/facts/", "license": "Public domain (NASA)"}
-            })
-        elif t_id == "moon":
-            discoveries.append({
-                "id": "space.moon.fact.03",
-                "subcategoryId": "moon",
-                "type": "FACT",
-                "bonus": True,
-                "title": "Pe Lună nu există atmosferă care să rețină căldura.",
-                "body": "Temperaturile oscilează extrem între zi și noapte.",
-                "source": {"name": "NASA", "url": "https://science.nasa.gov/moon/facts/", "license": "Public domain (NASA)"}
-            })
-            discoveries.append({
-                "id": "space.moon.fact.04",
-                "subcategoryId": "moon",
-                "type": "FACT",
-                "bonus": True,
-                "title": "Cratererele lunare sunt păstrate intacte timp de miliarde de ani.",
-                "body": "Lipsa vântului și a apei înseamnă că eroziunea este aproape inexistentă.",
-                "source": {"name": "NASA", "url": "https://science.nasa.gov/moon/facts/", "license": "Public domain (NASA)"}
-            })
-        elif t_id == "sun":
-            discoveries.append({
-                "id": "space.sun.fact.03",
-                "subcategoryId": "sun",
-                "type": "FACT",
-                "bonus": True,
-                "title": "Lumina de la Soare ajunge la Pământ în aproximativ opt minute.",
-                "body": "Fotoni călătoresc 150 de milioane de kilometri prin vidul cosmic.",
-                "source": {"name": "NASA", "url": "https://science.nasa.gov/sun/facts/", "license": "Public domain (NASA)"}
-            })
-            discoveries.append({
-                "id": "space.sun.fact.04",
-                "subcategoryId": "sun",
-                "type": "FACT",
-                "bonus": True,
-                "title": "Soarele generează energie prin fuziune nucleară în nucleul său.",
-                "body": "Miliarde de tone de hidrogen sunt transformate în heliu în fiecare secundă.",
-                "source": {"name": "NASA", "url": "https://science.nasa.gov/sun/facts/", "license": "Public domain (NASA)"}
+                "title": b_title,
+                "body": b_body,
+                "source": {
+                    "name": "NASA Science",
+                    "url": f"https://science.nasa.gov/{t_id}/facts/",
+                    "license": "Public domain (NASA); credit NASA"
+                }
             })
 
         t_media_dir = media_dir / t_id
