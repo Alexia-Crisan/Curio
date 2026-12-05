@@ -1,0 +1,109 @@
+{
+  "status": "candidate",
+  "theme": "art",
+  "topic": {
+    "id": "met-336327",
+    "name": "Corridor in the Asylum"
+  },
+  "discoveries": [
+    {
+      "id": "art.met-336327.image.01",
+      "type": "IMAGE",
+      "title": "„Corridor in the Asylum”",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/336327",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Corridor in the Asylum”, Vincent van Gogh, Metropolitan Museum of Art"
+      },
+      "body": "Din colecția Metropolitan Museum of Art.",
+      "media": "art/met-336327.jpg",
+      "mediaAlt": ""
+    },
+    {
+      "id": "art.met-336327.fact.01",
+      "type": "FACT",
+      "title": "Muzeul încadrează „Corridor in the Asylum” la: desen.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/336327",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Corridor in the Asylum”, Vincent van Gogh, Metropolitan Museum of Art"
+      }
+    },
+    {
+      "id": "art.met-336327.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „Corridor in the Asylum”?",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/336327",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Corridor in the Asylum”, Vincent van Gogh, Metropolitan Museum of Art"
+      },
+      "quiz": {
+        "question": "Cine a creat „Corridor in the Asylum”?",
+        "options": [
+          "Johannes Vermeer",
+          "Vincent van Gogh",
+          "Ancient Greek",
+          "Georges Seurat"
+        ],
+        "correctIndex": 1,
+        "explanation": "Fișa din colecția Metropolitan Museum of Art o atribuie lui Vincent van Gogh."
+      }
+    },
+    {
+      "id": "art.met-336327.fact.02",
+      "type": "FACT",
+      "title": "„Corridor in the Asylum” măsoară 65,1 × 49,1 cm.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/336327",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Corridor in the Asylum”, Vincent van Gogh, Metropolitan Museum of Art"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.met-336327.fact.03",
+      "type": "FACT",
+      "title": "„Corridor in the Asylum” se află astăzi în colecția Metropolitan Museum of Art.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/336327",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Corridor in the Asylum”, Vincent van Gogh, Metropolitan Museum of Art"
+      }
+    },
+    {
+      "id": "art.met-336327.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „Corridor in the Asylum”",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/336327",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Corridor in the Asylum”, Vincent van Gogh, Metropolitan Museum of Art"
+      },
+      "body": "În colecția Metropolitan Museum of Art."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "met",
+    "sourceId": "336327",
+    "pageUrl": "https://www.metmuseum.org/art/collection/search/336327",
+    "license": "CC0 1.0 (Met Open Access); public-domain work",
+    "creditLine": "Bequest of Abby Aldrich Rockefeller, 1948",
+    "imageUrl": "https://images.metmuseum.org/CRDImages/dp/original/DT365509.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "",
+    "altHint": "",
+    "warnings": [
+      "topic.name: scrie numele topicului în română (traducerea titlului sau titlul original, dacă e un nume propriu)",
+      "know.01: înlocuiește textul cu detaliul ascuns (300–1000 de caractere, în română, verificat pe pagina muzeului)"
+    ]
+  }
+}

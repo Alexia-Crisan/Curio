@@ -6,8 +6,10 @@ from pathlib import Path
 
 from . import artic, met
 from .build import build_all, load_template, write_candidates
+from .localize import load_glossary, untranslated
+from .media import shrink_image, ShrinkError
 from .http import Client, FetchError, user_agent
-from .promote import MAX_IMAGE_BYTES, promote
+from .promote import MAX_IMAGE_BYTES, append_sources, promote
 
 TOOL_ROOT = Path(__file__).resolve().parent.parent
 REPO_ROOT = TOOL_ROOT.parent.parent
@@ -45,7 +47,17 @@ def command_fetch(args):
 def command_build(args):
     template = load_template(args.template)
     records = read_records(args.records)
-    candidates, skipped = build_all(template, records)
+    glossary = None
+    language = template.get("language", "en")
+    glossary_path = Path(args.glossary) if args.glossary else TOOL_ROOT / "glossary" / (language + ".json")
+    if language != "en":
+        if not glossary_path.is_file():
+            print("missing glossary " + str(glossary_path) + " for language " + language, file=sys.stderr)
+            return 2
+        glossary = load_glossary(glossary_path)
+        for field, values in untranslated(records, glossary).items():
+            print("  no translation in the glossary for " + field + ": " + "; ".join(values))
+    candidates, skipped = build_all(template, records, glossary)
     written, kept = write_candidates(candidates, args.out, args.overwrite)
     print("records " + str(len(records)) + ", candidates built " + str(len(candidates)) + ", written " + str(len(written)) + ", kept existing " + str(len(kept)) + ", skipped " + str(len(skipped)))
     for topic_id, reason in skipped:
@@ -75,8 +87,17 @@ def command_images(args):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
         count += 1
-        note = "  TOO LARGE: shrink under 300 KB before copying" if len(data) > MAX_IMAGE_BYTES else ""
+        note = "  TOO LARGE: shrink under 300 KB before copying" if len(data) > MAX_IMAGE_BYTES and not args.shrink else ""
         print(str(target) + " " + str(len(data) // 1024) + " KB" + note)
+        if args.shrink:
+            media = next(entry["media"] for entry in candidate["discoveries"] if entry.get("media"))
+            destination = Path(args.media_root) / media
+            try:
+                size = shrink_image(target, destination)
+            except ShrinkError as error:
+                print("  could not shrink: " + str(error), file=sys.stderr)
+                return 2
+            print("  shrunk to " + str(size // 1024) + " KB -> " + str(destination))
     print("downloaded " + str(count) + " images")
     return 0
 
@@ -95,6 +116,9 @@ def command_promote(args):
     print("promoted: " + (", ".join(report["promoted"]) or "none"))
     if report["promoted"]:
         print(("written to " if args.write else "dry run, nothing written; would write to ") + str(target))
+        if args.write:
+            sources = Path(args.sources) if args.sources else ASSETS / "SOURCES.md"
+            print("added " + str(append_sources(sources, data)) + " rows to " + str(sources))
         if not args.write:
             print("run again with --write after reading the list above")
     return 1 if report["refused"] else 0
@@ -119,11 +143,14 @@ def parser():
     build.add_argument("--records", default=str(TOOL_ROOT / "records"))
     build.add_argument("--out", required=True)
     build.add_argument("--overwrite", action="store_true")
+    build.add_argument("--glossary", default=None)
     build.set_defaults(run=command_build)
 
     images = sub.add_parser("images")
     images.add_argument("--candidates", required=True)
     images.add_argument("--images", default=str(TOOL_ROOT / "images"))
+    images.add_argument("--shrink", action="store_true", help="also write a copy under 300 KB into the app media folder (needs Pillow)")
+    images.add_argument("--media-root", default=str(ASSETS / "media"))
     images.set_defaults(run=command_images)
 
     prom = sub.add_parser("promote")
@@ -134,6 +161,7 @@ def parser():
     prom.add_argument("--media-root", default=None)
     prom.add_argument("--allow-warnings", action="store_true")
     prom.add_argument("--write", action="store_true")
+    prom.add_argument("--sources", default=None)
     prom.set_defaults(run=command_promote)
     return root
 

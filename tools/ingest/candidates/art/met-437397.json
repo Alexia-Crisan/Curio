@@ -1,0 +1,110 @@
+{
+  "status": "candidate",
+  "theme": "art",
+  "topic": {
+    "id": "met-437397",
+    "name": "Self-Portrait"
+  },
+  "discoveries": [
+    {
+      "id": "art.met-437397.image.01",
+      "type": "IMAGE",
+      "title": "„Self-Portrait”, de Rembrandt (Rembrandt van Rijn)",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/437397",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Self-Portrait”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "body": "Datare: 1660, după fișa muzeului.",
+      "media": "art/met-437397.jpg",
+      "mediaAlt": ""
+    },
+    {
+      "id": "art.met-437397.fact.01",
+      "type": "FACT",
+      "title": "Tehnica lucrării „Self-Portrait”: ulei pe pânză.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/437397",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Self-Portrait”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "body": "Așa descrie muzeul materialele din care e făcută."
+    },
+    {
+      "id": "art.met-437397.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „Self-Portrait”?",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/437397",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Self-Portrait”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "quiz": {
+        "question": "Cine a creat „Self-Portrait”?",
+        "options": [
+          "Paul Cézanne",
+          "Rembrandt (Rembrandt van Rijn)",
+          "Katsushika Hokusai",
+          "Gustave Le Gray"
+        ],
+        "correctIndex": 1,
+        "explanation": "Fișa din colecția Metropolitan Museum of Art o atribuie lui Rembrandt (Rembrandt van Rijn)."
+      }
+    },
+    {
+      "id": "art.met-437397.fact.02",
+      "type": "FACT",
+      "title": "„Self-Portrait” măsoară 80,3 × 67,3 cm.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/437397",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Self-Portrait”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.met-437397.fact.03",
+      "type": "FACT",
+      "title": "„Self-Portrait” se află astăzi în colecția Metropolitan Museum of Art.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/437397",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Self-Portrait”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      }
+    },
+    {
+      "id": "art.met-437397.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „Self-Portrait”",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/437397",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Self-Portrait”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "body": "Rembrandt (Rembrandt van Rijn), 1660. Tehnica: ulei pe pânză. În colecția Metropolitan Museum of Art."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "met",
+    "sourceId": "437397",
+    "pageUrl": "https://www.metmuseum.org/art/collection/search/437397",
+    "license": "CC0 1.0 (Met Open Access); public-domain work",
+    "creditLine": "Bequest of Benjamin Altman, 1913",
+    "imageUrl": "https://images.metmuseum.org/CRDImages/ep/original/DP-16323-001.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "",
+    "altHint": "",
+    "warnings": [
+      "topic.name: scrie numele topicului în română (traducerea titlului sau titlul original, dacă e un nume propriu)",
+      "know.01: înlocuiește textul cu detaliul ascuns (300–1000 de caractere, în română, verificat pe pagina muzeului)"
+    ]
+  }
+}

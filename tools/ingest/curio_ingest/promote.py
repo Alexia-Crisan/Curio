@@ -163,3 +163,27 @@ def write_target(target, data):
     temp = path.with_name(path.name + ".tmp")
     temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.replace(temp, path)
+
+
+def sources_rows(data, existing_text):
+    """Markdown rows for SOURCES.md, one per discovery of the theme file that is not listed yet."""
+    names = {sub["id"]: sub["name"] for sub in data.get("subcategories", [])}
+    rows = []
+    for entry in data.get("discoveries", []):
+        if "| " + entry["id"] + " " in existing_text or "| " + entry["id"] + "|" in existing_text:
+            continue
+        source = entry["source"]
+        cells = [entry["id"], names.get(entry["subcategoryId"], entry["subcategoryId"]), source["name"], source["url"], source["license"]]
+        rows.append("| " + " | ".join(cell.replace("|", "/") for cell in cells) + " |")
+    return rows
+
+
+def append_sources(sources_path, data):
+    path = Path(sources_path)
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    rows = sources_rows(data, text)
+    if rows:
+        if text and not text.endswith("\n"):
+            text += "\n"
+        path.write_text(text + "\n".join(rows) + "\n", encoding="utf-8")
+    return len(rows)

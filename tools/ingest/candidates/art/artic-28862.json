@@ -1,0 +1,111 @@
+{
+  "status": "candidate",
+  "theme": "art",
+  "topic": {
+    "id": "artic-28862",
+    "name": "A Peasant Woman Digging in Front of Her Cottage"
+  },
+  "discoveries": [
+    {
+      "id": "art.artic-28862.image.01",
+      "type": "IMAGE",
+      "title": "„A Peasant Woman Digging in Front of Her Cottage”, de Vincent van Gogh",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/28862",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„A Peasant Woman Digging in Front of Her Cottage”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Datare: cca. 1885, după fișa muzeului.",
+      "media": "art/artic-28862.jpg",
+      "mediaAlt": ""
+    },
+    {
+      "id": "art.artic-28862.fact.01",
+      "type": "FACT",
+      "title": "Tehnica lucrării „A Peasant Woman Digging in Front of Her Cottage”: ulei pe pânză.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/28862",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„A Peasant Woman Digging in Front of Her Cottage”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Așa descrie muzeul materialele din care e făcută."
+    },
+    {
+      "id": "art.artic-28862.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „A Peasant Woman Digging in Front of Her Cottage”?",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/28862",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„A Peasant Woman Digging in Front of Her Cottage”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "quiz": {
+        "question": "Cine a creat „A Peasant Woman Digging in Front of Her Cottage”?",
+        "options": [
+          "Katsushika Hokusai",
+          "Vincent van Gogh",
+          "Johannes Vermeer",
+          "Pieter de Hooch"
+        ],
+        "correctIndex": 1,
+        "explanation": "Fișa din colecția Art Institute of Chicago o atribuie lui Vincent van Gogh."
+      }
+    },
+    {
+      "id": "art.artic-28862.fact.02",
+      "type": "FACT",
+      "title": "„A Peasant Woman Digging in Front of Her Cottage” măsoară 31,3 × 42 cm.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/28862",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„A Peasant Woman Digging in Front of Her Cottage”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.artic-28862.fact.03",
+      "type": "FACT",
+      "title": "„A Peasant Woman Digging in Front of Her Cottage” provine din Țările de Jos.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/28862",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„A Peasant Woman Digging in Front of Her Cottage”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Locul de origine, după fișa muzeului."
+    },
+    {
+      "id": "art.artic-28862.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „A Peasant Woman Digging in Front of Her Cottage”",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/28862",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„A Peasant Woman Digging in Front of Her Cottage”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Vincent van Gogh, cca. 1885. Tehnica: ulei pe pânză. În colecția Art Institute of Chicago."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "artic",
+    "sourceId": "28862",
+    "pageUrl": "https://www.artic.edu/artworks/28862",
+    "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+    "creditLine": "Bequest of Dr. John J. Ireland",
+    "imageUrl": "https://www.artic.edu/iiif/2/1d3a275d-45dd-6026-b6ed-d7d8df417a3d/full/843,/0/default.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "",
+    "altHint": "Painting in tones of gray and brown, with some green and blue, of a woman digging with a garden tool before a structure with a thatched roof that descends almost to the ground. Above her the sky is gray and blue, a haze of clouds.",
+    "warnings": [
+      "topic.name: scrie numele topicului în română (traducerea titlului sau titlul original, dacă e un nume propriu)",
+      "know.01: înlocuiește textul cu detaliul ascuns (300–1000 de caractere, în română, verificat pe pagina muzeului)"
+    ]
+  }
+}

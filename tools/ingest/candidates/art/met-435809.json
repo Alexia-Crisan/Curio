@@ -1,0 +1,106 @@
+{
+  "status": "approved",
+  "theme": "art",
+  "topic": {
+    "id": "met-435809",
+    "name": "Secerișul"
+  },
+  "discoveries": [
+    {
+      "id": "art.met-435809.image.01",
+      "type": "IMAGE",
+      "title": "„Secerișul”, de Pieter Bruegel cel Bătrân",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/435809",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Secerișul”, Pieter Bruegel cel Bătrân, Metropolitan Museum of Art"
+      },
+      "body": "Datare: 1565, după fișa muzeului.",
+      "media": "art/met-435809.jpg",
+      "mediaAlt": "Pictură renascentistă înfățișând țărani secerând grâul și odihnindu-se la umbră într-o zi caldă de vară."
+    },
+    {
+      "id": "art.met-435809.fact.01",
+      "type": "FACT",
+      "title": "Muzeul încadrează „Secerișul” la: pictură.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/435809",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Secerișul”, Pieter Bruegel cel Bătrân, Metropolitan Museum of Art"
+      }
+    },
+    {
+      "id": "art.met-435809.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „Secerișul”?",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/435809",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Secerișul”, Pieter Bruegel cel Bătrân, Metropolitan Museum of Art"
+      },
+      "quiz": {
+        "question": "Cine a creat „Secerișul”?",
+        "options": [
+          "Pieter Bruegel cel Bătrân",
+          "Paul Cézanne",
+          "Ancient Greek",
+          "Johannes Vermeer"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fișa din colecția Metropolitan Museum of Art o atribuie lui Pieter Bruegel cel Bătrân."
+      }
+    },
+    {
+      "id": "art.met-435809.fact.02",
+      "type": "FACT",
+      "title": "„Secerișul” măsoară 119 × 162 cm.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/435809",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Secerișul”, Pieter Bruegel cel Bătrân, Metropolitan Museum of Art"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.met-435809.fact.03",
+      "type": "FACT",
+      "title": "„Secerișul” se află astăzi în colecția Metropolitan Museum of Art.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/435809",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Secerișul”, Pieter Bruegel cel Bătrân, Metropolitan Museum of Art"
+      }
+    },
+    {
+      "id": "art.met-435809.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „Secerișul”",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/435809",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Secerișul”, Pieter Bruegel cel Bătrân, Metropolitan Museum of Art"
+      },
+      "body": "Pictată de marele artist flandrez Pieter Bruegel cel Bătrân în 1565, această capodoperă face parte dintr-o serie de șase tablouri care descriu anotimpurile și muncile câmpului. Scena surprinde o zi toridă de vară în care secerătorii adună grâul copt: unii lucrează intens cu secerile printre spice, în timp ce alții mănâncă și se odihnesc la umbră într-o zi călduroasă. Bruegel îmbină măiestrit realismul cotidian al vieții rurale cu un peisaj panoramic uluitor ce se deschide spre mare. Detaliile vii și compoziția armonioasă reflectă respectul profund al artistului pentru legătura omului cu natura și ritmurile etern valabile ale agriculturii."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "met",
+    "sourceId": "435809",
+    "pageUrl": "https://www.metmuseum.org/art/collection/search/435809",
+    "license": "CC0 1.0 (Met Open Access); public-domain work",
+    "creditLine": "Rogers Fund, 1919",
+    "imageUrl": "https://images.metmuseum.org/CRDImages/ep/original/DP119115.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "Dev A",
+    "altHint": "The Harvesters by Pieter Bruegel cel Bătrân.",
+    "warnings": []
+  }
+}

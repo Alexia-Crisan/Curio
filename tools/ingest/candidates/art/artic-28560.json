@@ -1,0 +1,107 @@
+{
+  "status": "approved",
+  "theme": "art",
+  "topic": {
+    "id": "artic-28560",
+    "name": "Dormitorul"
+  },
+  "discoveries": [
+    {
+      "id": "art.artic-28560.image.01",
+      "type": "IMAGE",
+      "title": "„Dormitorul”, de Vincent van Gogh",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/28560",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Dormitorul”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Datare: 1889, după fișa muzeului.",
+      "media": "art/artic-28560.jpg",
+      "mediaAlt": "Pictură în ulei cu pereți albaștri, fereastră verde, pat din lemn și așternuturi roșii."
+    },
+    {
+      "id": "art.artic-28560.fact.01",
+      "type": "FACT",
+      "title": "Tehnica lucrării „Dormitorul”: ulei pe pânză.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/28560",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Dormitorul”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Așa descrie muzeul materialele din care e făcută."
+    },
+    {
+      "id": "art.artic-28560.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „Dormitorul”?",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/28560",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Dormitorul”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "quiz": {
+        "question": "Cine a creat „Dormitorul”?",
+        "options": [
+          "Rembrandt (Rembrandt van Rijn)",
+          "Georges Seurat",
+          "Vincent van Gogh",
+          "Gustave Le Gray"
+        ],
+        "correctIndex": 2,
+        "explanation": "Fișa din colecția Art Institute of Chicago o atribuie lui Vincent van Gogh."
+      }
+    },
+    {
+      "id": "art.artic-28560.fact.02",
+      "type": "FACT",
+      "title": "„Dormitorul” măsoară 73,6 × 92,3 cm.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/28560",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Dormitorul”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.artic-28560.fact.03",
+      "type": "FACT",
+      "title": "„Dormitorul” se află astăzi în colecția Art Institute of Chicago.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/28560",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Dormitorul”, Vincent van Gogh, Art Institute of Chicago"
+      }
+    },
+    {
+      "id": "art.artic-28560.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „Dormitorul”",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/28560",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Dormitorul”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Această celebra pânză pictată de Vincent van Gogh în 1889 înfățișează camera sa din „Casa Galbenă” din Arles, Franța. Van Gogh a scris în scrisorile sale că a dorit ca acest tablou să transmită un sentiment absolut de odihnă și liniște, folosind culori simple, majore și contrastante: pereții violeți-pal, patul din lemn galben și cuvertura roșie aprinsă. Deși perspectiva părea intenționat deformată pentru a crea o atmosferă de vis și intimitate, liniile oblice ale mobilierului au fost gândite cu precizie pentru a da stabilitate camerei. Această versiune aflată la Chicago este una dintre cele trei replici pe care artistul le-a creat după originalul său."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "artic",
+    "sourceId": "28560",
+    "pageUrl": "https://www.artic.edu/artworks/28560",
+    "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+    "creditLine": "Helen Birch Bartlett Memorial Collection",
+    "imageUrl": "https://www.artic.edu/iiif/2/6644829f-f292-c5c4-a73c-0356a6fdbf0d/full/843,/0/default.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "Dev A",
+    "altHint": "Painting of bedroom, blue walls, green window, tan bed, red bedding.",
+    "warnings": []
+  }
+}

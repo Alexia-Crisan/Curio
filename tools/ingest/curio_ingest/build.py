@@ -4,11 +4,14 @@ import re
 from pathlib import Path
 
 from .licenses import is_allowed
+from .localize import localize_record
 from .records import RECORD_FIELDS, clean
 
 PLACEHOLDER = re.compile(r"\{([a-z_]+)\}")
 CONTEXT_FIELDS = ("theme", "topic_id")
 BODY_LIMIT = 220
+KNOWLEDGE_BODY_LIMIT = 1000
+LANGUAGES = ("en", "ro")
 TITLE_LIMIT = 140
 NAME_LIMIT = 80
 CARD_TYPES = ("FACT", "ARTICLE", "QUIZ", "IMAGE", "VIDEO", "SOURCE", "KNOWLEDGE")
@@ -48,6 +51,8 @@ def validate_template(template):
     for key in ("theme", "cards"):
         if key not in template:
             raise TemplateError("Template misses " + key)
+    if template.get("language", "en") not in LANGUAGES:
+        raise TemplateError("Unknown language " + repr(template.get("language")))
     ids = set()
     for card in template["cards"]:
         card_id = card.get("id", "")
@@ -60,6 +65,8 @@ def validate_template(template):
             raise TemplateError("Bad type in " + card_id)
         if not card.get("variants"):
             raise TemplateError("No variants in " + card_id)
+        if "reviewNote" in card and not isinstance(card["reviewNote"], str):
+            raise TemplateError("reviewNote must be text in " + card_id)
         for variant in card["variants"]:
             requires = variant.get("requires", [])
             for name in requires:
@@ -127,20 +134,25 @@ def context_of(record):
     return context
 
 
-def attribution_of(record):
-    parts = ["“" + record["title"] + "”"]
+def quote(text, language):
+    return ("„" + text + "”") if language == "ro" else ("“" + text + "”")
+
+
+def attribution_of(record, language="en"):
+    parts = [quote(record["title"], language)]
     if record["artist"]:
         parts.append(record["artist"])
     parts.append(record["museum"])
     return ", ".join(parts)
 
 
-def source_of(record):
+def source_of(record, language="en"):
+    suffix = ", colecția online" if language == "ro" else ", collection online"
     return {
-        "name": record["museum"] + ", collection online",
+        "name": record["museum"] + suffix,
         "url": record["page_url"],
         "license": record["license"],
-        "attribution": attribution_of(record),
+        "attribution": attribution_of(record, language),
     }
 
 
@@ -155,7 +167,7 @@ def build_card(template, card, record, pool, theme, topic_id):
             "id": theme + "." + topic_id + "." + card["id"],
             "type": card["type"],
             "title": render(variant.get("title", ""), context),
-            "source": source_of(record),
+            "source": source_of(record, template.get("language", "en")),
         }
         if variant.get("body"):
             entry["body"] = render(variant["body"], context)
@@ -171,19 +183,21 @@ def build_card(template, card, record, pool, theme, topic_id):
     return None
 
 
-def warnings_of(topic_name, discoveries):
-    found = []
+def warnings_of(topic_name, discoveries, notes=()):
+    found = list(notes)
     if len(topic_name) > NAME_LIMIT:
         found.append("topic name longer than " + str(NAME_LIMIT) + " characters")
     for entry in discoveries:
         if len(entry["title"]) > TITLE_LIMIT:
             found.append(entry["id"] + ": title longer than " + str(TITLE_LIMIT) + " characters")
-        if len(entry.get("body", "")) > BODY_LIMIT:
-            found.append(entry["id"] + ": body longer than " + str(BODY_LIMIT) + " characters")
+        limit = KNOWLEDGE_BODY_LIMIT if entry["type"] == "KNOWLEDGE" else BODY_LIMIT
+        if len(entry.get("body", "")) > limit:
+            found.append(entry["id"] + ": body longer than " + str(limit) + " characters")
     return found
 
 
-def build_topic(template, record, pool, retrieved_default=""):
+def build_topic(template, record, pool, retrieved_default="", raw=None):
+    raw = raw or record
     theme = template["theme"]
     topic_id = topic_id_of(record)
     if not is_allowed(record.get("license", "")):
@@ -207,25 +221,37 @@ def build_topic(template, record, pool, retrieved_default=""):
             "sourceId": record["source_id"],
             "pageUrl": record["page_url"],
             "license": record["license"],
-            "creditLine": record["credit_line"],
+            "creditLine": raw["credit_line"],
             "imageUrl": record["image_url"],
             "retrievedAt": record.get("retrieved_at") or retrieved_default,
         },
         "review": {
             "reviewer": "",
             "altHint": record["alt_hint"],
-            "warnings": warnings_of(name, discoveries),
+            "warnings": warnings_of(name, discoveries, review_notes(template)),
         },
     }
     return candidate, ""
 
 
-def build_all(template, records):
-    ordered = sorted(records, key=lambda record: (record["source"], record["source_id"]))
+def review_notes(template):
+    notes = []
+    if template.get("topicNameNote"):
+        notes.append(template["topicNameNote"])
+    notes.extend(card["reviewNote"] for card in template["cards"] if card.get("reviewNote"))
+    return notes
+
+
+def build_all(template, records, glossary=None):
+    raw_ordered = sorted(records, key=lambda record: (record["source"], record["source_id"]))
+    if glossary is not None:
+        ordered = [localize_record(record, glossary) for record in raw_ordered]
+    else:
+        ordered = list(raw_ordered)
     candidates = []
     skipped = []
-    for record in ordered:
-        candidate, reason = build_topic(template, record, ordered)
+    for record, raw in zip(ordered, raw_ordered):
+        candidate, reason = build_topic(template, record, ordered, raw=raw)
         if candidate is None:
             skipped.append((topic_id_of(record), reason))
         else:

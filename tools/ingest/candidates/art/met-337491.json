@@ -1,0 +1,109 @@
+{
+  "status": "candidate",
+  "theme": "art",
+  "topic": {
+    "id": "met-337491",
+    "name": "Cottage among Trees"
+  },
+  "discoveries": [
+    {
+      "id": "art.met-337491.image.01",
+      "type": "IMAGE",
+      "title": "„Cottage among Trees”, de Rembrandt (Rembrandt van Rijn)",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/337491",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Cottage among Trees”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "body": "Datare: cca. 1650, după fișa muzeului.",
+      "media": "art/met-337491.jpg",
+      "mediaAlt": ""
+    },
+    {
+      "id": "art.met-337491.fact.01",
+      "type": "FACT",
+      "title": "Muzeul încadrează „Cottage among Trees” la: desen.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/337491",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Cottage among Trees”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      }
+    },
+    {
+      "id": "art.met-337491.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „Cottage among Trees”?",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/337491",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Cottage among Trees”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "quiz": {
+        "question": "Cine a creat „Cottage among Trees”?",
+        "options": [
+          "Paul Cézanne",
+          "Rembrandt (Rembrandt van Rijn)",
+          "Pieter de Hooch",
+          "Pieter Bruegel cel Bătrân"
+        ],
+        "correctIndex": 1,
+        "explanation": "Fișa din colecția Metropolitan Museum of Art o atribuie lui Rembrandt (Rembrandt van Rijn)."
+      }
+    },
+    {
+      "id": "art.met-337491.fact.02",
+      "type": "FACT",
+      "title": "„Cottage among Trees” măsoară 17,1 × 27,6 cm.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/337491",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Cottage among Trees”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.met-337491.fact.03",
+      "type": "FACT",
+      "title": "„Cottage among Trees” se află astăzi în colecția Metropolitan Museum of Art.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/337491",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Cottage among Trees”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      }
+    },
+    {
+      "id": "art.met-337491.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „Cottage among Trees”",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/337491",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Cottage among Trees”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "body": "În colecția Metropolitan Museum of Art."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "met",
+    "sourceId": "337491",
+    "pageUrl": "https://www.metmuseum.org/art/collection/search/337491",
+    "license": "CC0 1.0 (Met Open Access); public-domain work",
+    "creditLine": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
+    "imageUrl": "https://images.metmuseum.org/CRDImages/dp/original/DP832659.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "",
+    "altHint": "",
+    "warnings": [
+      "topic.name: scrie numele topicului în română (traducerea titlului sau titlul original, dacă e un nume propriu)",
+      "know.01: înlocuiește textul cu detaliul ascuns (300–1000 de caractere, în română, verificat pe pagina muzeului)"
+    ]
+  }
+}
