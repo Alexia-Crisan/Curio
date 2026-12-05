@@ -89,6 +89,14 @@ fun DetailScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(Spacing.xl),
         ) {
+            com.example.curio.feature.feed.DiscoveryCard(
+                d = d,
+                saved = isSaved,
+                onSave = vm::toggleSave,
+                onQuizAnswered = {},
+                isCurrentPage = true,
+            )
+            Spacer(Modifier.height(Spacing.lg))
             Text(d.title, style = MaterialTheme.typography.headlineMedium)
             d.body?.let { body ->
                 Spacer(Modifier.height(Spacing.md))

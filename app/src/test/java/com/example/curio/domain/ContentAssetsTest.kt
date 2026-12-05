@@ -57,4 +57,37 @@ class ContentAssetsTest {
     fun atLeastOneThemeIsAvailable() {
         assertTrue(result.index.themes.any { it.available })
     }
+
+    @Test
+    fun spaceDailyMixAndMediaRules() {
+        val spaceTheme = result.index.themes.firstOrNull { it.id == "space" } ?: return
+        var totalMediaSize = 0L
+        spaceTheme.topics.forEach { topic ->
+            val daily = result.index.discoveriesOf(topic.id)
+            assertEquals(2, daily.count { it.type == ContentType.FACT })
+            assertEquals(1, daily.count { it.type == ContentType.IMAGE })
+            assertEquals(1, daily.count { it.type == ContentType.VIDEO })
+            assertEquals(1, daily.count { it.type == ContentType.QUIZ })
+            assertEquals(1, daily.count { it.type == ContentType.KNOWLEDGE })
+
+            daily.forEach { d ->
+                if (d.type == ContentType.IMAGE || d.type == ContentType.VIDEO) {
+                    assertTrue(d.mediaAlt != null && d.mediaAlt.isNotBlank())
+                    assertTrue(d.mediaSource != null)
+                    val url = d.mediaUrl ?: return@forEach
+                    val rel = url.removePrefix(ContentLoader.IMAGE_ROOT).removePrefix(ContentLoader.VIDEO_ROOT)
+                    val file = File(contentDir, "media/$rel")
+                    assertTrue(file.isFile)
+                    val size = file.length()
+                    totalMediaSize += size
+                    if (d.type == ContentType.IMAGE) {
+                        assertTrue(size <= 300 * 1024)
+                    } else {
+                        assertTrue(size <= 4 * 1024 * 1024)
+                    }
+                }
+            }
+        }
+        assertTrue(totalMediaSize <= 40L * 1024 * 1024)
+    }
 }

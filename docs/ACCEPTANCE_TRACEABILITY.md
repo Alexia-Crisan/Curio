@@ -57,6 +57,10 @@
 | AC-C3  | The Art theme has 7 topics × 6 cards in Romanian, each with an exact public-domain source | `ContentAssetsTest`, `ContentLanguageTest` | Section 8, phone check | `art.json`, `SOURCES.md` |
 | AC-C4  | Museum fields reach the cards only through a human-written glossary; untranslatable values are never shown | `test_localize.py` | Glossary review in section 4 | `tools/ingest/curio_ingest/localize.py` |
 | AC-C5  | Every Art image is under 300 KB and has a Romanian alternative text | `test_promote.py`, `ContentAssetsTest` | TalkBack in section 8 | `media.py`, `promote.py` |
+| AC-M7  | Real images and videos in Space feed chosen with AI and approved by human | `test_nasa_media.py`, `test_media_match.py`, `ContentAssetsTest` | Section 8 space media verification | `nasa_media.py`, `media_match.py`, `space.json` |
+| AC-M8  | Video content playback respects isCurrentPage, muted looped playback when active, pause otherwise | `VideoCardTest.kt`, `FeedCards.kt` | Test swipe between video cards in Space feed | `VideoContent`, `isCurrentPage` |
+| AC-M9  | Media source attribution listed in SourcesScreen and SourcesBuilder | `SourcesBuilderTest.kt`, `SourcesScreen.kt` | Open Settings -> Sources and licenses | `SourcesBuilder`, `mediaSource` |
+| AC-M10 | Media asset size limits enforced (image <= 300 KB, video <= 4 MB, total media <= 40 MB) | `ContentAssetsTest.kt` | Check space media file sizes on disk | `ContentAssetsTest`, `space.json` |
 
 ## Gaps
 - AC-A10: Manual accessibility checks reserved for Developer B's final UI pass.

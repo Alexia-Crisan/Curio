@@ -29,6 +29,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.VolumeOff
+import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -75,6 +78,7 @@ fun DiscoveryCard(
     onSave: () -> Unit,
     onQuizAnswered: () -> Unit,
     onOpenDetail: (() -> Unit)? = null,
+    isCurrentPage: Boolean = true,
 ) {
     CardScaffold(d, saved, onSave, onOpenDetail) {
         when (d.type) {
@@ -82,7 +86,7 @@ fun DiscoveryCard(
             ContentType.ARTICLE -> ArticleContent(d)
             ContentType.QUIZ -> QuizContent(d, onQuizAnswered)
             ContentType.IMAGE -> ImageContent(d)
-            ContentType.VIDEO -> VideoContent(d)
+            ContentType.VIDEO -> VideoContent(d, isCurrentPage)
             else -> FactContent(d)
         }
     }
@@ -280,17 +284,32 @@ private fun ColumnScope.ImageContent(d: Discovery) {
 
 @OptIn(UnstableApi::class)
 @Composable
-private fun ColumnScope.VideoContent(d: Discovery) {
+private fun ColumnScope.VideoContent(d: Discovery, isCurrentPage: Boolean) {
     val context = LocalContext.current
+    var isMuted by remember { mutableStateOf(true) }
+    var isPlayingByUser by remember { mutableStateOf(true) }
+    val animatorsEnabled = android.provider.Settings.Global.getFloat(
+        context.contentResolver,
+        android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
+        1f
+    ) > 0f
+
     val exoPlayer = remember(d.mediaUrl) {
         ExoPlayer.Builder(context).build().apply {
             d.mediaUrl?.let { url ->
                 setMediaItem(MediaItem.fromUri(Uri.parse(url)))
                 prepare()
-                playWhenReady = true
                 repeatMode = Player.REPEAT_MODE_ONE
             }
         }
+    }
+
+    LaunchedEffect(isCurrentPage, isPlayingByUser) {
+        exoPlayer.playWhenReady = isCurrentPage && isPlayingByUser
+    }
+
+    LaunchedEffect(isMuted) {
+        exoPlayer.volume = if (isMuted) 0f else 1f
     }
 
     DisposableEffect(Unit) {
@@ -311,11 +330,51 @@ private fun ColumnScope.VideoContent(d: Discovery) {
             factory = { ctx ->
                 PlayerView(ctx).apply {
                     player = exoPlayer
-                    useController = true
+                    useController = false
                 }
             },
             modifier = Modifier.fillMaxSize()
         )
+
+        if (!animatorsEnabled || !isPlayingByUser) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .clickable { isPlayingByUser = !isPlayingByUser },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.PlayArrow,
+                    contentDescription = stringResource(R.string.video_play),
+                    tint = Color.White,
+                    modifier = Modifier.size(64.dp)
+                )
+            }
+        }
+
+        Row(
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(Color.Black.copy(alpha = 0.6f))
+                    .clickable { isMuted = !isMuted },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = if (isMuted) Icons.Default.VolumeOff else Icons.Default.VolumeUp,
+                    contentDescription = if (isMuted) stringResource(R.string.video_sound_off) else stringResource(R.string.video_sound_on),
+                    tint = Color.White,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+        }
     }
     Spacer(Modifier.height(16.dp))
     Text(d.title, color = Color.White, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)

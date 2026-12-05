@@ -261,6 +261,7 @@ private fun FeedPager(
                     onSave = { onSave(d.id, !isSaved) },
                     onQuizAnswered = {},
                     onOpenDetail = { onOpenDetail(d.id) },
+                    isCurrentPage = (page == pagerState.currentPage),
                 )
             }
             Box(Modifier.fillMaxSize()) {

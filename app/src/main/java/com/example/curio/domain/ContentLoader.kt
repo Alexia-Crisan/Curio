@@ -231,6 +231,7 @@ object ContentLoader {
 
         var mediaUrl: String? = null
         var mediaAlt: String? = null
+        var mediaSource: Source? = null
         if (type == ContentType.IMAGE || type == ContentType.VIDEO) {
             val media = o.str("media")?.trim().orEmpty()
             if (media.isEmpty()) {
@@ -244,6 +245,18 @@ object ContentLoader {
             mediaUrl = (if (type == ContentType.IMAGE) IMAGE_ROOT else VIDEO_ROOT) + media
             mediaAlt = o.str("mediaAlt")?.trim()?.takeIf { it.isNotEmpty() }
             if (mediaAlt == null) issue(label, "missing mediaAlt (alt text)", false)
+
+            val mediaSourceObject = o.obj("mediaSource")
+            if (mediaSourceObject != null) {
+                val msName = mediaSourceObject.str("name")?.trim().orEmpty()
+                val msUrl = mediaSourceObject.str("url")?.trim().orEmpty()
+                val msLicense = mediaSourceObject.str("license")?.trim().orEmpty()
+                if (msName.isEmpty() || msLicense.isEmpty() || !msUrl.startsWith("https://") || msUrl.length <= 8) {
+                    issue(label, "mediaSource needs name, license and an https url", true)
+                } else {
+                    mediaSource = Source(msName, msUrl, msLicense, mediaSourceObject.str("attribution")?.trim().orEmpty())
+                }
+            }
         }
 
         val accentValue = sub.accent ?: themeAccent ?: DEFAULT_ACCENT
@@ -260,6 +273,7 @@ object ContentLoader {
             accentColor = accentValue,
             mediaAlt = mediaAlt,
             bonus = isBonus,
+            mediaSource = mediaSource,
         )
     }
 
