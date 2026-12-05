@@ -1,0 +1,110 @@
+{
+  "status": "candidate",
+  "theme": "art",
+  "topic": {
+    "id": "met-435882",
+    "name": "Still Life with Apples and a Pot of Primroses"
+  },
+  "discoveries": [
+    {
+      "id": "art.met-435882.image.01",
+      "type": "IMAGE",
+      "title": "„Still Life with Apples and a Pot of Primroses”, de Paul Cézanne",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/435882",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Still Life with Apples and a Pot of Primroses”, Paul Cézanne, Metropolitan Museum of Art"
+      },
+      "body": "Datare: cca. 1890, după fișa muzeului.",
+      "media": "art/met-435882.jpg",
+      "mediaAlt": ""
+    },
+    {
+      "id": "art.met-435882.fact.01",
+      "type": "FACT",
+      "title": "Tehnica lucrării „Still Life with Apples and a Pot of Primroses”: ulei pe pânză.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/435882",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Still Life with Apples and a Pot of Primroses”, Paul Cézanne, Metropolitan Museum of Art"
+      },
+      "body": "Așa descrie muzeul materialele din care e făcută."
+    },
+    {
+      "id": "art.met-435882.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „Still Life with Apples and a Pot of Primroses”?",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/435882",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Still Life with Apples and a Pot of Primroses”, Paul Cézanne, Metropolitan Museum of Art"
+      },
+      "quiz": {
+        "question": "Cine a creat „Still Life with Apples and a Pot of Primroses”?",
+        "options": [
+          "Gustave Le Gray",
+          "Paul Cézanne",
+          "Katsushika Hokusai",
+          "Pieter de Hooch"
+        ],
+        "correctIndex": 1,
+        "explanation": "Fișa din colecția Metropolitan Museum of Art o atribuie lui Paul Cézanne."
+      }
+    },
+    {
+      "id": "art.met-435882.fact.02",
+      "type": "FACT",
+      "title": "„Still Life with Apples and a Pot of Primroses” măsoară 73 × 92,4 cm.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/435882",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Still Life with Apples and a Pot of Primroses”, Paul Cézanne, Metropolitan Museum of Art"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.met-435882.fact.03",
+      "type": "FACT",
+      "title": "„Still Life with Apples and a Pot of Primroses” se află astăzi în colecția Metropolitan Museum of Art.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/435882",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Still Life with Apples and a Pot of Primroses”, Paul Cézanne, Metropolitan Museum of Art"
+      }
+    },
+    {
+      "id": "art.met-435882.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „Still Life with Apples and a Pot of Primroses”",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/435882",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Still Life with Apples and a Pot of Primroses”, Paul Cézanne, Metropolitan Museum of Art"
+      },
+      "body": "Paul Cézanne, cca. 1890. Tehnica: ulei pe pânză. În colecția Metropolitan Museum of Art."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "met",
+    "sourceId": "435882",
+    "pageUrl": "https://www.metmuseum.org/art/collection/search/435882",
+    "license": "CC0 1.0 (Met Open Access); public-domain work",
+    "creditLine": "Bequest of Sam A. Lewisohn, 1951",
+    "imageUrl": "https://images.metmuseum.org/CRDImages/ep/original/DT47.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "",
+    "altHint": "",
+    "warnings": [
+      "topic.name: scrie numele topicului în română (traducerea titlului sau titlul original, dacă e un nume propriu)",
+      "know.01: înlocuiește textul cu detaliul ascuns (300–1000 de caractere, în română, verificat pe pagina muzeului)"
+    ]
+  }
+}

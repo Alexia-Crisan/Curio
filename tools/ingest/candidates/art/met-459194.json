@@ -1,0 +1,106 @@
+{
+  "status": "approved",
+  "theme": "art",
+  "topic": {
+    "id": "met-459194",
+    "name": "Cina cea de Taină"
+  },
+  "discoveries": [
+    {
+      "id": "art.met-459194.image.01",
+      "type": "IMAGE",
+      "title": "„The Last Supper, after Leonardo da Vinci”, de Rembrandt (Rembrandt van Rijn)",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/459194",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„The Last Supper, after Leonardo da Vinci”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "body": "Datare: 1634–35, după fișa muzeului.",
+      "media": "art/met-459194.jpg",
+      "mediaAlt": "Desen pe hârtie care reprezintă scena Cinei celei de Taină, inspirat după Leonardo da Vinci."
+    },
+    {
+      "id": "art.met-459194.fact.01",
+      "type": "FACT",
+      "title": "Muzeul încadrează „The Last Supper, after Leonardo da Vinci” la: desen.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/459194",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„The Last Supper, after Leonardo da Vinci”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      }
+    },
+    {
+      "id": "art.met-459194.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „The Last Supper, after Leonardo da Vinci”?",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/459194",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„The Last Supper, after Leonardo da Vinci”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "quiz": {
+        "question": "Cine a creat „The Last Supper, after Leonardo da Vinci”?",
+        "options": [
+          "Gustave Le Gray",
+          "Rembrandt (Rembrandt van Rijn)",
+          "Vincent van Gogh",
+          "Ancient Greek"
+        ],
+        "correctIndex": 1,
+        "explanation": "Fișa din colecția Metropolitan Museum of Art o atribuie lui Rembrandt (Rembrandt van Rijn)."
+      }
+    },
+    {
+      "id": "art.met-459194.fact.02",
+      "type": "FACT",
+      "title": "„The Last Supper, after Leonardo da Vinci” măsoară 36,2 × 47,5 cm.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/459194",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„The Last Supper, after Leonardo da Vinci”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.met-459194.fact.03",
+      "type": "FACT",
+      "title": "„The Last Supper, after Leonardo da Vinci” se află astăzi în colecția Metropolitan Museum of Art.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/459194",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„The Last Supper, after Leonardo da Vinci”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      }
+    },
+    {
+      "id": "art.met-459194.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „The Last Supper, after Leonardo da Vinci”",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/459194",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„The Last Supper, after Leonardo da Vinci”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "body": "Acest desen fascinant realizat de Rembrandt van Rijn în jurul anilor 1634–1635 este o reinterpretare în tuș și creion a celebrei fresce „Cina cea de Taină” a lui Leonardo da Vinci. Rembrandt nu a încercat să o copieze slav, ci a studiat-o cu admirație, adaptând compoziția prin prisma propriei sale viziuni dramatice asupra luminii și a psihologiei umane. Artistul olandez a folosit linii expresive și umbre puternice pentru a accentua tensiunea momentului în care Iisus anunță că unul dintre apostoli îl va trăda. Această operă demonstrează profundul respect pe care marii maeștri ai Barocului olandez îl aveau față de moștenirea Renașterii italiene."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "met",
+    "sourceId": "459194",
+    "pageUrl": "https://www.metmuseum.org/art/collection/search/459194",
+    "license": "CC0 1.0 (Met Open Access); public-domain work",
+    "creditLine": "Robert Lehman Collection, 1975",
+    "imageUrl": "https://images.metmuseum.org/CRDImages/rl/original/DP287735.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "Dev A",
+    "altHint": "Drawing representing Last Supper after Leonardo da Vinci.",
+    "warnings": []
+  }
+}

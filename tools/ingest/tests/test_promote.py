@@ -15,6 +15,7 @@ def approved(candidate, media_root):
     out = copy.deepcopy(candidate)
     out["status"] = "approved"
     out["review"]["reviewer"] = "Dev B"
+    out["review"]["warnings"] = []
     out["discoveries"][0]["mediaAlt"] = "A painting"
     path = Path(media_root) / out["discoveries"][0]["media"]
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,7 @@
 {
   "theme": "art",
-  "language": "en",
+  "language": "ro",
+  "topicNameNote": "topic.name: scrie numele topicului în română (traducerea titlului sau titlul original, dacă e un nume propriu)",
   "cards": [
     {
       "id": "image.01",
@@ -8,13 +9,14 @@
       "variants": [
         {
           "requires": ["image_url", "title", "artist", "date"],
-          "title": "“{title}” is a work by {artist}.",
-          "body": "Date given by the museum: {date}.",
+          "title": "„{title}”, de {artist}",
+          "body": "Datare: {date}, după fișa muzeului.",
           "media": "{theme}/{topic_id}.jpg"
         },
         {
           "requires": ["image_url", "title", "museum"],
-          "title": "“{title}” belongs to the collection of the {museum}.",
+          "title": "„{title}”",
+          "body": "Din colecția {museum}.",
           "media": "{theme}/{topic_id}.jpg"
         }
       ]
@@ -24,13 +26,13 @@
       "type": "FACT",
       "variants": [
         {
-          "requires": ["title", "medium", "museum"],
-          "title": "The medium of “{title}” is listed as: {medium}.",
-          "body": "Medium as written by the {museum}."
+          "requires": ["title", "medium"],
+          "title": "Tehnica lucrării „{title}”: {medium}.",
+          "body": "Așa descrie muzeul materialele din care e făcută."
         },
         {
-          "requires": ["title", "classification", "museum"],
-          "title": "The {museum} classifies “{title}” as: {classification}."
+          "requires": ["title", "classification"],
+          "title": "Muzeul încadrează „{title}” la: {classification}."
         }
       ]
     },
@@ -40,22 +42,22 @@
       "variants": [
         {
           "requires": ["title", "artist", "museum"],
-          "title": "Who made “{title}”?",
+          "title": "Cine a creat „{title}”?",
           "quiz": {
-            "question": "Who made “{title}”?",
+            "question": "Cine a creat „{title}”?",
             "answerField": "artist",
             "options": 4,
-            "explanation": "The {museum} credits “{title}” to {artist}."
+            "explanation": "Fișa din colecția {museum} o atribuie lui {artist}."
           }
         },
         {
           "requires": ["title", "date", "museum"],
-          "title": "How does the museum date “{title}”?",
+          "title": "Când a fost creată „{title}”?",
           "quiz": {
-            "question": "How does the {museum} date “{title}”?",
+            "question": "Ce datare dă muzeul pentru „{title}”?",
             "answerField": "date",
             "options": 4,
-            "explanation": "The {museum} dates “{title}”: {date}."
+            "explanation": "Fișa din colecția {museum} indică: {date}."
           }
         }
       ]
@@ -65,13 +67,13 @@
       "type": "FACT",
       "variants": [
         {
-          "requires": ["title", "dimensions", "museum"],
-          "title": "“{title}” measures {dimensions}.",
-          "body": "Dimensions as written by the {museum}."
+          "requires": ["title", "dimensions"],
+          "title": "„{title}” măsoară {dimensions}.",
+          "body": "Dimensiunile sunt cele din fișa muzeului."
         },
         {
           "requires": ["title", "classification"],
-          "title": "“{title}” is catalogued as: {classification}."
+          "title": "Categoria lucrării „{title}”: {classification}."
         }
       ]
     },
@@ -80,34 +82,30 @@
       "type": "FACT",
       "variants": [
         {
-          "requires": ["title", "origin", "museum"],
-          "title": "“{title}” comes from {origin}.",
-          "body": "Place of origin as written by the {museum}."
+          "requires": ["title", "origin"],
+          "title": "„{title}” provine din {origin}.",
+          "body": "Locul de origine, după fișa muzeului."
         },
         {
-          "requires": ["title", "credit_line"],
-          "title": "The credit line of “{title}” reads: {credit_line}."
+          "requires": ["title", "museum"],
+          "title": "„{title}” se află astăzi în colecția {museum}."
         }
       ]
     },
     {
       "id": "know.01",
       "type": "KNOWLEDGE",
+      "reviewNote": "know.01: înlocuiește textul cu detaliul ascuns (300–1000 de caractere, în română, verificat pe pagina muzeului)",
       "variants": [
         {
           "requires": ["title", "artist", "date", "medium", "museum"],
-          "title": "“{title}” in short",
-          "body": "{artist}, {date}. {medium}. In the collection of the {museum}."
-        },
-        {
-          "requires": ["title", "date", "medium", "museum"],
-          "title": "“{title}” in short",
-          "body": "{date}. {medium}. In the collection of the {museum}."
+          "title": "Privește mai atent: „{title}”",
+          "body": "{artist}, {date}. Tehnica: {medium}. În colecția {museum}."
         },
         {
           "requires": ["title", "museum"],
-          "title": "“{title}” in short",
-          "body": "In the collection of the {museum}."
+          "title": "Privește mai atent: „{title}”",
+          "body": "În colecția {museum}."
         }
       ]
     }

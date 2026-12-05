@@ -1,0 +1,111 @@
+{
+  "status": "candidate",
+  "theme": "art",
+  "topic": {
+    "id": "artic-14586",
+    "name": "The Poet's Garden"
+  },
+  "discoveries": [
+    {
+      "id": "art.artic-14586.image.01",
+      "type": "IMAGE",
+      "title": "„The Poet's Garden”, de Vincent van Gogh",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/14586",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„The Poet's Garden”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Datare: 1888, după fișa muzeului.",
+      "media": "art/artic-14586.jpg",
+      "mediaAlt": ""
+    },
+    {
+      "id": "art.artic-14586.fact.01",
+      "type": "FACT",
+      "title": "Tehnica lucrării „The Poet's Garden”: ulei pe pânză.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/14586",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„The Poet's Garden”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Așa descrie muzeul materialele din care e făcută."
+    },
+    {
+      "id": "art.artic-14586.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „The Poet's Garden”?",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/14586",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„The Poet's Garden”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "quiz": {
+        "question": "Cine a creat „The Poet's Garden”?",
+        "options": [
+          "Rembrandt (Rembrandt van Rijn)",
+          "Johannes Vermeer",
+          "Vincent van Gogh",
+          "Katsushika Hokusai"
+        ],
+        "correctIndex": 2,
+        "explanation": "Fișa din colecția Art Institute of Chicago o atribuie lui Vincent van Gogh."
+      }
+    },
+    {
+      "id": "art.artic-14586.fact.02",
+      "type": "FACT",
+      "title": "„The Poet's Garden” măsoară 73 × 92,1 cm.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/14586",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„The Poet's Garden”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.artic-14586.fact.03",
+      "type": "FACT",
+      "title": "„The Poet's Garden” provine din Țările de Jos.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/14586",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„The Poet's Garden”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Locul de origine, după fișa muzeului."
+    },
+    {
+      "id": "art.artic-14586.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „The Poet's Garden”",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/14586",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„The Poet's Garden”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "body": "Vincent van Gogh, 1888. Tehnica: ulei pe pânză. În colecția Art Institute of Chicago."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "artic",
+    "sourceId": "14586",
+    "pageUrl": "https://www.artic.edu/artworks/14586",
+    "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+    "creditLine": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection",
+    "imageUrl": "https://www.artic.edu/iiif/2/fa5aaa98-8095-07d6-3b7d-3dfccc518191/full/843,/0/default.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "",
+    "altHint": "Lush tall grasses with small white flowers foreground a grove of bushy trees of varying types and heights, their leaves ranging from deep green to golden. Beneath a dense and heavy yellow sky, a small blue triangle suggesting a mountain peak crests above the treeline at far left.",
+    "warnings": [
+      "topic.name: scrie numele topicului în română (traducerea titlului sau titlul original, dacă e un nume propriu)",
+      "know.01: înlocuiește textul cu detaliul ascuns (300–1000 de caractere, în română, verificat pe pagina muzeului)"
+    ]
+  }
+}

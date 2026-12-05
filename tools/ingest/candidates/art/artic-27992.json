@@ -1,0 +1,108 @@
+{
+  "status": "approved",
+  "theme": "art",
+  "topic": {
+    "id": "artic-27992",
+    "name": "O duminică pe insula La Grande Jatte"
+  },
+  "discoveries": [
+    {
+      "id": "art.artic-27992.image.01",
+      "type": "IMAGE",
+      "title": "„A Sunday on La Grande Jatte — 1884”",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/27992",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„A Sunday on La Grande Jatte — 1884”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Din colecția Art Institute of Chicago.",
+      "media": "art/artic-27992.jpg",
+      "mediaAlt": "Pictură monumentală cu numeroși parizieni relaxându-se pe malul râului Sena."
+    },
+    {
+      "id": "art.artic-27992.fact.01",
+      "type": "FACT",
+      "title": "Tehnica lucrării „A Sunday on La Grande Jatte — 1884”: ulei pe pânză.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/27992",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„A Sunday on La Grande Jatte — 1884”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Așa descrie muzeul materialele din care e făcută."
+    },
+    {
+      "id": "art.artic-27992.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „A Sunday on La Grande Jatte — 1884”?",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/27992",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„A Sunday on La Grande Jatte — 1884”, Georges Seurat, Art Institute of Chicago"
+      },
+      "quiz": {
+        "question": "Cine a creat „A Sunday on La Grande Jatte — 1884”?",
+        "options": [
+          "Katsushika Hokusai",
+          "Georges Seurat",
+          "Rembrandt (Rembrandt van Rijn)",
+          "Pieter Bruegel cel Bătrân"
+        ],
+        "correctIndex": 1,
+        "explanation": "Fișa din colecția Art Institute of Chicago o atribuie lui Georges Seurat."
+      }
+    },
+    {
+      "id": "art.artic-27992.fact.02",
+      "type": "FACT",
+      "title": "„A Sunday on La Grande Jatte — 1884” măsoară 207,5 × 308,1 cm.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/27992",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„A Sunday on La Grande Jatte — 1884”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.artic-27992.fact.03",
+      "type": "FACT",
+      "title": "„A Sunday on La Grande Jatte — 1884” provine din Franța.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/27992",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„A Sunday on La Grande Jatte — 1884”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Locul de origine, după fișa muzeului."
+    },
+    {
+      "id": "art.artic-27992.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „A Sunday on La Grande Jatte — 1884”",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/27992",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„A Sunday on La Grande Jatte — 1884”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Această capodoperă monumentală creată de Georges Seurat între 1884 și 1886 este exemplul suprem al tehnicii pointiliste. În loc să amestece vopselele pe paletă, artistul a aplicat mii de puncte minuscule de culoare pură direct pe pânză, bazându-se pe ochiul privitorului pentru a le fuziona optic de la distanță. Pictura înfățișează parizieni din diverse clase sociale relaxându-se pe malul râului Sena pe insula La Grande Jatte. Seurat a lucrat timp de doi ani la această pânză uriașă, realizând numeroase studii preliminare. Tabloul a marcat o cotitură revoluționară în istoria artei moderne și a definit mișcarea neoimpresionistă."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "artic",
+    "sourceId": "27992",
+    "pageUrl": "https://www.artic.edu/artworks/27992",
+    "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+    "creditLine": "Helen Birch Bartlett Memorial Collection",
+    "imageUrl": "https://www.artic.edu/iiif/2/2d484387-2509-5e8e-2c43-22f9981972eb/full/843,/0/default.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "Dev A",
+    "altHint": "Large painting of people in a crowded park, brushstrokes are dots.",
+    "warnings": []
+  }
+}

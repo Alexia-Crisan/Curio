@@ -1,0 +1,111 @@
+{
+  "status": "candidate",
+  "theme": "art",
+  "topic": {
+    "id": "artic-61616",
+    "name": "Oil Sketch for \"A Sunday on La Grande Jatte — 1884\""
+  },
+  "discoveries": [
+    {
+      "id": "art.artic-61616.image.01",
+      "type": "IMAGE",
+      "title": "„Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"”, de Georges Seurat",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/61616",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Datare: 1884, după fișa muzeului.",
+      "media": "art/artic-61616.jpg",
+      "mediaAlt": ""
+    },
+    {
+      "id": "art.artic-61616.fact.01",
+      "type": "FACT",
+      "title": "Tehnica lucrării „Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"”: ulei pe panou de lemn.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/61616",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Așa descrie muzeul materialele din care e făcută."
+    },
+    {
+      "id": "art.artic-61616.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"”?",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/61616",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "quiz": {
+        "question": "Cine a creat „Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"”?",
+        "options": [
+          "Katsushika Hokusai",
+          "Paul Cézanne",
+          "Johannes Vermeer",
+          "Georges Seurat"
+        ],
+        "correctIndex": 3,
+        "explanation": "Fișa din colecția Art Institute of Chicago o atribuie lui Georges Seurat."
+      }
+    },
+    {
+      "id": "art.artic-61616.fact.02",
+      "type": "FACT",
+      "title": "„Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"” măsoară 15,5 × 24,3 cm.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/61616",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.artic-61616.fact.03",
+      "type": "FACT",
+      "title": "„Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"” provine din Franța.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/61616",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Locul de origine, după fișa muzeului."
+    },
+    {
+      "id": "art.artic-61616.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"”",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/61616",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Georges Seurat, 1884. Tehnica: ulei pe panou de lemn. În colecția Art Institute of Chicago."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "artic",
+    "sourceId": "61616",
+    "pageUrl": "https://www.artic.edu/artworks/61616",
+    "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+    "creditLine": "Gift of Mary and Leigh Block",
+    "imageUrl": "https://www.artic.edu/iiif/2/081be15c-8812-c174-eeb2-cf318a2e67cf/full/843,/0/default.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "",
+    "altHint": "Heavy daubs of pigment form a crowded scene of roughly defined, finely dressed individuals in a brightly color park along a riverbank.",
+    "warnings": [
+      "topic.name: scrie numele topicului în română (traducerea titlului sau titlul original, dacă e un nume propriu)",
+      "know.01: înlocuiește textul cu detaliul ascuns (300–1000 de caractere, în română, verificat pe pagina muzeului)"
+    ]
+  }
+}

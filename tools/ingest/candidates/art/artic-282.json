@@ -1,0 +1,109 @@
+{
+  "status": "candidate",
+  "theme": "art",
+  "topic": {
+    "id": "artic-282",
+    "name": "Miniature Pyxis (Container for Personal Objects)"
+  },
+  "discoveries": [
+    {
+      "id": "art.artic-282.image.01",
+      "type": "IMAGE",
+      "title": "„Miniature Pyxis (Container for Personal Objects)”",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/282",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Miniature Pyxis (Container for Personal Objects)”, Ancient Greek, Art Institute of Chicago"
+      },
+      "body": "Din colecția Art Institute of Chicago.",
+      "media": "art/artic-282.jpg",
+      "mediaAlt": ""
+    },
+    {
+      "id": "art.artic-282.fact.01",
+      "type": "FACT",
+      "title": "Muzeul încadrează „Miniature Pyxis (Container for Personal Objects)” la: ceramică.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/282",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Miniature Pyxis (Container for Personal Objects)”, Ancient Greek, Art Institute of Chicago"
+      }
+    },
+    {
+      "id": "art.artic-282.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „Miniature Pyxis (Container for Personal Objects)”?",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/282",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Miniature Pyxis (Container for Personal Objects)”, Ancient Greek, Art Institute of Chicago"
+      },
+      "quiz": {
+        "question": "Cine a creat „Miniature Pyxis (Container for Personal Objects)”?",
+        "options": [
+          "Vincent van Gogh",
+          "Johannes Vermeer",
+          "Ancient Greek",
+          "Pieter Bruegel cel Bătrân"
+        ],
+        "correctIndex": 2,
+        "explanation": "Fișa din colecția Art Institute of Chicago o atribuie lui Ancient Greek."
+      }
+    },
+    {
+      "id": "art.artic-282.fact.02",
+      "type": "FACT",
+      "title": "„Miniature Pyxis (Container for Personal Objects)” măsoară 7,1 × 8,5 × 8,5 cm.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/282",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Miniature Pyxis (Container for Personal Objects)”, Ancient Greek, Art Institute of Chicago"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.artic-282.fact.03",
+      "type": "FACT",
+      "title": "„Miniature Pyxis (Container for Personal Objects)” se află astăzi în colecția Art Institute of Chicago.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/282",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Miniature Pyxis (Container for Personal Objects)”, Ancient Greek, Art Institute of Chicago"
+      }
+    },
+    {
+      "id": "art.artic-282.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „Miniature Pyxis (Container for Personal Objects)”",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/282",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Miniature Pyxis (Container for Personal Objects)”, Ancient Greek, Art Institute of Chicago"
+      },
+      "body": "În colecția Art Institute of Chicago."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "artic",
+    "sourceId": "282",
+    "pageUrl": "https://www.artic.edu/artworks/282",
+    "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+    "creditLine": "Museum Purchase Fund",
+    "imageUrl": "https://www.artic.edu/iiif/2/99afadf9-919e-6759-64f6-1a23aae8219a/full/843,/0/default.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "",
+    "altHint": "A work made of terracotta, with silhouette decoration.",
+    "warnings": [
+      "topic.name: scrie numele topicului în română (traducerea titlului sau titlul original, dacă e un nume propriu)",
+      "know.01: înlocuiește textul cu detaliul ascuns (300–1000 de caractere, în română, verificat pe pagina muzeului)"
+    ]
+  }
+}

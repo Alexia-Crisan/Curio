@@ -4,8 +4,8 @@ Turns open data from museum and science APIs into **candidate topics** that a hu
 
 ```
 fetch   ->   records/        normalised facts, one JSON per artwork (gitignored)
-build   ->   candidates/     one topic of 6 cards per record, status "candidate"
-images  ->   images/         the original image of each candidate (gitignored), a human shrinks it
+build   ->   candidates/     one topic of 6 cards per record, status "candidate" (Romanian: fields go through glossary/ro.json)
+images  ->   images/         the original image of each candidate (gitignored); with --shrink also a copy under 300 KB in the app
 review  ->   a human edits the candidate, sets status "approved"
 promote ->   app/src/main/assets/content/<theme>.json
 ```
@@ -14,7 +14,7 @@ Nothing in this tool writes into `app/src/main/assets/content` except `promote -
 
 ## Setup
 
-Python 3.9 or newer, standard library only. No `pip install`.
+Python 3.9 or newer, standard library only. Only `images --shrink` needs Pillow (`py -m pip install pillow`).
 
 ```
 export CURIO_INGEST_CONTACT="your.email@example.com"
@@ -28,7 +28,7 @@ The address goes into the `User-Agent` of every request (the Art Institute of Ch
 python3 -m curio_ingest fetch --source artic --query "impressionism" --limit 20
 python3 -m curio_ingest fetch --source met --query "sunflowers" --limit 20
 python3 -m curio_ingest build --template templates/art.json --out candidates/art
-python3 -m curio_ingest images --candidates candidates/art
+python3 -m curio_ingest images --candidates candidates/art --shrink
 python3 -m curio_ingest promote --theme art --candidates candidates/art
 python3 -m curio_ingest promote --theme art --candidates candidates/art --write
 python3 -m unittest discover -s tests -t .
@@ -38,6 +38,18 @@ python3 -m unittest discover -s tests -t .
 - `build` needs enough different records in `records/` to write the quiz (four different artists, or four different dates). It never overwrites a candidate that already exists, so a human's edits are safe; use `--overwrite` to rebuild.
 - `images` downloads each candidate's image and warns when it is larger than 300 KB.
 - `promote` is a dry run until you add `--write`. It only touches candidates with `"status": "approved"`.
+
+## Romanian text
+
+`templates/art.json` is written in Romanian (`"language": "ro"`). The museums answer in English, so before the template is filled every record goes through `curio_ingest/localize.py`:
+
+- `medium`, `classification` and `origin` are translated with `glossary/ro.json` (exact match, written by a human). A value with no translation becomes empty, so the template uses its next variant. `build` prints the values that have no translation yet: add them to the glossary and run `build --overwrite`.
+- `dimensions` keeps only the centimetres, with a decimal comma (`73,2 × 93,4 cm`).
+- `date` keeps years (`1889`, `cca. 1665`, `1885–1886`) and centuries (`secolul al XIX-lea`); anything else becomes empty.
+- `credit_line` is never shown on a card (it stays in `provenance`).
+- Titles and artist names stay as the museum writes them; titles appear between „ ”.
+
+Every candidate starts with two review warnings: write the topic name in Romanian, and replace the KNOWLEDGE text with the hidden detail (300–1000 characters). `promote` refuses a candidate until its warnings are emptied.
 
 ## What a human does between `build` and `promote`
 
@@ -49,7 +61,7 @@ For every candidate you intend to keep (checklist from `CURIO_CONTENT_PLAN.md`, 
 4. Write `mediaAlt` for the IMAGE card yourself (`review.altHint` shows the museum's own description when it has one).
 5. Empty `review.warnings` once the warnings are dealt with, put your name in `review.reviewer`, and set `"status": "approved"`.
 6. Run `promote` (dry run), read the list, then `promote --write`, then `./gradlew :app:testDebugUnitTest --tests "*ContentAssetsTest"`.
-7. Add the image's licence line to `app/src/main/assets/content/SOURCES.md`.
+7. `promote --write` adds one row per new card to `app/src/main/assets/content/SOURCES.md`; check them.
 8. The theme stays `"available": false` until a human sets it to `true`.
 
 ## Files
@@ -57,7 +69,8 @@ For every candidate you intend to keep (checklist from `CURIO_CONTENT_PLAN.md`, 
 | Path | Who owns it |
 |---|---|
 | `curio_ingest/` | code |
-| `templates/art.json` | a human: the wording of the cards. Placeholders are `{title}`, `{artist}`, `{date}`, `{origin}`, `{medium}`, `{dimensions}`, `{credit_line}`, `{classification}`, `{museum}`, `{theme}`, `{topic_id}`. A variant is used only when all fields in its `requires` are present |
+| `glossary/ro.json` | a human: Romanian translations of medium, classification and origin values |
+| `templates/art.json` | a human: the wording of the cards (Romanian). Placeholders are `{title}`, `{artist}`, `{date}`, `{origin}`, `{medium}`, `{dimensions}`, `{credit_line}`, `{classification}`, `{museum}`, `{theme}`, `{topic_id}`. A variant is used only when all fields in its `requires` are present |
 | `themes/art.json` | a human: theme name, tagline, colour |
 | `curio_ingest/licenses.py` | a human: the licences the tool accepts (`CC0 1.0`, `Public domain`) |
 | `candidates/<theme>/` | reviewed and committed |
@@ -65,7 +78,7 @@ For every candidate you intend to keep (checklist from `CURIO_CONTENT_PLAN.md`, 
 
 ## Why the text is templated
 
-The cards state facts that the museum's own record says (title, maker, date, materials, size, place, credit line). The wording comes from the template, which a human wrote, never from a model. A card that needs a field the record does not have uses the next variant of the template, or the record is skipped with the reason printed.
+The cards state facts that the museum's own record says (title, maker, date, materials, size, place, credit line). The wording comes from the template, which a human wrote, never from a model; field values are translated only through the human-written glossary. A card that needs a field the record does not have uses the next variant of the template, or the record is skipped with the reason printed.
 
 ## Limits
 

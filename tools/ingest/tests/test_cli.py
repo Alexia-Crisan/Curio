@@ -111,13 +111,14 @@ class PipelineTest(unittest.TestCase):
             data = json.loads(path.read_text(encoding="utf-8"))
             data["status"] = "approved"
             data["review"]["reviewer"] = "Dev B"
+            data["review"]["warnings"] = []
             data["discoveries"][0]["mediaAlt"] = "A painting"
             path.write_text(json.dumps(data), encoding="utf-8")
             image = self.tmp / "media" / data["discoveries"][0]["media"]
             image.parent.mkdir(parents=True, exist_ok=True)
             image.write_bytes(b"jpg")
         target = self.tmp / "out" / "art.json"
-        argv = self.base + ["promote", "--theme", "art", "--candidates", str(self.tmp / "cand"), "--target", str(target), "--theme-meta", str(META), "--media-root", str(self.tmp / "media")]
+        argv = self.base + ["promote", "--theme", "art", "--candidates", str(self.tmp / "cand"), "--target", str(target), "--theme-meta", str(META), "--media-root", str(self.tmp / "media"), "--sources", str(self.tmp / "SOURCES.md")]
         code, out, _, _ = run(argv, [])
         self.assertEqual(0, code)
         self.assertIn("dry run", out)
@@ -126,6 +127,10 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(0, code)
         self.assertTrue(target.exists())
         self.assertEqual(36, len(json.loads(target.read_text(encoding="utf-8"))["discoveries"]))
+        sources = (self.tmp / "SOURCES.md").read_text(encoding="utf-8")
+        self.assertEqual(36, sources.count("| art."))
+        code, out, _, _ = run(argv + ["--write"], [])
+        self.assertEqual(36, (self.tmp / "SOURCES.md").read_text(encoding="utf-8").count("| art."))
 
     def test_promote_returns_1_when_something_is_refused(self):
         self.build()

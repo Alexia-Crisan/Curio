@@ -1,0 +1,110 @@
+{
+  "status": "candidate",
+  "theme": "art",
+  "topic": {
+    "id": "met-437881",
+    "name": "Young Woman with a Water Pitcher"
+  },
+  "discoveries": [
+    {
+      "id": "art.met-437881.image.01",
+      "type": "IMAGE",
+      "title": "„Young Woman with a Water Pitcher”, de Johannes Vermeer",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/437881",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Young Woman with a Water Pitcher”, Johannes Vermeer, Metropolitan Museum of Art"
+      },
+      "body": "Datare: cca. 1662, după fișa muzeului.",
+      "media": "art/met-437881.jpg",
+      "mediaAlt": ""
+    },
+    {
+      "id": "art.met-437881.fact.01",
+      "type": "FACT",
+      "title": "Tehnica lucrării „Young Woman with a Water Pitcher”: ulei pe pânză.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/437881",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Young Woman with a Water Pitcher”, Johannes Vermeer, Metropolitan Museum of Art"
+      },
+      "body": "Așa descrie muzeul materialele din care e făcută."
+    },
+    {
+      "id": "art.met-437881.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „Young Woman with a Water Pitcher”?",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/437881",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Young Woman with a Water Pitcher”, Johannes Vermeer, Metropolitan Museum of Art"
+      },
+      "quiz": {
+        "question": "Cine a creat „Young Woman with a Water Pitcher”?",
+        "options": [
+          "Pieter Bruegel cel Bătrân",
+          "Rembrandt (Rembrandt van Rijn)",
+          "Gustave Le Gray",
+          "Johannes Vermeer"
+        ],
+        "correctIndex": 3,
+        "explanation": "Fișa din colecția Metropolitan Museum of Art o atribuie lui Johannes Vermeer."
+      }
+    },
+    {
+      "id": "art.met-437881.fact.02",
+      "type": "FACT",
+      "title": "„Young Woman with a Water Pitcher” măsoară 45,7 × 40,6 cm.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/437881",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Young Woman with a Water Pitcher”, Johannes Vermeer, Metropolitan Museum of Art"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.met-437881.fact.03",
+      "type": "FACT",
+      "title": "„Young Woman with a Water Pitcher” se află astăzi în colecția Metropolitan Museum of Art.",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/437881",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Young Woman with a Water Pitcher”, Johannes Vermeer, Metropolitan Museum of Art"
+      }
+    },
+    {
+      "id": "art.met-437881.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „Young Woman with a Water Pitcher”",
+      "source": {
+        "name": "Metropolitan Museum of Art, colecția online",
+        "url": "https://www.metmuseum.org/art/collection/search/437881",
+        "license": "CC0 1.0 (Met Open Access); public-domain work",
+        "attribution": "„Young Woman with a Water Pitcher”, Johannes Vermeer, Metropolitan Museum of Art"
+      },
+      "body": "Johannes Vermeer, cca. 1662. Tehnica: ulei pe pânză. În colecția Metropolitan Museum of Art."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "met",
+    "sourceId": "437881",
+    "pageUrl": "https://www.metmuseum.org/art/collection/search/437881",
+    "license": "CC0 1.0 (Met Open Access); public-domain work",
+    "creditLine": "Marquand Collection, Gift of Henry G. Marquand, 1889",
+    "imageUrl": "https://images.metmuseum.org/CRDImages/ep/original/DP353257.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "",
+    "altHint": "",
+    "warnings": [
+      "topic.name: scrie numele topicului în română (traducerea titlului sau titlul original, dacă e un nume propriu)",
+      "know.01: înlocuiește textul cu detaliul ascuns (300–1000 de caractere, în română, verificat pe pagina muzeului)"
+    ]
+  }
+}

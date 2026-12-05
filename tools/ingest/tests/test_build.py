@@ -94,11 +94,11 @@ class BuildTest(unittest.TestCase):
 
     def test_card_text_is_filled_from_the_record(self):
         cards = {entry["id"].split(".")[-2] + "." + entry["id"].split(".")[-1]: entry for entry in self.candidate["discoveries"]}
-        self.assertEqual("“Work 1” is a work by Artist 1.", cards["image.01"]["title"])
+        self.assertEqual("„Work 1”, de Artist 1", cards["image.01"]["title"])
         self.assertIn("1801", cards["image.01"]["body"])
-        self.assertEqual("The medium of “Work 1” is listed as: Oil on canvas.", cards["fact.01"]["title"])
-        self.assertEqual("“Work 1” measures 1 × 10 cm.", cards["fact.02"]["title"])
-        self.assertEqual("“Work 1” comes from Place 1.", cards["fact.03"]["title"])
+        self.assertEqual("Tehnica lucrării „Work 1”: Oil on canvas.", cards["fact.01"]["title"])
+        self.assertEqual("„Work 1” măsoară 1 × 10 cm.", cards["fact.02"]["title"])
+        self.assertEqual("„Work 1” provine din Place 1.", cards["fact.03"]["title"])
         self.assertIn("Metropolitan Museum of Art", cards["know.01"]["body"])
 
     def test_no_placeholder_is_left_in_any_text(self):
@@ -125,14 +125,17 @@ class BuildTest(unittest.TestCase):
 
     def test_the_review_block_starts_empty(self):
         self.assertEqual("", self.candidate["review"]["reviewer"])
-        self.assertEqual([], self.candidate["review"]["warnings"])
+        warnings = self.candidate["review"]["warnings"]
+        self.assertEqual(2, len(warnings))
+        self.assertTrue(warnings[0].startswith("topic.name"))
+        self.assertTrue(warnings[1].startswith("know.01"))
 
     def test_the_quiz_has_four_distinct_options_and_the_right_answer(self):
         quiz = self.candidate["discoveries"][2]["quiz"]
         self.assertEqual(4, len(quiz["options"]))
         self.assertEqual(4, len(set(quiz["options"])))
         self.assertEqual("Artist 1", quiz["options"][quiz["correctIndex"]])
-        self.assertEqual("Who made “Work 1”?", quiz["question"])
+        self.assertEqual("Cine a creat „Work 1”?", quiz["question"])
 
     def test_the_quiz_never_uses_the_answer_as_a_distractor(self):
         for index, rec in enumerate(self.records):
@@ -156,7 +159,7 @@ class BuildTest(unittest.TestCase):
         pool = batch(4, artist="Same Artist")
         candidate, reason = build_topic(self.template, pool[0], pool)
         self.assertIsNotNone(candidate, reason)
-        self.assertEqual("How does the Metropolitan Museum of Art date “Work 1”?", candidate["discoveries"][2]["quiz"]["question"])
+        self.assertEqual("Ce datare dă muzeul pentru „Work 1”?", candidate["discoveries"][2]["quiz"]["question"])
 
     def test_a_single_record_cannot_build_a_quiz(self):
         candidate, reason = build_topic(self.template, self.records[0], [self.records[0]])
@@ -182,22 +185,22 @@ class BuildTest(unittest.TestCase):
         rec = record(1, medium="")
         candidate, reason = build_topic(self.template, rec, self.records)
         self.assertIsNotNone(candidate, reason)
-        self.assertEqual("The Metropolitan Museum of Art classifies “Work 1” as: Paintings.", candidate["discoveries"][1]["title"])
+        self.assertEqual("Muzeul încadrează „Work 1” la: Paintings.", candidate["discoveries"][1]["title"])
 
-    def test_a_missing_origin_uses_the_credit_line_variant(self):
+    def test_a_missing_origin_uses_the_museum_variant(self):
         candidate, _ = build_topic(self.template, record(1, origin=""), self.records)
-        self.assertEqual("The credit line of “Work 1” reads: Gift 1.", candidate["discoveries"][4]["title"])
+        self.assertEqual("„Work 1” se află astăzi în colecția Metropolitan Museum of Art.", candidate["discoveries"][4]["title"])
 
     def test_a_record_with_nothing_for_a_card_is_skipped_with_the_card_named(self):
-        rec = record(1, origin="", credit_line="")
+        rec = record(1, medium="", classification="")
         candidate, reason = build_topic(self.template, rec, self.records)
         self.assertIsNone(candidate)
-        self.assertIn("fact.03", reason)
+        self.assertIn("fact.01", reason)
 
     def test_a_missing_artist_uses_the_museum_variant_of_the_image_card(self):
         candidate, _ = build_topic(self.template, record(1, artist=""), self.records)
-        self.assertEqual("“Work 1” belongs to the collection of the Metropolitan Museum of Art.", candidate["discoveries"][0]["title"])
-        self.assertNotIn("body", candidate["discoveries"][0])
+        self.assertEqual("„Work 1”", candidate["discoveries"][0]["title"])
+        self.assertEqual("Din colecția Metropolitan Museum of Art.", candidate["discoveries"][0]["body"])
 
     def test_a_long_title_and_body_raise_warnings(self):
         candidate, _ = build_topic(self.template, record(1, title="T" * 100, dimensions="D" * 300), self.records)
@@ -207,7 +210,7 @@ class BuildTest(unittest.TestCase):
 
     def test_values_that_look_like_placeholders_are_not_expanded(self):
         candidate, _ = build_topic(self.template, record(1, title="{artist}"), self.records)
-        self.assertEqual("“{artist}” is a work by Artist 1.", candidate["discoveries"][0]["title"])
+        self.assertEqual("„{artist}”, de Artist 1", candidate["discoveries"][0]["title"])
 
 
 class BuildAllTest(unittest.TestCase):

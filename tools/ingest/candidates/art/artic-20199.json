@@ -1,0 +1,108 @@
+{
+  "status": "approved",
+  "theme": "art",
+  "topic": {
+    "id": "artic-20199",
+    "name": "Studiu pentru Bărbați la Asnières"
+  },
+  "discoveries": [
+    {
+      "id": "art.artic-20199.image.01",
+      "type": "IMAGE",
+      "title": "„Final Study for \"Bathers at Asnières\"”, de Georges Seurat",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/20199",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Final Study for \"Bathers at Asnières\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Datare: 1883, după fișa muzeului.",
+      "media": "art/artic-20199.jpg",
+      "mediaAlt": "Pictură mică în ulei pe lemn care înfățișează personaje relaxându-se pe malul râului Sena."
+    },
+    {
+      "id": "art.artic-20199.fact.01",
+      "type": "FACT",
+      "title": "Tehnica lucrării „Final Study for \"Bathers at Asnières\"”: ulei pe panou de lemn.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/20199",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Final Study for \"Bathers at Asnières\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Așa descrie muzeul materialele din care e făcută."
+    },
+    {
+      "id": "art.artic-20199.quiz.01",
+      "type": "QUIZ",
+      "title": "Cine a creat „Final Study for \"Bathers at Asnières\"”?",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/20199",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Final Study for \"Bathers at Asnières\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "quiz": {
+        "question": "Cine a creat „Final Study for \"Bathers at Asnières\"”?",
+        "options": [
+          "Pieter de Hooch",
+          "Georges Seurat",
+          "Johannes Vermeer",
+          "Gustave Le Gray"
+        ],
+        "correctIndex": 1,
+        "explanation": "Fișa din colecția Art Institute of Chicago o atribuie lui Georges Seurat."
+      }
+    },
+    {
+      "id": "art.artic-20199.fact.02",
+      "type": "FACT",
+      "title": "„Final Study for \"Bathers at Asnières\"” măsoară 15,8 × 25,1 cm.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/20199",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Final Study for \"Bathers at Asnières\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Dimensiunile sunt cele din fișa muzeului."
+    },
+    {
+      "id": "art.artic-20199.fact.03",
+      "type": "FACT",
+      "title": "„Final Study for \"Bathers at Asnières\"” provine din Franța.",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/20199",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Final Study for \"Bathers at Asnières\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Locul de origine, după fișa muzeului."
+    },
+    {
+      "id": "art.artic-20199.know.01",
+      "type": "KNOWLEDGE",
+      "title": "Privește mai atent: „Final Study for \"Bathers at Asnières\"”",
+      "source": {
+        "name": "Art Institute of Chicago, colecția online",
+        "url": "https://www.artic.edu/artworks/20199",
+        "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+        "attribution": "„Final Study for \"Bathers at Asnières\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "body": "Această lucrare este un studiu pregătitor esențial realizat de Georges Seurat în 1883 pentru celebra sa pictură monumentală „Băieți îmbăindu-se la Asnières”. Pe acest panou mic de lemn, artistul a experimentat tușe rapide și culori luminoase, surprinzând atmosfera caldă a unei zile de vară pe malul Senei. Seurat a studiat cu atenție lumina și reflexiile apei înainte de a trece la compoziția finală de mari dimensiuni. Lucrarea reflectă măiestria sa timpurie în tehnica divizionistă, punând bazele revoluției picturale neoimpresioniste care avea să schimbe cursul istoriei artei moderne."
+    }
+  ],
+  "provenance": {
+    "sourceApi": "artic",
+    "sourceId": "20199",
+    "pageUrl": "https://www.artic.edu/artworks/20199",
+    "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
+    "creditLine": "Gift of the Adele R. Levy Fund, Inc.",
+    "imageUrl": "https://www.artic.edu/iiif/2/1db67905-d421-95bf-1e91-4b60dd776886/full/843,/0/default.jpg",
+    "retrievedAt": "2026-12-05"
+  },
+  "review": {
+    "reviewer": "Dev A",
+    "altHint": "A work made of oil on panel.",
+    "warnings": []
+  }
+}

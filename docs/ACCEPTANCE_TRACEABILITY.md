@@ -54,6 +54,9 @@
 | AC-D2  | For the rest of the day the feed shows green segments and a "Zi completă" chip | none | Step 8.4 | `SegmentedProgress(complete)`, `todayComplete` |
 | AC-D3  | The Full-day badge banner waits for the overlay and is never lost | `UnlockBannerHostTest` | Step 8.3 | `UnlockBannerHost(paused)` |
 | AC-D4  | With animations off there is no confetti; the overlay is announced once by TalkBack | none | Steps 8.6–8.7 | `areAnimatorsEnabled`, `liveRegion` |
+| AC-C3  | The Art theme has 7 topics × 6 cards in Romanian, each with an exact public-domain source | `ContentAssetsTest`, `ContentLanguageTest` | Section 8, phone check | `art.json`, `SOURCES.md` |
+| AC-C4  | Museum fields reach the cards only through a human-written glossary; untranslatable values are never shown | `test_localize.py` | Glossary review in section 4 | `tools/ingest/curio_ingest/localize.py` |
+| AC-C5  | Every Art image is under 300 KB and has a Romanian alternative text | `test_promote.py`, `ContentAssetsTest` | TalkBack in section 8 | `media.py`, `promote.py` |
 
 ## Gaps
 - AC-A10: Manual accessibility checks reserved for Developer B's final UI pass.

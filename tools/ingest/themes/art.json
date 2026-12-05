@@ -1,8 +1,8 @@
 {
   "theme": {
     "id": "art",
-    "name": "Art",
-    "tagline": "Look closer.",
+    "name": "Artă",
+    "tagline": "Privește mai atent.",
     "available": false,
     "accentColor": "0xFFB45309"
   }
