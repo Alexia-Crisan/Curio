@@ -14,7 +14,7 @@ def complete_json(system, user, schema_check=None):
         "content-type": "application/json"
     }
     payload = {
-        "model": "claude-haiku-5-5",
+        "model": "claude-3-5-haiku-20241022",
         "max_tokens": 600,
         "system": system,
         "messages": [

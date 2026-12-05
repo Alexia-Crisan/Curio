@@ -1,7 +1,7 @@
 import { SYSTEM_PROMPT, userMessage } from "./prompt";
 import { VerdictSchema, type ModerationVerdict } from "./verdict";
 
-export const MODEL = "claude-haiku-5-5";
+export const MODEL = "claude-3-5-haiku-20241022";
 
 export interface MessagesClient {
   messages: {
