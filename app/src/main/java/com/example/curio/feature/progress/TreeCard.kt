@@ -37,6 +37,7 @@ import com.example.curio.R
 import com.example.curio.domain.LeafNode
 import com.example.curio.domain.NodeState
 import com.example.curio.domain.TopicNode
+import com.example.curio.feature.tree.TreeVisuals
 
 @Composable
 fun TreeCard(
@@ -62,13 +63,13 @@ fun TreeCard(
             ) {
                 Column {
                     Text(
-                        text = "Knowledge Tree",
+                        text = stringResource(R.string.tree_card_title),
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                     )
                     Text(
-                        text = "Stage: ${currentTree.stage.name}",
+                        text = stringResource(R.string.tree_card_stage, stringResource(TreeVisuals.stage(currentTree.stage))),
                         fontSize = 13.sp,
                         color = Color(0xFF10B981),
                         fontWeight = FontWeight.SemiBold,

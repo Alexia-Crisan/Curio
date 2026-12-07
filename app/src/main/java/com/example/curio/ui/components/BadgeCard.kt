@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -33,12 +34,20 @@ import com.example.curio.ui.theme.Spacing
 import com.example.curio.ui.theme.curioCardBorder
 import com.example.curio.ui.theme.curioCardColors
 import com.example.curio.ui.theme.curioCardElevation
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BadgeCard(badge: AchievementUi, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val title = stringResource(badge.titleRes)
-    val description = if (badge.isUnlocked) stringResource(R.string.badge_cd_unlocked, title, badge.unlockedOn.orEmpty())
+    val locale = LocalConfiguration.current.locales[0]
+    val formattedDate = badge.unlockedAt?.let {
+        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(it))
+    }
+    val description = if (badge.isUnlocked) stringResource(R.string.badge_cd_unlocked, title, formattedDate.orEmpty())
     else stringResource(R.string.badge_cd_locked, title, badge.current, badge.target)
     Card(
         onClick = onClick,
@@ -72,12 +81,14 @@ fun BadgeCard(badge: AchievementUi, onClick: () -> Unit, modifier: Modifier = Mo
             Text(title, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center)
             Spacer(Modifier.height(Spacing.sm))
             if (badge.isUnlocked) {
-                Text(
-                    stringResource(R.string.badge_unlocked_on, badge.unlockedOn.orEmpty()),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
+                if (formattedDate != null) {
+                    Text(
+                        stringResource(R.string.badge_unlocked_on, formattedDate),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
+                }
             } else {
                 LinearProgressIndicator(
                     progress = { badge.fraction },

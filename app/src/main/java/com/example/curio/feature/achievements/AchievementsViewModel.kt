@@ -11,10 +11,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import com.example.curio.domain.AchievementId
 import com.example.curio.domain.AchievementSource
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 
 data class AchievementsUiState(
     val items: List<AchievementUi> = emptyList(),
@@ -24,19 +20,15 @@ data class AchievementsUiState(
     val total: Int get() = items.size
 }
 
-private val dateFormat = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withZone(ZoneId.systemDefault())
-private fun defaultFormat(epochMs: Long): String = dateFormat.format(Instant.ofEpochMilli(epochMs))
-
 class AchievementsViewModel(
     private val source: AchievementSource,
-    private val formatDate: (Long) -> String = ::defaultFormat,
 ) : ViewModel() {
 
     private val selectedId = MutableStateFlow<AchievementId?>(null)
 
     val state: StateFlow<AchievementsUiState> =
         combine(source.observeProgress(), selectedId) { progress, selected ->
-            val items = progress.mapNotNull { it.toUi(formatDate) }
+            val items = progress.mapNotNull { it.toUi() }
             AchievementsUiState(items, items.firstOrNull { it.id == selected })
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AchievementsUiState())
 

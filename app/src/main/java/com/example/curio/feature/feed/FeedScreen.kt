@@ -216,7 +216,7 @@ fun FeedScreen(
                     SmallFloatingActionButton(
                         onClick = { onShakeDetected(); viewModel.onShake() },
                         modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-                    ) { Text("Shake") }
+                    ) { Text(stringResource(R.string.feed_shake_button)) }
                 }
             }
         }
