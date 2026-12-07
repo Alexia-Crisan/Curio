@@ -15,7 +15,7 @@ class AchievementsViewModelTest {
     @get:Rule val mainRule = MainDispatcherRule()
 
     private val fake = FakeAchievementSource()
-    private fun vm() = AchievementsViewModel(fake) { "date-$it" }
+    private fun vm() = AchievementsViewModel(fake)
 
     private val twoBadges = listOf(
         badge(AchievementId.FIRST_DISCOVERY, 1, unlockedAt = 5),
@@ -30,16 +30,16 @@ class AchievementsViewModelTest {
         assertEquals(2, state.total)
     }
 
-    @Test fun unlockedBadgeShowsTheFormattedDate() = runBlocking {
+    @Test fun unlockedBadgeShowsTheDate() = runBlocking {
         fake.progress.value = twoBadges
         val state = vm().state.first { it.items.isNotEmpty() }
-        assertEquals("date-5", state.items[0].unlockedOn)
+        assertEquals(5L, state.items[0].unlockedAt)
     }
 
     @Test fun lockedBadgeHasNoDate() = runBlocking {
         fake.progress.value = twoBadges
         val state = vm().state.first { it.items.isNotEmpty() }
-        assertNull(state.items[1].unlockedOn)
+        assertNull(state.items[1].unlockedAt)
     }
 
     @Test fun clickingABadgeOpensItsSheetAndDismissClosesIt() = runBlocking {

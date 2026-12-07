@@ -21,6 +21,7 @@ import com.example.curio.feature.feed.FeedViewModel
 import com.example.curio.feature.progress.TreeViewModel
 import com.example.curio.hardware.AutoDarkDecider
 import com.example.curio.navigation.CurioNavHost
+import com.example.curio.ui.ensureDefault
 import com.example.curio.ui.theme.CurioTheme
 import kotlinx.coroutines.launch
 
@@ -28,9 +29,10 @@ private object NoHaptics : HapticFeedback {
     override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) = Unit
 }
 
-class MainActivity : ComponentActivity() {
+class MainActivity : androidx.appcompat.app.AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ensureDefault()
         enableEdgeToEdge()
         val container = (application as CurioApp).container
 

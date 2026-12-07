@@ -5,6 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.example.curio.R
@@ -16,7 +17,8 @@ import java.time.format.FormatStyle
 @Composable
 fun TeaserLine(teaser: EndCardTeaser, topicTitleOf: (String) -> String, modifier: Modifier = Modifier) {
     if (!teaser.hasContent) return
-    val formatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+    val locale = LocalConfiguration.current.locales[0]
+    val formatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)
     Column(modifier) {
         if (teaser.leavesToday > 0) {
             Text(

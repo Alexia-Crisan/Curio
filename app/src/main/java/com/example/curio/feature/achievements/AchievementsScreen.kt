@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -43,6 +44,10 @@ import com.example.curio.R
 import com.example.curio.ui.components.BadgeCard
 import com.example.curio.ui.theme.CurioTheme
 import com.example.curio.ui.theme.Spacing
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -91,6 +96,11 @@ fun AchievementsScreen(viewModel: AchievementsViewModel, onBack: () -> Unit, onG
 
 @Composable
 private fun BadgeSheet(badge: AchievementUi, onGoToFeed: () -> Unit) {
+    val locale = LocalConfiguration.current.locales[0]
+    val formattedDate = badge.unlockedAt?.let {
+        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(it))
+    }
+
     Column(
         Modifier.fillMaxWidth().padding(horizontal = Spacing.xl).padding(bottom = Spacing.xxl),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -122,7 +132,9 @@ private fun BadgeSheet(badge: AchievementUi, onGoToFeed: () -> Unit) {
         Text(badge.description(), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
         Spacer(Modifier.height(Spacing.lg))
         if (badge.isUnlocked) {
-            Text(stringResource(R.string.badge_unlocked_on, badge.unlockedOn.orEmpty()), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (formattedDate != null) {
+                Text(stringResource(R.string.badge_unlocked_on, formattedDate), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         } else {
             LinearProgressIndicator(
                 progress = { badge.fraction },

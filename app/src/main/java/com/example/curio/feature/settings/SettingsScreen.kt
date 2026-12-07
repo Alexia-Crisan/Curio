@@ -43,9 +43,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.example.curio.R
 import com.example.curio.domain.DailyMode
 import com.example.curio.domain.UserProfile
+import com.example.curio.ui.AppLanguage
+import com.example.curio.ui.apply
+import com.example.curio.ui.current
 import com.example.curio.feature.onboarding.modeDescription
 import com.example.curio.feature.onboarding.modeLabel
 import com.example.curio.hardware.LightSensor
@@ -177,6 +182,30 @@ fun SettingsScreen(
                             shape = SegmentedButtonDefaults.itemShape(i, modes.size),
                         ) { Text(stringResource(labels[i])) }
                     }
+                }
+            }
+
+            Text(stringResource(R.string.settings_language), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            Text(
+                stringResource(R.string.settings_language_desc),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            var lang by remember { mutableStateOf(current()) }
+            val languages = listOf(AppLanguage.RO, AppLanguage.EN)
+            val langLabels = listOf(R.string.lang_ro, R.string.lang_en)
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                languages.forEachIndexed { i, l ->
+                    SegmentedButton(
+                        selected = lang == l,
+                        onClick = {
+                            if (lang != l) {
+                                lang = l
+                                apply(l)
+                            }
+                        },
+                        shape = SegmentedButtonDefaults.itemShape(i, languages.size),
+                    ) { Text(stringResource(langLabels[i])) }
                 }
             }
 
