@@ -1,11 +1,13 @@
 package com.example.curio.feature.feed
 
+import com.example.curio.domain.FeedItemKind
 import android.app.Activity
 import android.content.pm.ApplicationInfo
 import androidx.core.view.WindowCompat
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -15,14 +17,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.PagerState
@@ -52,7 +53,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -293,47 +296,26 @@ private fun FeedPager(
             }
         }
         SegmentedProgress(
-            count = items.size,
-            current = pagerState.currentPage,
+            items = items,
+            currentIndex = pagerState.currentPage,
             complete = complete,
             modifier = Modifier
-                .statusBarsPadding()
-                .padding(start = 16.dp, end = 16.dp, top = 8.dp),
+                .align(Alignment.CenterEnd)
+                .padding(end = 8.dp),
         )
-    }
-}
 
-@Composable
-private fun SegmentedProgress(count: Int, current: Int, complete: Boolean, modifier: Modifier = Modifier) {
-    val segColor by animateColorAsState(if (complete) Color(0xFF22C55E) else Color.White, label = "segColor")
-    Column(modifier) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            repeat(count) { i ->
-                val fill by animateFloatAsState(if (complete || i <= current) 1f else 0f, label = "segment")
-                Box(
-                    Modifier
-                        .weight(1f)
-                        .height(3.dp)
-                        .clip(RoundedCornerShape(2.dp))
-                        .background(segColor.copy(alpha = 0.3f))
-                ) {
-                    Box(
-                        Modifier
-                            .fillMaxHeight()
-                            .fillMaxWidth(fill)
-                            .background(segColor)
-                    )
-                }
-            }
-        }
-        AnimatedVisibility(visible = complete) {
+        AnimatedVisibility(
+            visible = complete,
+            modifier = Modifier
+                .statusBarsPadding()
+                .padding(start = 16.dp, top = 8.dp)
+                .align(Alignment.TopStart),
+        ) {
             val chipText = stringResource(R.string.day_complete_chip)
             Surface(
                 shape = RoundedCornerShape(12.dp),
                 color = Color(0xFF22C55E).copy(alpha = 0.9f),
-                modifier = Modifier
-                    .padding(top = 6.dp)
-                    .semantics { contentDescription = chipText },
+                modifier = Modifier.semantics { contentDescription = chipText },
             ) {
                 Text(
                     text = chipText,
@@ -342,6 +324,70 @@ private fun SegmentedProgress(count: Int, current: Int, complete: Boolean, modif
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
+        }
+    }
+}
+
+@Composable
+internal fun SegmentedProgress(
+    items: List<FeedItem>,
+    currentIndex: Int,
+    complete: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val count = items.size
+    val current = currentIndex.coerceIn(0, (count - 1).coerceAtLeast(0))
+    val currentItem = items.getOrNull(current)
+    val isBonus = currentItem?.kind == FeedItemKind.BONUS
+
+    val cdRes = if (isBonus) R.string.feed_bonus_progress_accessibility else R.string.feed_progress_accessibility
+    val cdArgs = if (isBonus) arrayOf(current - 5, 3) else arrayOf(current + 1, 6)
+    val cd = stringResource(cdRes, *cdArgs)
+
+    Column(
+        modifier = modifier
+            .semantics(mergeDescendants = true) {
+                contentDescription = cd
+                progressBarRangeInfo = ProgressBarRangeInfo((current + 1).toFloat(), 1f..count.toFloat())
+            },
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        repeat(count) { i ->
+            val isCurrent = (i == current)
+            val isSeen = (complete && i < 6) || i <= current
+            val itemKind = items.getOrNull(i)?.kind
+
+            val dotSize = 6.dp
+            val pillHeight = 14.dp
+            val cornerRadius = 3.dp
+
+            val height by animateDpAsState(
+                targetValue = if (isCurrent) pillHeight else dotSize,
+                label = "dotHeight"
+            )
+            val baseColor = when {
+                complete && i < 6 -> Color(0xFF22C55E)
+                itemKind == FeedItemKind.BONUS -> Color(0xFF6366F1) // Distinct indigo/purple color for bonus dots
+                else -> Color.White
+            }
+            val alpha by animateFloatAsState(
+                targetValue = when {
+                    complete && i < 6 -> 1f
+                    isSeen -> 1f
+                    else -> 0.35f
+                },
+                label = "dotAlpha"
+            )
+            val color by animateColorAsState(baseColor.copy(alpha = alpha), label = "dotColor")
+
+            Box(
+                modifier = Modifier
+                    .width(dotSize)
+                    .height(height)
+                    .clip(RoundedCornerShape(cornerRadius))
+                    .background(color)
+            )
         }
     }
 }

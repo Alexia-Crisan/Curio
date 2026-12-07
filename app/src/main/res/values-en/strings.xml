@@ -273,6 +273,8 @@
     <string name="account_err_not_signed_in">Not signed in</string>
     <string name="forum_error_network">No network connection</string>
     <string name="forum_error_timeout">Operation timed out. Try again.</string>
+    <string name="feed_progress_accessibility">Card %1$d of %2$d</string>
+    <string name="feed_bonus_progress_accessibility">Bonus %1$d of %2$d</string>
     <string name="video_play">Play</string>
     <string name="video_pause">Pause</string>
     <string name="video_sound_on">Sound on</string>

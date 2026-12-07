@@ -280,4 +280,6 @@
     <string name="account_err_not_signed_in">Nu ești autentificat</string>
     <string name="forum_error_network">Fără conexiune</string>
     <string name="forum_error_timeout">Timpul a expirat. Încearcă din nou.</string>
+    <string name="feed_progress_accessibility">Cardul %1$d din %2$d</string>
+    <string name="feed_bonus_progress_accessibility">Bonus %1$d din %2$d</string>
 </resources>

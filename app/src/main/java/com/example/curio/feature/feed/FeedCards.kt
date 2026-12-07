@@ -110,7 +110,7 @@ private fun CardScaffold(
         Column(
             Modifier
                 .fillMaxSize()
-                .padding(horizontal = 28.dp)
+                .padding(start = 28.dp, end = 28.dp)
                 .padding(top = 72.dp, bottom = 96.dp),
             verticalArrangement = Arrangement.Center,
             content = content,
