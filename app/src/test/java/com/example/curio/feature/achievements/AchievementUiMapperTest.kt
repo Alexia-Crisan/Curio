@@ -13,27 +13,27 @@ import com.example.curio.testing.badge
 class AchievementUiMapperTest {
 
     @Test fun lockedBadgeKeepsProgressAndHasNoDate() {
-        val ui = badge(AchievementId.KNOWLEDGE_COLLECTOR, 4).toUi { "date" }!!
+        val ui = badge(AchievementId.KNOWLEDGE_COLLECTOR, 4).toUi()!!
         assertEquals(4, ui.current)
         assertEquals(10, ui.target)
         assertFalse(ui.isUnlocked)
-        assertNull(ui.unlockedOn)
+        assertNull(ui.unlockedAt)
     }
 
-    @Test fun unlockedBadgeShowsFullProgressAndTheFormattedDate() {
-        val ui = badge(AchievementId.CURIOUS_MIND, 25, unlockedAt = 777).toUi { "on-$it" }!!
+    @Test fun unlockedBadgeShowsFullProgressAndTheDate() {
+        val ui = badge(AchievementId.CURIOUS_MIND, 25, unlockedAt = 777).toUi()!!
         assertTrue(ui.isUnlocked)
-        assertEquals("on-777", ui.unlockedOn)
+        assertEquals(777L, ui.unlockedAt)
         assertEquals(1f, ui.fraction, 0.001f)
     }
 
     @Test fun fractionIsCurrentOverTarget() {
-        val ui = badge(AchievementId.KNOWLEDGE_COLLECTOR, 4).toUi { "" }!!
+        val ui = badge(AchievementId.KNOWLEDGE_COLLECTOR, 4).toUi()!!
         assertEquals(0.4f, ui.fraction, 0.001f)
     }
 
     @Test fun badgesWithoutVisualsAreSkipped() {
-        val ui = badge(AchievementId.CONSISTENT_CURIOSITY, 2).toUi { "" }
+        val ui = badge(AchievementId.CONSISTENT_CURIOSITY, 2).toUi()
         assertNull(ui)
     }
 

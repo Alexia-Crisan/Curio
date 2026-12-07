@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -176,8 +177,13 @@ fun ProgressScreen(
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
             }
+            val locale = LocalConfiguration.current.locales[0]
+            val monthText = month?.month?.let {
+                val formatted = it.format(DateTimeFormatter.ofPattern("LLLL yyyy", locale))
+                formatted.replaceFirstChar { char -> if (char.isLowerCase()) char.titlecase(locale) else char.toString() }
+            } ?: ""
             Text(
-                text = month?.month?.format(DateTimeFormatter.ofPattern("MMMM yyyy")) ?: "",
+                text = monthText,
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -273,7 +279,8 @@ private fun DayCell(
             DayStatus.NOT_STARTED -> R.string.day_not_started
         }
     )
-    val description = date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)) + ", " + state
+    val locale = LocalConfiguration.current.locales[0]
+    val description = date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale)) + ", " + state
     Box(
         modifier
             .clip(CircleShape)

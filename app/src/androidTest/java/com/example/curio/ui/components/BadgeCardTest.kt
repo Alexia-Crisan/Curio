@@ -13,6 +13,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 
 @RunWith(AndroidJUnit4::class)
 class BadgeCardTest {
@@ -34,7 +39,7 @@ class BadgeCardTest {
             target = 1,
             fraction = 0f,
             isUnlocked = false,
-            unlockedOn = null,
+            unlockedAt = null,
         )
         val title = ctx.getString(R.string.badge_first_discovery_title)
         val expectedDescription = ctx.getString(R.string.badge_cd_locked, title, 0, 1)
@@ -54,7 +59,7 @@ class BadgeCardTest {
 
     @Test
     fun unlockedBadgeContentDescription() {
-        val date = "01.11.2026"
+        val epochMs = 1798761600000L
         val unlockedBadge = AchievementUi(
             id = AchievementId.FIRST_DISCOVERY,
             titleRes = R.string.badge_first_discovery_title,
@@ -65,10 +70,11 @@ class BadgeCardTest {
             target = 1,
             fraction = 1f,
             isUnlocked = true,
-            unlockedOn = date,
+            unlockedAt = epochMs,
         )
         val title = ctx.getString(R.string.badge_first_discovery_title)
-        val expectedDescription = ctx.getString(R.string.badge_cd_unlocked, title, date)
+        val formattedDate = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault()).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(epochMs))
+        val expectedDescription = ctx.getString(R.string.badge_cd_unlocked, title, formattedDate)
 
         rule.setContent {
             CurioTheme {

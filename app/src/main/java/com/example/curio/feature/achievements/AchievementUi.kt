@@ -39,19 +39,19 @@ data class AchievementUi(
     val target: Int,
     val fraction: Float,
     val isUnlocked: Boolean,
-    val unlockedOn: String?,
+    val unlockedAt: Long?,
 )
 
 @Composable
 fun AchievementUi.description(): String =
     if (descriptionUsesTarget) stringResource(descriptionRes, target) else stringResource(descriptionRes)
 
-fun AchievementProgress.toUi(formatDate: (Long) -> String): AchievementUi? {
+fun AchievementProgress.toUi(): AchievementUi? {
     val v = AchievementVisuals.of(def.id) ?: return null
     return AchievementUi(
         id = def.id, titleRes = v.title, descriptionRes = v.description, iconRes = v.icon,
         descriptionUsesTarget = v.descriptionUsesTarget,
         current = current, target = def.target, fraction = fraction,
-        isUnlocked = isUnlocked, unlockedOn = unlockedAt?.let(formatDate),
+        isUnlocked = isUnlocked, unlockedAt = unlockedAt,
     )
 }
