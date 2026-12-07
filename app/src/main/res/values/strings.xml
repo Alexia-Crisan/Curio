@@ -267,4 +267,19 @@
     <string name="video_sound_off">Sunet dezactivat</string>
     <string name="video_mute">Mut</string>
     <string name="video_unmute">Activează sunetul</string>
+    <string name="settings_language" translatable="false">Limbă</string>
+    <string name="settings_language_desc">Limba meniurilor. Cardurile sunt în română.</string>
+    <string name="lang_ro" translatable="false">Română</string>
+    <string name="lang_en" translatable="false">English</string>
+    <string name="feed_shake_button">Scutură</string>
+    <string name="tree_card_title">Arborele cunoașterii</string>
+    <string name="tree_card_stage">Etapa: %1$s</string>
+    <string name="compose_title_label">Titlu (3–120 caractere)</string>
+    <string name="compose_body_label">Conținut (max. 2000 de caractere)</string>
+    <string name="compose_source_label">Sursă https:// (opțional)</string>
+    <string name="account_err_not_signed_in">Nu ești autentificat</string>
+    <string name="forum_error_network">Fără conexiune</string>
+    <string name="forum_error_timeout">Timpul a expirat. Încearcă din nou.</string>
+    <string name="feed_progress_accessibility">Cardul %1$d din %2$d</string>
+    <string name="feed_bonus_progress_accessibility">Bonus %1$d din %2$d</string>
 </resources>

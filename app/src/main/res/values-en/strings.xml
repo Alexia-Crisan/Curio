@@ -258,7 +258,23 @@
     <string name="forum_approve">Approve</string>
     <string name="forum_reject">Reject</string>
     <string name="forum_reason_hint">Reason...</string>
+    <string name="forum_status_published">Published</string>
     <string name="forum_submit_success">Sent. Others will see it after review.</string>
+    <string name="settings_language" translatable="false">Language</string>
+    <string name="settings_language_desc">Language of the menus. Cards are in Romanian.</string>
+    <string name="lang_ro" translatable="false">Română</string>
+    <string name="lang_en" translatable="false">English</string>
+    <string name="feed_shake_button">Shake</string>
+    <string name="tree_card_title">Knowledge Tree</string>
+    <string name="tree_card_stage">Stage: %1$s</string>
+    <string name="compose_title_label">Title (3–120 characters)</string>
+    <string name="compose_body_label">Text (max 2000 characters)</string>
+    <string name="compose_source_label">Source https:// (optional)</string>
+    <string name="account_err_not_signed_in">Not signed in</string>
+    <string name="forum_error_network">No network connection</string>
+    <string name="forum_error_timeout">Operation timed out. Try again.</string>
+    <string name="feed_progress_accessibility">Card %1$d of %2$d</string>
+    <string name="feed_bonus_progress_accessibility">Bonus %1$d of %2$d</string>
     <string name="video_play">Play</string>
     <string name="video_pause">Pause</string>
     <string name="video_sound_on">Sound on</string>
