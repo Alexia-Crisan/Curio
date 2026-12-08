@@ -195,6 +195,7 @@ class FirestoreForumRepository(
         sourceUrl: String?,
     ): Result<Unit> = runCatching {
         val user = auth.currentUser ?: throw Exception("Nu ești autentificat")
+        if (!user.isEmailVerified) throw Exception("Verifică-ți e-mailul ca să poți posta")
         val sUrl = sourceUrl?.takeIf { it.isNotBlank() }?.trim()
         val data = mutableMapOf<String, Any>(
             "themeId" to themeId,
@@ -253,6 +254,7 @@ class FirestoreForumRepository(
         sourceUrl: String?,
     ): Result<Unit> = runCatching {
         val user = auth.currentUser ?: throw Exception("Nu ești autentificat")
+        if (!user.isEmailVerified) throw Exception("Verifică-ți e-mailul ca să poți posta")
         val sUrl = sourceUrl?.takeIf { it.isNotBlank() }?.trim()
         val data = mutableMapOf<String, Any>(
             "authorUid" to user.uid,

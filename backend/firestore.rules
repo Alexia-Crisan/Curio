@@ -4,10 +4,15 @@ service cloud.firestore {
 
     function signedIn() { return request.auth != null; }
     function me() { return request.auth.uid; }
+    function verified() { return signedIn() && request.auth.token.email_verified == true; }
     function isModerator() {
       return signedIn()
         && exists(/databases/$(db)/documents/users/$(me()))
         && get(/databases/$(db)/documents/users/$(me())).data.role == 'moderator';
+    }
+    function validProfile(d) {
+      return d.displayName is string && d.displayName.size() >= 1 && d.displayName.size() <= 40
+        && d.themes is list && d.themes.size() <= 5;
     }
     function validSource(d) {
       return !('sourceUrl' in d)
@@ -27,17 +32,22 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
-      allow read: if signedIn();
-      allow create: if me() == uid && request.resource.data.role == 'user';
-      allow update: if me() == uid && request.resource.data.role == resource.data.role;
-      allow delete: if me() == uid;
+      allow read: if signedIn() && (me() == uid || isModerator());
+      allow create: if signedIn() && me() == uid
+        && request.resource.data.keys().hasOnly(['displayName', 'themes', 'role', 'createdAt'])
+        && request.resource.data.role == 'user'
+        && validProfile(request.resource.data);
+      allow update: if signedIn() && me() == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'themes'])
+        && validProfile(request.resource.data);
+      allow delete: if false;
     }
 
     match /threads/{t} {
       allow read: if resource.data.status == 'approved'
         || (signedIn() && resource.data.authorUid == me())
         || isModerator();
-      allow create: if signedIn()
+      allow create: if verified()
         && request.resource.data.authorUid == me()
         && request.resource.data.status == 'pending'
         && validThread(request.resource.data);
@@ -53,7 +63,7 @@ service cloud.firestore {
         allow read: if resource.data.status == 'approved'
           || (signedIn() && resource.data.authorUid == me())
           || isModerator();
-        allow create: if signedIn()
+        allow create: if verified()
           && request.resource.data.authorUid == me()
           && request.resource.data.status == 'pending'
           && validReply(request.resource.data);

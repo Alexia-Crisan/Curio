@@ -1,5 +1,6 @@
 import { setGlobalOptions, logger } from "firebase-functions/v2";
 import { onDocumentWritten, onDocumentCreated, onDocumentDeleted } from "firebase-functions/v2/firestore";
+import * as functionsV1 from "firebase-functions/v1";
 import { defineSecret } from "firebase-functions/params";
 import { initializeApp } from "firebase-admin/app";
 import { getFirestore, FieldValue, Timestamp, type DocumentData, type DocumentReference } from "firebase-admin/firestore";
@@ -8,6 +9,7 @@ import { moderatePost, type Outcome } from "./moderate";
 import { classify } from "./llm";
 import { fetchSourceText } from "./source";
 import type { Post } from "./checks";
+import { planCleanup, ANONYMOUS } from "./accountCleanup";
 
 initializeApp();
 setGlobalOptions({ region: "europe-west3", maxInstances: 3 });
@@ -136,4 +138,21 @@ export const onReport = onDocumentCreated("reports/{reportId}", async (event) =>
 
 export const cleanupThread = onDocumentDeleted("threads/{threadId}", async (event) => {
   await db.recursiveDelete(db.collection(`threads/${event.params.threadId}/replies`));
+});
+
+export const onUserDeleted = functionsV1.region("europe-west3").auth.user().onDelete(async (user) => {
+  const uid = user.uid;
+  const [threads, replies, reports] = await Promise.all([
+    db.collection("threads").where("authorUid", "==", uid).get(),
+    db.collectionGroup("replies").where("authorUid", "==", uid).get(),
+    db.collection("reports").where("reporterUid", "==", uid).get(),
+  ]);
+  const posts = [...threads.docs, ...replies.docs].map((d) => ({ path: d.ref.path, status: String(d.get("status") ?? "") }));
+  const plan = planCleanup(uid, posts);
+  const writer = db.bulkWriter();
+  plan.deletePaths.forEach((p) => writer.delete(db.doc(p)));
+  plan.anonymizePaths.forEach((p) => writer.update(db.doc(p), ANONYMOUS));
+  reports.docs.forEach((d) => writer.update(d.ref, { reporterUid: "deleted" }));
+  await writer.close();
+  logger.info("account cleaned", { deleted: plan.deletePaths.length, anonymized: plan.anonymizePaths.length });
 });

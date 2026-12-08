@@ -101,12 +101,16 @@ class FirebaseAccountRepository(
 
         val docData = mapOf(
             "displayName" to displayName.trim(),
-            "email" to email.trim(),
             "themes" to themes,
             "role" to "user",
             "createdAt" to FieldValue.serverTimestamp(),
         )
-        firestore.collection("users").document(user.uid).set(docData).await()
+        try {
+            firestore.collection("users").document(user.uid).set(docData).await()
+        } catch (e: Exception) {
+            runCatching { user.delete().await() }
+            throw e
+        }
         refreshTrigger.emit(Unit)
         Unit
     }.mapError()
@@ -138,8 +142,6 @@ class FirebaseAccountRepository(
 
     override suspend fun deleteAccount(): Result<Unit> = runCatching {
         val user = auth.currentUser ?: throw Exception("Not authenticated")
-        val uid = user.uid
-        runCatching { firestore.collection("users").document(uid).delete().await() }
         user.delete().await()
         refreshTrigger.emit(Unit)
         Unit

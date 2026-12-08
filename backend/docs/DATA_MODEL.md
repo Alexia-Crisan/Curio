@@ -28,3 +28,10 @@ Timestamps are `serverTimestamp()` when written from the app.
 - `reportCount` is incremented by `onReport`; at 3 distinct reporters an approved post goes to `needs_review`.
 - Deleting a thread deletes its replies (`cleanupThread`).
 - The app must NOT write `replyCount` or `reportCount` after creation (create them as 0).
+
+## Account privacy and deletion (A9)
+
+- `users/{uid}` contains only `displayName` (1–40), `themes` (≤5), `role`, `createdAt`, plus `stats` written only by the server.
+- E-mail addresses live ONLY in Firebase Authentication and are never stored in Firestore documents.
+- `users/{uid}` documents are readable only by their owner and moderators.
+- When an account is deleted, `onUserDeleted` (Auth trigger in region europe-west3) deletes `users/{uid}` and non-approved posts, and anonymizes approved posts and reports (`{ authorUid: "deleted", authorName: "Utilizator șters" }`).

@@ -61,6 +61,10 @@
 | AC-M8  | Video content playback respects isCurrentPage, muted looped playback when active, pause otherwise | `VideoCardTest.kt`, `FeedCards.kt` | Test swipe between video cards in Space feed | `VideoContent`, `isCurrentPage` |
 | AC-M9  | Media source attribution listed in SourcesScreen and SourcesBuilder | `SourcesBuilderTest.kt`, `SourcesScreen.kt` | Open Settings -> Sources and licenses | `SourcesBuilder`, `mediaSource` |
 | AC-M10 | Media asset size limits enforced (image <= 300 KB, video <= 4 MB, total media <= 40 MB) | `ContentAssetsTest.kt` | Check space media file sizes on disk | `ContentAssetsTest`, `space.json` |
+| AC-P1  | No user can read another user's profile or e-mail | `firestore.rules.test.ts` | Step 2.8.1 | `firestore.rules`, `register` |
+| AC-P2  | A profile accepts only its own name (1–40) and themes; role and stats cannot be self-edited | `firestore.rules.test.ts` | – | `firestore.rules` |
+| AC-P3  | Only accounts with a verified e-mail can post | `firestore.rules.test.ts`, `FirestoreForumRepository` | Steps 2.8.2–3 | `verified()`, `FirestoreForumRepository` |
+| AC-P4  | Deleting an account removes the profile and private posts and anonymises public ones | `accountCleanup.test.ts` | Step 2.8.5 | `onUserDeleted` |
 
 ## Gaps
 - AC-A10: Manual accessibility checks reserved for Developer B's final UI pass.

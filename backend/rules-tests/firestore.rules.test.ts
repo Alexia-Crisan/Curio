@@ -24,6 +24,7 @@ const thread = (over: Record<string, unknown> = {}) => ({
 });
 
 const as = (uid: string) => env.authenticatedContext(uid).firestore();
+const asVerified = (uid: string) => env.authenticatedContext(uid, { email_verified: true }).firestore();
 const anon = () => env.unauthenticatedContext().firestore();
 
 async function seed(path: string, data: Record<string, unknown>) {
@@ -46,12 +47,77 @@ beforeEach(async () => {
 });
 
 describe("users", () => {
-  it("a user can create their own profile as a normal user", async () => {
-    await assertSucceeds(setDoc(doc(as("bob"), "users/bob"), { displayName: "Bob", themes: [], role: "user", createdAt: 1 }));
+  it("a user can read their own profile, a moderator can read any profile, another user cannot", async () => {
+    await assertSucceeds(getDoc(doc(as("alice"), "users/alice")));
+    await assertSucceeds(getDoc(doc(as("mod"), "users/alice")));
+    await assertFails(getDoc(doc(as("bob"), "users/alice")));
   });
-  it("a user cannot make themselves a moderator", async () => {
-    await assertFails(setDoc(doc(as("bob"), "users/bob"), { displayName: "Bob", themes: [], role: "moderator", createdAt: 1 }));
-    await assertFails(updateDoc(doc(as("alice"), "users/alice"), { role: "moderator" }));
+
+  it("a user can create their own profile with allowed keys and valid limits", async () => {
+    await assertSucceeds(setDoc(doc(as("bob"), "users/bob"), {
+      displayName: "Bob",
+      themes: ["space"],
+      role: "user",
+      createdAt: 1,
+    }));
+  });
+
+  it("create with unknown key or invalid values fails", async () => {
+    await assertFails(setDoc(doc(as("bob"), "users/bob"), {
+      displayName: "Bob",
+      themes: ["space"],
+      role: "user",
+      createdAt: 1,
+      email: "bob@example.com",
+    }));
+    await assertFails(setDoc(doc(as("bob"), "users/bob"), {
+      displayName: "Bob",
+      themes: ["space"],
+      role: "user",
+      createdAt: 1,
+      stats: { points: 10 },
+    }));
+    await assertFails(setDoc(doc(as("bob"), "users/bob"), {
+      displayName: "",
+      themes: ["space"],
+      role: "user",
+      createdAt: 1,
+    }));
+    await assertFails(setDoc(doc(as("bob"), "users/bob"), {
+      displayName: "a".repeat(41),
+      themes: ["space"],
+      role: "user",
+      createdAt: 1,
+    }));
+    await assertFails(setDoc(doc(as("bob"), "users/bob"), {
+      displayName: "Bob",
+      themes: ["1", "2", "3", "4", "5", "6"],
+      role: "user",
+      createdAt: 1,
+    }));
+    await assertFails(setDoc(doc(as("bob"), "users/bob"), {
+      displayName: "Bob",
+      themes: ["space"],
+      role: "moderator",
+      createdAt: 1,
+    }));
+  });
+
+  it("update allows only displayName and themes and validates limits", async () => {
+    await assertSucceeds(updateDoc(doc(as("alice"), "users/alice"), {
+      displayName: "Alice V2",
+      themes: ["space", "art"],
+    }));
+    await assertFails(updateDoc(doc(as("alice"), "users/alice"), {
+      role: "moderator",
+    }));
+    await assertFails(updateDoc(doc(as("alice"), "users/alice"), {
+      stats: { points: 100 },
+    }));
+  });
+
+  it("a client cannot delete its profile", async () => {
+    await assertFails(deleteDoc(doc(as("alice"), "users/alice")));
   });
 });
 
@@ -59,17 +125,20 @@ describe("threads: create", () => {
   it("a signed-out visitor cannot create a thread", async () => {
     await assertFails(setDoc(doc(anon(), "threads/t1"), thread()));
   });
-  it("a user can create a pending thread as themselves", async () => {
-    await assertSucceeds(setDoc(doc(as("alice"), "threads/t1"), thread()));
+  it("an unverified signed-in user cannot create a thread", async () => {
+    await assertFails(setDoc(doc(as("alice"), "threads/t1"), thread()));
   });
-  it("a user cannot publish directly or post as someone else", async () => {
-    await assertFails(setDoc(doc(as("alice"), "threads/t1"), thread({ status: "approved" })));
-    await assertFails(setDoc(doc(as("alice"), "threads/t2"), thread({ authorUid: "bob" })));
+  it("a verified user can create a pending thread as themselves", async () => {
+    await assertSucceeds(setDoc(doc(asVerified("alice"), "threads/t1"), thread()));
+  });
+  it("a verified user cannot publish directly or post as someone else", async () => {
+    await assertFails(setDoc(doc(asVerified("alice"), "threads/t1"), thread({ status: "approved" })));
+    await assertFails(setDoc(doc(asVerified("alice"), "threads/t2"), thread({ authorUid: "bob" })));
   });
   it("lengths and the source link are checked", async () => {
-    await assertFails(setDoc(doc(as("alice"), "threads/t1"), thread({ title: "x".repeat(121) })));
-    await assertFails(setDoc(doc(as("alice"), "threads/t2"), thread({ body: "x".repeat(2001) })));
-    await assertFails(setDoc(doc(as("alice"), "threads/t3"), thread({ sourceUrl: "http://exemplu.ro" })));
+    await assertFails(setDoc(doc(asVerified("alice"), "threads/t1"), thread({ title: "x".repeat(121) })));
+    await assertFails(setDoc(doc(asVerified("alice"), "threads/t2"), thread({ body: "x".repeat(2001) })));
+    await assertFails(setDoc(doc(asVerified("alice"), "threads/t3"), thread({ sourceUrl: "http://exemplu.ro" })));
   });
 });
 
@@ -118,11 +187,12 @@ describe("threads: update and delete", () => {
 });
 
 describe("replies and reports", () => {
-  it("a reply follows the same rules", async () => {
+  it("a reply requires a verified user", async () => {
     await seed("threads/a", thread({ status: "approved" }));
     const r = { authorUid: "bob", authorName: "Bob", body: "Și au și pietre.", status: "pending", reportCount: 0, createdAt: 2 };
-    await assertSucceeds(setDoc(doc(as("bob"), "threads/a/replies/r1"), r));
-    await assertFails(setDoc(doc(as("bob"), "threads/a/replies/r2"), { ...r, status: "approved" }));
+    await assertFails(setDoc(doc(as("bob"), "threads/a/replies/r1"), r));
+    await assertSucceeds(setDoc(doc(asVerified("bob"), "threads/a/replies/r1"), r));
+    await assertFails(setDoc(doc(asVerified("bob"), "threads/a/replies/r2"), { ...r, status: "approved" }));
     await assertFails(getDoc(doc(as("alice"), "threads/a/replies/r1")));
   });
   it("anyone signed in can report, only moderators read reports", async () => {
