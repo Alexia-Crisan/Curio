@@ -10,6 +10,7 @@ import { classify } from "./llm";
 import { fetchSourceText } from "./source";
 import type { Post } from "./checks";
 import { planCleanup, ANONYMOUS } from "./accountCleanup";
+import { authorsToRecount, STATS_FIELD } from "./stats";
 
 initializeApp();
 setGlobalOptions({ region: "europe-west3", maxInstances: 3 });
@@ -17,6 +18,7 @@ setGlobalOptions({ region: "europe-west3", maxInstances: 3 });
 const ANTHROPIC_API_KEY = defineSecret("ANTHROPIC_API_KEY");
 const db = getFirestore();
 const FAILED_PRECONDITION = 9;
+const NOT_FOUND = 5;
 
 function needsModeration(before: DocumentData | undefined, after: DocumentData | undefined): boolean {
   if (!after || after.status !== "pending") return false;
@@ -47,13 +49,19 @@ async function runModeration(ref: DocumentReference, post: Post, updateTime: Tim
     });
   } catch (e) {
     logger.error("moderation failed", { path: ref.path, error: String(e) });
-    outcome = { status: "needs_review", reason: "Verificarea automată nu a reușit", sourceSupports: null };
+    outcome = { status: "needs_review", reason: "Verificarea automată nu a reușit", code: "auto_failed", sourceSupports: null };
   }
   try {
     await ref.update(
       {
         status: outcome.status,
-        moderation: { reason: outcome.reason, sourceSupports: outcome.sourceSupports, by: "auto", at: FieldValue.serverTimestamp() },
+        moderation: {
+          reason: outcome.reason,
+          code: outcome.code,
+          sourceSupports: outcome.sourceSupports,
+          by: "auto",
+          at: FieldValue.serverTimestamp(),
+        },
       },
       { lastUpdateTime: updateTime },
     );
@@ -92,8 +100,9 @@ export const moderateReply = onDocumentWritten(
     await runModeration(after.ref, {
       kind: "reply",
       themeId: String(thread.get("themeId") ?? ""),
-      title: String(thread.get("title") ?? ""),
+      title: "",
       body: String(data.body ?? ""),
+      thread: { title: String(thread.get("title") ?? ""), body: String(thread.get("body") ?? "") },
       sourceUrl: typeof data.sourceUrl === "string" ? data.sourceUrl : undefined,
       authorUid: String(data.authorUid ?? ""),
     }, after.updateTime!);
@@ -130,10 +139,39 @@ export const onReport = onDocumentCreated("reports/{reportId}", async (event) =>
     const update: DocumentData = { reportCount: n };
     if (n >= 3 && snap.get("status") === "approved") {
       update.status = "needs_review";
-      update.moderation = { reason: "Raportată de 3 utilizatori", sourceSupports: null, by: "reports", at: FieldValue.serverTimestamp() };
+      update.moderation = {
+        reason: "Raportată de 3 utilizatori", code: "reported", sourceSupports: null, by: "reports", at: FieldValue.serverTimestamp(),
+      };
     }
     tx.update(target, update);
   });
+});
+
+async function recountStats(uid: string, kind: "thread" | "reply"): Promise<void> {
+  const approved = kind === "thread"
+    ? db.collection("threads").where("authorUid", "==", uid).where("status", "==", "approved")
+    : db.collectionGroup("replies").where("authorUid", "==", uid).where("status", "==", "approved");
+  const n = (await approved.count().get()).data().count;
+  try {
+    // update(), never set(): a deleted account must not get its users/{uid} document back.
+    await db.doc(`users/${uid}`).update({
+      [`stats.${STATS_FIELD[kind]}`]: n,
+      "stats.updatedAt": FieldValue.serverTimestamp(),
+    });
+  } catch (e: unknown) {
+    if ((e as { code?: number }).code === NOT_FOUND) return;
+    throw e;
+  }
+}
+
+export const threadStats = onDocumentWritten("threads/{threadId}", async (event) => {
+  const uids = authorsToRecount(event.data?.before.data(), event.data?.after.data());
+  await Promise.all(uids.map((uid) => recountStats(uid, "thread")));
+});
+
+export const replyStats = onDocumentWritten("threads/{threadId}/replies/{replyId}", async (event) => {
+  const uids = authorsToRecount(event.data?.before.data(), event.data?.after.data());
+  await Promise.all(uids.map((uid) => recountStats(uid, "reply")));
 });
 
 export const cleanupThread = onDocumentDeleted("threads/{threadId}", async (event) => {

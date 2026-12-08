@@ -1,6 +1,7 @@
-import { basicChecks, rateCheck, type Post } from "./checks";
+import { basicChecks, personalDataCheck, rateCheck, type Post } from "./checks";
 import { decide, type Decision } from "./decide";
 import type { ClassifyInput } from "./llm";
+import { themeInfo } from "./themes";
 import type { ModerationVerdict } from "./verdict";
 
 export type Deps = {
@@ -11,20 +12,34 @@ export type Deps = {
 
 export type Outcome = Decision & { sourceSupports: string | null };
 
+const stop = (status: Decision["status"], reason: string, code: string): Outcome => ({ status, reason, code, sourceSupports: null });
+
 export async function moderatePost(p: Post, deps: Deps): Promise<Outcome> {
   const basic = basicChecks(p);
-  if (!basic.ok) return { status: "rejected", reason: basic.reason, sourceSupports: null };
+  if (!basic.ok) return stop("rejected", basic.reason, basic.code);
+
+  const theme = themeInfo(p.themeId);
+  if (!theme) return stop("rejected", "Tema nu există", "unknown_theme");
 
   const rate = rateCheck(await deps.countRecent(p.authorUid));
-  if (!rate.ok) return { status: "rejected", reason: rate.reason, sourceSupports: null };
+  if (!rate.ok) return stop("rejected", rate.reason, rate.code);
+
+  // Checked before the LLM on purpose: personal data is never sent to the external model.
+  const personal = personalDataCheck(p);
+  if (!personal.ok) return stop("needs_review", personal.reason, personal.code);
 
   let pageText = "";
   if (p.sourceUrl) {
     try { pageText = await deps.fetchSourceText(p.sourceUrl); } catch { pageText = ""; }
   }
 
-  const verdict = await deps.classify({ themeId: p.themeId, title: p.title, body: p.body, pageText });
-  const d = decide(verdict, pageText.length > 0);
-  const reason = d.reason === "Informație fără sursă" && p.sourceUrl ? "Sursa nu a putut fi citită" : d.reason;
-  return { status: d.status, reason, sourceSupports: verdict?.source_supports ?? null };
+  const verdict = await deps.classify({
+    theme, kind: p.kind, title: p.title, body: p.body, pageText,
+    thread: p.kind === "reply" ? p.thread : undefined,
+  });
+  let decision = decide(verdict, { themeName: theme.name, kind: p.kind, hasSource: pageText.length > 0 });
+  if (decision.code === "no_source" && p.sourceUrl) {
+    decision = { status: "needs_review", reason: "Sursa nu a putut fi citită", code: "source_unreadable" };
+  }
+  return { ...decision, sourceSupports: verdict?.source_supports ?? null };
 }

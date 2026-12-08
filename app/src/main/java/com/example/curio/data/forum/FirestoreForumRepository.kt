@@ -340,6 +340,7 @@ class FirestoreForumRepository(
         val user = auth.currentUser ?: throw Exception("Nu ești autentificat")
         val moderationMap = mapOf(
             "reason" to reason,
+            "code" to "manual",
             "sourceSupports" to null,
             "by" to user.uid,
             "at" to FieldValue.serverTimestamp(),
@@ -347,7 +348,6 @@ class FirestoreForumRepository(
         val data = mapOf(
             "status" to status,
             "moderation" to moderationMap,
-            "moderationReason" to reason,
         )
         withTimeout(15_000) {
             firestore.document(path).update(data).await()

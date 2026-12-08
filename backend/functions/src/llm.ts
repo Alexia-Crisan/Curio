@@ -1,4 +1,4 @@
-import { SYSTEM_PROMPT, userMessage } from "./prompt";
+import { SYSTEM_PROMPT, userMessage, type PromptInput } from "./prompt";
 import { VerdictSchema, type ModerationVerdict } from "./verdict";
 
 export const MODEL = "claude-haiku-5-5";
@@ -14,7 +14,7 @@ export interface MessagesClient {
   };
 }
 
-export type ClassifyInput = { themeId: string; title: string; body: string; pageText: string };
+export type ClassifyInput = PromptInput;
 
 export function parseVerdict(text: string): ModerationVerdict | null {
   const start = text.indexOf("{");
@@ -34,7 +34,7 @@ export async function classify(client: MessagesClient, input: ClassifyInput): Pr
       model: MODEL,
       max_tokens: 400,
       system: SYSTEM_PROMPT,
-      messages: [{ role: "user", content: userMessage(input.themeId, input.title, input.body, input.pageText) }],
+      messages: [{ role: "user", content: userMessage(input) }],
     });
     const text = msg.content.filter((b) => b.type === "text").map((b) => b.text ?? "").join("");
     return parseVerdict(text);

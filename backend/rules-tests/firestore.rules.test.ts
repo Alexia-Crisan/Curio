@@ -203,3 +203,30 @@ describe("replies and reports", () => {
     await assertSucceeds(getDoc(doc(as("mod"), "reports/x")));
   });
 });
+
+describe("social counters (A7)", () => {
+  const withStats = { displayName: "Alice", themes: ["space"], role: "user", createdAt: 1, stats: { threadsApproved: 2, repliesApproved: 5 } };
+
+  it("the owner reads their counters and can still edit name and themes", async () => {
+    await seed("users/alice", withStats);
+    await assertSucceeds(getDoc(doc(as("alice"), "users/alice")));
+    await assertSucceeds(updateDoc(doc(as("alice"), "users/alice"), { displayName: "Alice B", themes: ["art"] }));
+  });
+
+  it("nobody but the server can change the counters", async () => {
+    await seed("users/alice", withStats);
+    await assertFails(updateDoc(doc(as("alice"), "users/alice"), { "stats.threadsApproved": 99 }));
+    await assertFails(updateDoc(doc(as("alice"), "users/alice"), { displayName: "Alice", stats: { threadsApproved: 99, repliesApproved: 99 } }));
+    await assertFails(updateDoc(doc(as("mod"), "users/alice"), { "stats.repliesApproved": 0 }));
+  });
+
+  it("a moderator decision may not add other fields (the app must not write moderationReason)", async () => {
+    await seed("threads/p", thread({ status: "needs_review" }));
+    await assertFails(updateDoc(doc(as("mod"), "threads/p"), {
+      status: "approved", moderation: { reason: "", by: "mod" }, moderationReason: "",
+    }));
+    await assertSucceeds(updateDoc(doc(as("mod"), "threads/p"), {
+      status: "approved", moderation: { reason: "", code: "manual", by: "mod" },
+    }));
+  });
+});

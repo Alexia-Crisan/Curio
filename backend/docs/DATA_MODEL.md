@@ -2,8 +2,8 @@
 
 | Path | Fields | Who writes |
 | --- | --- | --- |
-| `users/{uid}` | `displayName` (≤30), `themes: string[]`, `role: "user" \| "moderator"`, `createdAt` | the user (role always "user"); moderators set by hand in the console |
-| `threads/{id}` | `themeId`, `authorUid`, `authorName`, `title` (3–120), `body` (1–2000), `sourceUrl?` (https, ≤500), `status`, `moderation?: {reason, sourceSupports, by, at}`, `reportCount`, `replyCount`, `createdAt`, `editedAt?` | the author creates and edits with `status: "pending"`; moderators and the server change `status` and `moderation` |
+| `users/{uid}` | `displayName` (1–40), `themes: string[]` (≤5), `role: "user" \| "moderator"`, `createdAt`, `stats?: {threadsApproved, repliesApproved, updatedAt}` | the user (role always "user"); moderators set by hand in the console; `stats` only by the server |
+| `threads/{id}` | `themeId`, `authorUid`, `authorName`, `title` (3–120), `body` (1–2000), `sourceUrl?` (https, ≤500), `status`, `moderation?: {reason, code, sourceSupports, by, at}`, `reportCount`, `replyCount`, `createdAt`, `editedAt?` | the author creates and edits with `status: "pending"`; moderators and the server change `status` and `moderation` |
 | `threads/{id}/replies/{id}` | `authorUid`, `authorName`, `body`, `sourceUrl?`, `status`, `moderation?`, `reportCount`, `createdAt`, `editedAt?` | same as threads |
 | `reports/{id}` | `reporterUid`, `path` (e.g. `threads/abc` or `threads/abc/replies/xyz`), `reason`, `createdAt` | any signed-in user; read only by moderators |
 
@@ -35,3 +35,11 @@ Timestamps are `serverTimestamp()` when written from the app.
 - E-mail addresses live ONLY in Firebase Authentication and are never stored in Firestore documents.
 - `users/{uid}` documents are readable only by their owner and moderators.
 - When an account is deleted, `onUserDeleted` (Auth trigger in region europe-west3) deletes `users/{uid}` and non-approved posts, and anonymizes approved posts and reports (`{ authorUid: "deleted", authorName: "Utilizator șters" }`).
+
+## On-topic check, personal data and social counters (A7)
+
+- The LLM gets the theme's name and topics (`functions/src/themes.ts`, kept equal to the app's content files by `test/themes.test.ts`); a reply is judged together with its thread's title and text. The verdict has `on_topic: "da" | "partial" | "nu"`: `nu` → `rejected` ("Nu ține de tema …"), `partial` → `needs_review`. Offensive text and spam are still checked first.
+- E-mail addresses, phone numbers and valid CNPs in a title or text send the post to `needs_review` ("Conține date personale") **before** the LLM is called, so personal data never leaves Firebase.
+- `moderation.code` is a stable code next to the Romanian `reason`, for the app to translate: `ok`, `offensive`, `spam`, `off_topic`, `partly_off_topic`, `risky_advice`, `no_source`, `source_unreadable`, `source_contradicts`, `source_partial`, `invalid`, `unknown_theme`, `rate_limit`, `personal_data`, `auto_failed`, `reported`, `manual` (a moderator's decision).
+- `users/{uid}.stats.threadsApproved` and `stats.repliesApproved` = how many of the user's threads and replies are approved now. `threadStats` and `replyStats` recount them (a count query, so a repeated trigger cannot double-count) whenever a post becomes approved or stops being approved (edit, report, deletion). They use `update()`, so a deleted account is never re-created. Needs the two `(authorUid, status)` indexes.
+- Clients can read their own `stats` but cannot write them (rules: create and update accept only the listed keys).
