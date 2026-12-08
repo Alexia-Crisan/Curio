@@ -10,6 +10,7 @@ from .localize import load_glossary, untranslated
 from .media import shrink_image, ShrinkError
 from .http import Client, FetchError, user_agent
 from .promote import MAX_IMAGE_BYTES, append_sources, promote
+from . import translate
 
 TOOL_ROOT = Path(__file__).resolve().parent.parent
 REPO_ROOT = TOOL_ROOT.parent.parent
@@ -146,6 +147,30 @@ def command_media_apply(args):
     return 0
 
 
+def command_translate(args):
+    target = Path(args.target) if args.target else ASSETS / (args.theme + ".json")
+    review = Path(args.review) if args.review else TOOL_ROOT / "candidates" / "translate" / (args.theme + ".json")
+    data = json.loads(target.read_text(encoding="utf-8"))
+    if args.write:
+        if not review.is_file():
+            print("no review file at " + str(review) + "; run translate without --write first", file=sys.stderr)
+            return 2
+        entries = json.loads(review.read_text(encoding="utf-8"))["entries"]
+        warnings = translate.apply_review(data, entries)
+        for warning in warnings:
+            print("WARNING " + warning)
+        translate.write_json(target, data)
+        print("English blocks written to " + str(target))
+        return 0
+    key = translate.api_key()
+    entries = translate.review_entries(data, lambda texts: translate.translate_batch(texts, key), args.overwrite)
+    characters = sum(len(e["ro"]) for e in entries)
+    translate.write_json(review, {"theme": args.theme, "entries": entries})
+    print(str(len(entries)) + " texts, " + str(characters) + " characters sent (free tier: 500,000 per month)")
+    print("review and correct " + str(review) + ", then run again with --write")
+    return 0
+
+
 def parser():
     root = argparse.ArgumentParser(prog="curio_ingest")
     root.add_argument("--cache", default=str(TOOL_ROOT / ".cache"))
@@ -200,6 +225,14 @@ def parser():
     ma = sub.add_parser("media-apply")
     ma.set_defaults(run=command_media_apply)
 
+    tr = sub.add_parser("translate")
+    tr.add_argument("--theme", required=True)
+    tr.add_argument("--target", default=None)
+    tr.add_argument("--review", default=None)
+    tr.add_argument("--overwrite", action="store_true")
+    tr.add_argument("--write", action="store_true")
+    tr.set_defaults(run=command_translate)
+
     return root
 
 
@@ -207,6 +240,6 @@ def main(argv=None):
     args = parser().parse_args(argv)
     try:
         return args.run(args)
-    except (FetchError, ValueError, OSError) as error:
+    except (FetchError, translate.TranslateError, ValueError, OSError) as error:
         print("ERROR: " + str(error), file=sys.stderr)
         return 2
