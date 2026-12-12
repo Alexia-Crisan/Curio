@@ -1,9 +1,13 @@
 package com.example.curio.data.account
 
 import android.util.Log
+import com.example.curio.R
+import com.example.curio.domain.AccountException
 import com.example.curio.domain.AccountRepository
 import com.example.curio.domain.UserProfile
 import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.FirebaseTooManyRequestsException
+import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
@@ -41,6 +45,7 @@ class FirebaseAccountRepository(
             if (user == null) {
                 trySend(null)
             } else {
+                val email = user.email.orEmpty()
                 docListener = firestore.collection("users").document(user.uid)
                     .addSnapshotListener { snapshot, _ ->
                         val isVerified = auth.currentUser?.isEmailVerified ?: user.isEmailVerified
@@ -49,9 +54,9 @@ class FirebaseAccountRepository(
                             @Suppress("UNCHECKED_CAST")
                             val themes = snapshot.get("themes") as? List<String> ?: emptyList()
                             val role = snapshot.getString("role") ?: "user"
-                            trySend(UserProfile(user.uid, name, themes, role, isVerified))
+                            trySend(UserProfile(user.uid, name, themes, role, isVerified, email))
                         } else {
-                            trySend(UserProfile(user.uid, user.displayName.orEmpty(), emptyList(), "user", isVerified))
+                            trySend(UserProfile(user.uid, user.displayName.orEmpty(), emptyList(), "user", isVerified, email))
                         }
                     }
             }
@@ -115,21 +120,51 @@ class FirebaseAccountRepository(
         Unit
     }.mapError()
 
-    override suspend fun updateThemes(themes: List<String>): Result<Unit> = runCatching {
-        val uid = auth.currentUser?.uid ?: throw Exception("Not authenticated")
-        firestore.collection("users").document(uid).update("themes", themes).await()
+    override suspend fun updateProfile(displayName: String, themes: List<String>): Result<Unit> = runCatching {
+        val user = auth.currentUser ?: throw AccountException(R.string.account_err_not_signed_in)
+        user.updateProfile(UserProfileChangeRequest.Builder().setDisplayName(displayName.trim()).build()).await()
+        firestore.collection("users").document(user.uid).update(mapOf("displayName" to displayName.trim(), "themes" to themes)).await()
         refreshTrigger.emit(Unit)
         Unit
     }.mapError()
 
+    override suspend fun changePassword(currentPassword: String, newPassword: String): Result<Unit> = runCatching {
+        val user = auth.currentUser ?: throw AccountException(R.string.account_err_not_signed_in)
+        val email = user.email ?: throw AccountException(R.string.account_err_not_signed_in)
+        runCatching {
+            val credential = EmailAuthProvider.getCredential(email, currentPassword)
+            user.reauthenticate(credential).await()
+        }.onFailure { e ->
+            if (e is FirebaseAuthInvalidCredentialsException) {
+                throw AccountException(R.string.account_err_current_password, e)
+            } else {
+                throw e
+            }
+        }.getOrThrow()
+        user.updatePassword(newPassword).await()
+        Unit
+    }.mapError()
+
+    override suspend fun sendPasswordReset(email: String): Result<Unit> = runCatching {
+        auth.useAppLanguage()
+        runCatching {
+            auth.sendPasswordResetEmail(email.trim()).await()
+        }.onFailure { e ->
+            if (e !is FirebaseAuthInvalidUserException) {
+                throw e
+            }
+        }
+        Unit
+    }.mapError()
+
     override suspend fun sendEmailVerification(): Result<Unit> = runCatching {
-        val user = auth.currentUser ?: throw Exception("Not authenticated")
+        val user = auth.currentUser ?: throw AccountException(R.string.account_err_not_signed_in)
         user.sendEmailVerification().await()
         Unit
     }.mapError()
 
     override suspend fun reloadUser(): Result<Unit> = runCatching {
-        val user = auth.currentUser ?: throw Exception("Not authenticated")
+        val user = auth.currentUser ?: throw AccountException(R.string.account_err_not_signed_in)
         user.reload().await()
         refreshTrigger.emit(Unit)
         Unit
@@ -141,7 +176,7 @@ class FirebaseAccountRepository(
     }
 
     override suspend fun deleteAccount(): Result<Unit> = runCatching {
-        val user = auth.currentUser ?: throw Exception("Not authenticated")
+        val user = auth.currentUser ?: throw AccountException(R.string.account_err_not_signed_in)
         user.delete().await()
         refreshTrigger.emit(Unit)
         Unit
@@ -149,19 +184,22 @@ class FirebaseAccountRepository(
 
     private fun <T> Result<T>.mapError(): Result<T> = onFailure { e ->
         Log.w("FirebaseAccountRepository", e.localizedMessage ?: "Operation failed", e)
-        val mappedMessage = when (e) {
+        if (e is AccountException) return@onFailure
+        val res = when (e) {
             is FirebaseAuthInvalidCredentialsException, is FirebaseAuthInvalidUserException ->
-                "Email sau parolă greșită."
+                R.string.account_err_wrong_password
             is FirebaseAuthUserCollisionException ->
-                "Adresa de email este deja folosită."
+                R.string.account_err_email_used
             is FirebaseAuthWeakPasswordException ->
-                "Parolă prea slabă."
+                R.string.account_err_weak_password
             is FirebaseNetworkException ->
-                "Nu există conexiune la rețea."
+                R.string.account_err_network
             is FirebaseAuthRecentLoginRequiredException ->
-                "Deconectează-te și conectează-te din nou pentru a putea șterge contul."
-            else -> "DEBUG: ${e.javaClass.simpleName}: ${e.message}"
+                R.string.account_err_recent_login
+            is FirebaseTooManyRequestsException ->
+                R.string.account_err_too_many
+            else -> R.string.account_error_generic
         }
-        return Result.failure(Exception(mappedMessage, e))
+        return Result.failure(AccountException(res, e))
     }
 }

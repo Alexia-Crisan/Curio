@@ -43,6 +43,9 @@ interface SavedDao {
     @Query("SELECT discoveryId FROM saved_discovery")
     suspend fun getIds(): List<String>
 
+    @Query("SELECT discoveryId FROM saved_discovery WHERE note IS NOT NULL")
+    suspend fun getNotedIds(): List<String>
+
     @Query("DELETE FROM saved_discovery")
     suspend fun deleteAll()
 }

@@ -34,6 +34,9 @@ sealed interface Route {
     data object Profile : Route
 
     @Serializable
+    data class ForgotPassword(val email: String = "") : Route
+
+    @Serializable
     data class Tree(val themeId: String? = null) : Route
 
     @Serializable

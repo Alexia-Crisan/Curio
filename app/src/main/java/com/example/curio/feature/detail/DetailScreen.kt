@@ -93,7 +93,7 @@ fun DetailScreen(
                 d = d,
                 saved = isSaved,
                 onSave = vm::toggleSave,
-                onQuizAnswered = {},
+                onQuizAnswered = { correct -> vm.onQuizAnswered(d.id, correct) },
                 isCurrentPage = true,
             )
             Spacer(Modifier.height(Spacing.lg))

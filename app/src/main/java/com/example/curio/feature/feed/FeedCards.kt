@@ -57,6 +57,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -70,25 +72,67 @@ import coil3.compose.AsyncImage
 import com.example.curio.R
 import com.example.curio.domain.ContentType
 import com.example.curio.domain.Discovery
+import com.example.curio.domain.FeedItemKind
+import com.example.curio.domain.PickReason
+import com.example.curio.domain.ReviewReason
 
 @Composable
 fun DiscoveryCard(
     d: Discovery,
     saved: Boolean,
     onSave: () -> Unit,
-    onQuizAnswered: () -> Unit,
+    onQuizAnswered: (Boolean) -> Unit,
     onOpenDetail: (() -> Unit)? = null,
     isCurrentPage: Boolean = true,
+    pickReason: PickReason? = null,
+    reviewReason: ReviewReason? = null,
+    kind: FeedItemKind = FeedItemKind.REGULAR,
 ) {
+    val reasonText = resolveReasonText(pickReason, reviewReason)
+    val labelText = if (kind == FeedItemKind.REVIEW) {
+        stringResource(R.string.card_label_review)
+    } else {
+        when (d.type) {
+            ContentType.FACT -> stringResource(R.string.card_label_did_you_know)
+            ContentType.ARTICLE -> stringResource(R.string.card_label_mini_article)
+            ContentType.QUIZ -> stringResource(R.string.card_label_test_yourself)
+            ContentType.IMAGE -> stringResource(R.string.card_label_image_discovery)
+            ContentType.VIDEO -> stringResource(R.string.card_label_video_discovery)
+            else -> stringResource(R.string.card_label_did_you_know)
+        }
+    }
+
     CardScaffold(d, saved, onSave, onOpenDetail) {
         when (d.type) {
-            ContentType.FACT -> FactContent(d)
-            ContentType.ARTICLE -> ArticleContent(d)
-            ContentType.QUIZ -> QuizContent(d, onQuizAnswered)
-            ContentType.IMAGE -> ImageContent(d)
-            ContentType.VIDEO -> VideoContent(d, isCurrentPage)
-            else -> FactContent(d)
+            ContentType.FACT -> FactContent(d, labelText, reasonText)
+            ContentType.ARTICLE -> ArticleContent(d, labelText, reasonText)
+            ContentType.QUIZ -> QuizContent(d, onQuizAnswered, labelText, reasonText)
+            ContentType.IMAGE -> ImageContent(d, labelText, reasonText)
+            ContentType.VIDEO -> VideoContent(d, isCurrentPage, labelText, reasonText)
+            else -> FactContent(d, labelText, reasonText)
         }
+    }
+}
+
+@Composable
+fun resolveReasonText(pickReason: PickReason?, reviewReason: ReviewReason?): String? {
+    val context = LocalContext.current
+    return when {
+        reviewReason != null -> when (reviewReason) {
+            is ReviewReason.WrongQuiz -> context.resources.getQuantityString(
+                R.plurals.reason_review_wrong_quiz,
+                reviewReason.daysAgo,
+                reviewReason.daysAgo
+            )
+            is ReviewReason.DetailRead -> context.getString(R.string.reason_review_detail_read, reviewReason.daysAgo)
+        }
+        pickReason != null -> when (pickReason) {
+            is PickReason.Interest -> context.getString(R.string.reason_interest, pickReason.count, pickReason.topicName)
+            is PickReason.Continue -> context.getString(R.string.reason_continue, pickReason.topicName)
+            PickReason.NewTopic -> context.getString(R.string.reason_new_topic)
+            PickReason.Rotation -> null
+        }
+        else -> null
     }
 }
 
@@ -180,20 +224,36 @@ private fun CardScaffold(
 }
 
 @Composable
-private fun Label(text: String) {
-    Text(
-        text = text,
-        color = Color.White.copy(alpha = 0.9f),
-        fontSize = 13.sp,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 2.sp,
-    )
+private fun Label(text: String, reasonText: String? = null) {
+    Column(
+        modifier = Modifier.semantics {
+            if (reasonText != null) {
+                contentDescription = "$text, $reasonText"
+            }
+        }
+    ) {
+        Text(
+            text = text,
+            color = Color.White.copy(alpha = 0.9f),
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 2.sp,
+        )
+        if (reasonText != null) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = reasonText,
+                color = Color.White.copy(alpha = 0.9f),
+                fontSize = 12.sp,
+            )
+        }
+    }
     Spacer(Modifier.height(16.dp))
 }
 
 @Composable
-private fun ColumnScope.FactContent(d: Discovery) {
-    Label(stringResource(R.string.card_label_did_you_know))
+private fun ColumnScope.FactContent(d: Discovery, labelText: String, reasonText: String?) {
+    Label(labelText, reasonText)
     Text(d.title, color = Color.White, fontSize = 38.sp, lineHeight = 44.sp, fontWeight = FontWeight.Bold)
     d.body?.let {
         Spacer(Modifier.height(20.dp))
@@ -202,8 +262,8 @@ private fun ColumnScope.FactContent(d: Discovery) {
 }
 
 @Composable
-private fun ColumnScope.ArticleContent(d: Discovery) {
-    Label(stringResource(R.string.card_label_mini_article))
+private fun ColumnScope.ArticleContent(d: Discovery, labelText: String, reasonText: String?) {
+    Label(labelText, reasonText)
     Text(d.title, color = Color.White, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(16.dp))
     Box(
@@ -219,11 +279,11 @@ private fun ColumnScope.ArticleContent(d: Discovery) {
 }
 
 @Composable
-private fun ColumnScope.QuizContent(d: Discovery, onAnswered: () -> Unit) {
+private fun ColumnScope.QuizContent(d: Discovery, onAnswered: (Boolean) -> Unit, labelText: String, reasonText: String?) {
     val quiz = d.quiz ?: return
     var selected by rememberSaveable(d.id) { mutableStateOf<Int?>(null) }
 
-    Label(stringResource(R.string.card_label_test_yourself))
+    Label(labelText, reasonText)
     Text(quiz.question, color = Color.White, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(24.dp))
 
@@ -244,7 +304,7 @@ private fun ColumnScope.QuizContent(d: Discovery, onAnswered: () -> Unit) {
                 .background(bg)
                 .clickable(enabled = !answered) {
                     selected = i
-                    onAnswered()
+                    onAnswered(i == quiz.correctIndex)
                 }
                 .padding(16.dp)
         ) { Text(option, color = Color.White, fontSize = 17.sp) }
@@ -261,8 +321,8 @@ private fun ColumnScope.QuizContent(d: Discovery, onAnswered: () -> Unit) {
 }
 
 @Composable
-private fun ColumnScope.ImageContent(d: Discovery) {
-    Label(stringResource(R.string.card_label_image_discovery))
+private fun ColumnScope.ImageContent(d: Discovery, labelText: String, reasonText: String?) {
+    Label(labelText, reasonText)
     d.mediaUrl?.let { url ->
         AsyncImage(
             model = url,
@@ -284,7 +344,7 @@ private fun ColumnScope.ImageContent(d: Discovery) {
 
 @OptIn(UnstableApi::class)
 @Composable
-private fun ColumnScope.VideoContent(d: Discovery, isCurrentPage: Boolean) {
+private fun ColumnScope.VideoContent(d: Discovery, isCurrentPage: Boolean, labelText: String, reasonText: String?) {
     val context = LocalContext.current
     var isMuted by remember { mutableStateOf(true) }
     var isPlayingByUser by remember { mutableStateOf(true) }
@@ -318,7 +378,7 @@ private fun ColumnScope.VideoContent(d: Discovery, isCurrentPage: Boolean) {
         }
     }
 
-    Label(stringResource(R.string.card_label_video_discovery))
+    Label(labelText, reasonText)
     Box(
         Modifier
             .fillMaxWidth()

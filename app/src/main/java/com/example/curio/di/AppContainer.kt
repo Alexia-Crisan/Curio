@@ -66,7 +66,7 @@ class AppContainer(context: Context) {
     val database: CurioDatabase = CurioDatabase.create(context)
     val contentIndex: ContentIndex = ContentBootstrap.index(context)
 
-    val dayPlans: DayPlanRepository = DayPlanRepository(database, javaClock)
+    val dayPlans: DayPlanRepository = DayPlanRepository(database, javaClock, contentIndex)
     val progress: ProgressRepository = ProgressRepository(database, contentIndex.membership)
     val bonus: BonusRepository = BonusRepository(database, contentIndex.discoveries, javaClock)
     val userActivity: UserActivityRepository = UserActivityRepository(database, contentIndex, javaClock)

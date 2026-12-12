@@ -192,6 +192,7 @@ fun FeedScreen(
                                 savedIds = savedIds,
                                 complete = todayComplete,
                                 onSave = { id, saved -> viewModel.onSave(id, saved) },
+                                onQuizAnswered = { id, correct -> viewModel.onQuizAnswered(id, correct) },
                                 pagerState = pagerState,
                                 tilt = tilt,
                                 useGyroscope = useGyroscope,
@@ -247,6 +248,7 @@ private fun FeedPager(
     savedIds: Set<String>,
     complete: Boolean,
     onSave: (String, Boolean) -> Unit,
+    onQuizAnswered: (String, Boolean) -> Unit,
     pagerState: PagerState,
     tilt: Flow<TiltState>,
     useGyroscope: Boolean,
@@ -262,9 +264,12 @@ private fun FeedPager(
                     d = shown,
                     saved = isSaved,
                     onSave = { onSave(d.id, !isSaved) },
-                    onQuizAnswered = {},
+                    onQuizAnswered = { correct -> onQuizAnswered(d.id, correct) },
                     onOpenDetail = { onOpenDetail(d.id) },
                     isCurrentPage = (page == pagerState.currentPage),
+                    pickReason = item.pickReason,
+                    reviewReason = item.reviewReason,
+                    kind = item.kind,
                 )
             }
             Box(Modifier.fillMaxSize()) {

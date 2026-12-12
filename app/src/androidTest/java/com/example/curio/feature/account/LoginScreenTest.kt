@@ -12,6 +12,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.example.curio.R
 import com.example.curio.testing.FakeAccountRepository
 import com.example.curio.ui.theme.CurioTheme
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,6 +38,7 @@ class LoginScreenTest {
                         viewModel.signIn(email, password) {}
                     },
                     onGoToRegister = {},
+                    onForgotPassword = {},
                     onBack = {},
                 )
             }
@@ -64,6 +66,7 @@ class LoginScreenTest {
                         viewModel.signIn(email, password) {}
                     },
                     onGoToRegister = {},
+                    onForgotPassword = {},
                     onBack = {},
                 )
             }
@@ -75,5 +78,29 @@ class LoginScreenTest {
 
         val expectedPasswordError = ctx.getString(R.string.account_err_password_short)
         rule.onNodeWithText(expectedPasswordError).assertExists()
+    }
+
+    @Test
+    fun forgotPasswordButtonExistsAndPassesEmail() {
+        val fakeRepo = FakeAccountRepository()
+        val viewModel = AccountViewModel(fakeRepo, emptyList())
+        var capturedEmail: String? = null
+
+        rule.setContent {
+            CurioTheme {
+                val uiState by viewModel.uiState.collectAsState()
+                LoginScreen(
+                    uiState = uiState,
+                    onSignIn = { _, _ -> },
+                    onGoToRegister = {},
+                    onForgotPassword = { capturedEmail = it },
+                    onBack = {},
+                )
+            }
+        }
+
+        rule.onNodeWithTag("email_field").performTextInput("test@example.com")
+        rule.onNodeWithTag("forgot_password_button").assertExists().performClick()
+        assertEquals("test@example.com", capturedEmail)
     }
 }
