@@ -13,9 +13,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         DayChoiceEntity::class,
         SavedDiscoveryEntity::class,
         AchievementUnlockEntity::class,
-        QuizAnswerEntity::class,
     ],
-    version = 4,
+    version = 2,
     exportSchema = true,
 )
 abstract class CurioDatabase : RoomDatabase() {
@@ -23,7 +22,6 @@ abstract class CurioDatabase : RoomDatabase() {
     abstract fun dayChoiceDao(): DayChoiceDao
     abstract fun savedDao(): SavedDao
     abstract fun achievementDao(): AchievementDao
-    abstract fun quizAnswerDao(): QuizAnswerDao
 
     companion object {
         val MIGRATION_1_2: Migration = object : Migration(1, 2) {
@@ -32,23 +30,9 @@ abstract class CurioDatabase : RoomDatabase() {
             }
         }
 
-        val MIGRATION_2_3: Migration = object : Migration(2, 3) {
-            override fun migrate(db: SupportSQLiteDatabase) {
-                db.execSQL(
-                    "CREATE TABLE IF NOT EXISTS `quiz_answer` (`discoveryId` TEXT NOT NULL, `date` TEXT NOT NULL, `correct` INTEGER NOT NULL, `answeredAt` INTEGER NOT NULL, PRIMARY KEY(`discoveryId`, `date`))"
-                )
-            }
-        }
-
-        val MIGRATION_3_4: Migration = object : Migration(3, 4) {
-            override fun migrate(db: SupportSQLiteDatabase) {
-                db.execSQL("ALTER TABLE day_choice ADD COLUMN reasonStr TEXT")
-            }
-        }
-
         fun create(context: Context): CurioDatabase =
             Room.databaseBuilder(context.applicationContext, CurioDatabase::class.java, "curio.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                .addMigrations(MIGRATION_1_2)
                 .fallbackToDestructiveMigration()
                 .build()
     }

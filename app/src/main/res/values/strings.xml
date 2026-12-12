@@ -208,7 +208,7 @@
     <string name="account_profile_saved">Modificările au fost salvate</string>
     <string name="account_password_changed">Parola a fost schimbată</string>
     <string name="account_reset_title">Resetare parolă</string>
-    <string name="account_reset_sent">Am trimis un link de resetare la %1$s</string>
+    <string name="account_reset_sent">Dacă există un cont pentru %1$s, vei primi în câteva minute un e-mail cu linkul de resetare. Verifică și folderul Spam.</string>
     <string name="account_reset_resend">Retrimite în %1$ds</string>
     <string name="account_reset_resend_now">Retrimite linkul</string>
     <string name="account_forgot_password">Ai uitat parola?</string>
@@ -297,13 +297,4 @@
     <string name="forum_error_timeout">Timpul a expirat. Încearcă din nou.</string>
     <string name="feed_progress_accessibility">Cardul %1$d din %2$d</string>
     <string name="feed_bonus_progress_accessibility">Bonus %1$d din %2$d</string>
-    <string name="reason_interest">Ales pentru tine: ai salvat %1$d carduri despre %2$s</string>
-    <string name="reason_new_topic">Topic nou de explorat</string>
-    <string name="reason_continue">Continui %1$s</string>
-    <plurals name="reason_review_wrong_quiz">
-        <item quantity="one">Recapitulare: ai greșit întrebarea acum o zi</item>
-        <item quantity="other">Recapitulare: ai greșit întrebarea acum %1$d zile</item>
-    </plurals>
-    <string name="reason_review_detail_read">Recapitulare: ai citit acest articol acum %1$d zile</string>
-    <string name="card_label_review">RECAPITULARE</string>
 </resources>

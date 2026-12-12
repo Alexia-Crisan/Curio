@@ -7,7 +7,6 @@ data class DayChoice(
     val themeId: String,
     val topicId: String,
     val mode: DailyMode,
-    val reason: PickReason? = null,
 )
 
 sealed interface DayPlan {

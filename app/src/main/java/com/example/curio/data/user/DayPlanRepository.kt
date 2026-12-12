@@ -4,9 +4,6 @@ import androidx.room.withTransaction
 import com.example.curio.domain.DailyMode
 import com.example.curio.domain.DayChoice
 import com.example.curio.domain.DayPlan
-import com.example.curio.domain.ContentIndex
-import com.example.curio.domain.FeedRecommender
-import com.example.curio.domain.PickReason
 import com.example.curio.domain.TopicConfig
 import com.example.curio.domain.TopicSelector
 import java.time.Clock
@@ -15,7 +12,6 @@ import java.time.LocalDate
 class DayPlanRepository(
     private val db: CurioDatabase,
     private val clock: Clock,
-    private val contentIndex: ContentIndex? = null,
 ) {
     private val choices = db.dayChoiceDao()
     private val views = db.viewEventDao()
@@ -35,36 +31,15 @@ class DayPlanRepository(
             }
         }
 
-        val topicPick = when (mode) {
-            DailyMode.GUIDED -> {
-                if (contentIndex != null) {
-                    val topics = contentIndex.topicsOf(themeId)
-                    val topicCards = topics.associate { it.id to contentIndex.discoveriesOf(it.id).map { d -> d.id } }
-                    val signals = UserSignalsBuilder.build(db)
-                    FeedRecommender.pickTopic(today, themeId, topics, topicCards, signals)
-                } else {
-                    val t = TopicSelector.guided(today, topicIds)
-                    if (t != null) com.example.curio.domain.TopicPick(t, PickReason.Rotation) else null
-                }
-            }
-            DailyMode.SURPRISE -> {
-                val avoid = if (TopicConfig.SURPRISE_AVOIDS_YESTERDAY) {
-                    choices.find(today.minusDays(1).toString())?.toDomain()?.topicId
-                } else {
-                    null
-                }
-                val t = TopicSelector.surprise(today, themeId, topicIds, avoidTopicId = avoid)
-                if (t != null) com.example.curio.domain.TopicPick(t, PickReason.Rotation) else null
-            }
-            DailyMode.CHOOSE -> null
+        val avoid = if (TopicConfig.SURPRISE_AVOIDS_YESTERDAY) {
+            choices.find(today.minusDays(1).toString())?.toDomain()?.topicId
+        } else {
+            null
         }
-
-        val topic = topicPick?.topicId
-        val reason = topicPick?.reason
-
+        val topic = TopicSelector.select(mode, today, themeId, topicIds, storedChoice = null, avoidTopicId = avoid)
         when {
             topic != null -> {
-                val choice = DayChoice(today, themeId, topic, mode, reason)
+                val choice = DayChoice(today, themeId, topic, mode)
                 choices.upsert(choice.toEntity())
                 DayPlan.Ready(choice)
             }

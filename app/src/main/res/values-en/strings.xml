@@ -209,7 +209,7 @@
     <string name="account_profile_saved">Profile saved</string>
     <string name="account_password_changed">Password changed successfully</string>
     <string name="account_reset_title">Reset password</string>
-    <string name="account_reset_sent">We sent a password reset link to %1$s</string>
+    <string name="account_reset_sent">If an account exists for %1$s, you\'ll get an e-mail with the reset link in a few minutes. Check your spam folder too.</string>
     <string name="account_reset_resend">Resend in %1$ds</string>
     <string name="account_reset_resend_now">Resend link</string>
     <string name="account_forgot_password">Forgot password?</string>
@@ -290,15 +290,6 @@
     <string name="forum_error_timeout">Operation timed out. Try again.</string>
     <string name="feed_progress_accessibility">Card %1$d of %2$d</string>
     <string name="feed_bonus_progress_accessibility">Bonus %1$d of %2$d</string>
-    <string name="reason_interest">Picked for you: you saved %1$d cards about %2$s</string>
-    <string name="reason_new_topic">A new topic to explore</string>
-    <string name="reason_continue">Continuing %1$s</string>
-    <plurals name="reason_review_wrong_quiz">
-        <item quantity="one">Review: you missed this question 1 day ago</item>
-        <item quantity="other">Review: you missed this question %1$d days ago</item>
-    </plurals>
-    <string name="reason_review_detail_read">Review: you read this knowledge article %1$d days ago</string>
-    <string name="card_label_review">REVIEW</string>
     <string name="video_play">Play</string>
     <string name="video_pause">Pause</string>
     <string name="video_sound_on">Sound on</string>

@@ -6,11 +6,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.curio.data.user.BonusRepository
-import com.example.curio.data.user.CurioDatabase
 import com.example.curio.data.user.DayPlanRepository
 import com.example.curio.data.user.UserActivityRepository
-import com.example.curio.data.user.UserSignalsBuilder
-import com.example.curio.data.user.QuizAnswerEntity
 import com.example.curio.di.AppContainer
 import com.example.curio.domain.ContentIndex
 import com.example.curio.domain.CurrentThemeSource
@@ -26,14 +23,11 @@ import com.example.curio.domain.EndCardTeaser
 import com.example.curio.domain.FeedAssembler
 import com.example.curio.domain.FeedConfig
 import com.example.curio.domain.FeedItem
-import com.example.curio.domain.FeedRecommender
 import com.example.curio.domain.FreshnessSource
-import com.example.curio.domain.ReviewPick
 import com.example.curio.domain.ShakeBonusSelector
 import com.example.curio.domain.TeaserBuilder
 import com.example.curio.domain.TouchQueue
 import com.example.curio.domain.TreeBuilder
-import com.example.curio.domain.UserSignals
 import com.example.curio.domain.ViewSource
 import com.example.curio.domain.ViewTouch
 import java.time.Clock
@@ -65,7 +59,6 @@ class FeedViewModel(
     private val dailyMode: DailyModeSource,
     private val clock: Clock,
     private val freshness: FreshnessSource = FreshnessSource.None,
-    private val db: CurioDatabase? = null,
 ) : ViewModel() {
 
     private val isLive: Boolean = forDate == null || forDate == LocalDate.now(clock)
@@ -103,7 +96,6 @@ class FeedViewModel(
     private val revisitIds = mutableSetOf<String>()
     private var loadedDate: LocalDate? = null
     private var seenBefore: Set<String> = emptySet()
-    private var reviewPick: ReviewPick? = null
 
     init {
         if (isLive) {
@@ -167,13 +159,11 @@ class FeedViewModel(
         loadedDate = today
         bonusCards = bonus.todaysBonusCards()
         seenBefore = if (FeedConfig.FRESH_FIRST) freshness.seenBefore(today) else emptySet()
-        val signals = db?.let { UserSignalsBuilder.build(it) } ?: UserSignals()
-        reviewPick = FeedRecommender.reviewCard(today, signals, content.discoveries.associateBy { it.id }, choice.topicId)
         _state.value = FeedUiState.Ready(
             date = today,
             themeId = choice.themeId,
             topicId = choice.topicId,
-            items = FeedAssembler.assemble(choice.topicId, content.discoveries, bonusCards, revisitIds, seenBefore, reviewPick, choice.reason),
+            items = FeedAssembler.assemble(choice.topicId, content.discoveries, bonusCards, revisitIds, seenBefore),
             readOnly = false,
             settingsLocked = locked,
         )
@@ -237,17 +227,6 @@ class FeedViewModel(
         }
     }
 
-    fun onQuizAnswered(discoveryId: String, correct: Boolean) {
-        val s = _state.value as? FeedUiState.Ready ?: return
-        if (s.readOnly || !isLive) return
-        val database = db ?: return
-        viewModelScope.launch {
-            database.quizAnswerDao().upsert(
-                QuizAnswerEntity(discoveryId, s.date.toString(), correct, clock.millis())
-            )
-        }
-    }
-
     fun onShake() {
         val s = _state.value as? FeedUiState.Ready ?: return
         if (s.readOnly || !isLive) return
@@ -256,7 +235,7 @@ class FeedViewModel(
                 is ShakeBonusSelector.Result.Found -> {
                     if (r.isRevisit) revisitIds += r.discovery.id
                     bonusCards = bonus.todaysBonusCards()
-                    val items = FeedAssembler.assemble(s.topicId, content.discoveries, bonusCards, revisitIds, seenBefore, reviewPick, null)
+                    val items = FeedAssembler.assemble(s.topicId, content.discoveries, bonusCards, revisitIds, seenBefore)
                     _state.value = s.copy(items = items)
                     val index = items.indexOfFirst { it.discovery.id == r.discovery.id }
                     if (index >= 0) _events.emit(FeedEvent.ScrollTo(index))
@@ -316,7 +295,6 @@ class FeedViewModel(
                     dailyMode = container.dailyMode,
                     clock = container.javaClock,
                     freshness = container.freshness,
-                    db = container.database,
                 )
             }
         }
