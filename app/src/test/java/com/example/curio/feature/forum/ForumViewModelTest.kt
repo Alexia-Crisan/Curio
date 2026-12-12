@@ -23,7 +23,7 @@ class ForumViewModelTest {
     fun ownPendingPostsListedWithStatus() = runTest {
         val forumRepo = FakeForumRepository()
         val accountRepo = FakeAccountRepository()
-        accountRepo.userFlow.value = UserProfile("uid1", "Alice", listOf("space"))
+        accountRepo.userFlow.tryEmit(UserProfile("uid1", "Alice", listOf("space")))
 
         val pendingThread = Thread(
             id = "t1",
@@ -51,7 +51,7 @@ class ForumViewModelTest {
     fun deletingCallsRepository() = runTest {
         val forumRepo = FakeForumRepository()
         val accountRepo = FakeAccountRepository()
-        accountRepo.userFlow.value = UserProfile("uid1", "Alice", listOf("space"))
+        accountRepo.userFlow.tryEmit(UserProfile("uid1", "Alice", listOf("space")))
 
         val thread = Thread(
             id = "t1",

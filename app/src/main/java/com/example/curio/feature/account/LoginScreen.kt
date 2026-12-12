@@ -1,6 +1,7 @@
 package com.example.curio.feature.account
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -51,6 +52,7 @@ fun LoginScreen(
     uiState: AccountUiState,
     onSignIn: (String, String) -> Unit,
     onGoToRegister: () -> Unit,
+    onForgotPassword: (String) -> Unit,
     onBack: () -> Unit,
 ) {
     var email by rememberSaveable { mutableStateOf("") }
@@ -96,32 +98,45 @@ fun LoginScreen(
                     .testTag("email_field"),
             )
 
-            OutlinedTextField(
-                value = password,
-                onValueChange = { password = it },
-                label = { Text(stringResource(R.string.account_password)) },
-                isError = uiState.passwordErrorRes != null,
-                supportingText = uiState.passwordErrorRes?.let { res -> { Text(stringResource(res), modifier = Modifier.testTag("password_error")) } },
-                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                trailingIcon = {
-                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                        Icon(
-                            imageVector = if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                            contentDescription = stringResource(if (passwordVisible) R.string.account_hide_password else R.string.account_show_password)
-                        )
+            Column(modifier = Modifier.fillMaxWidth()) {
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = { password = it },
+                    label = { Text(stringResource(R.string.account_password)) },
+                    isError = uiState.passwordErrorRes != null,
+                    supportingText = uiState.passwordErrorRes?.let { res -> { Text(stringResource(res), modifier = Modifier.testTag("password_error")) } },
+                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    trailingIcon = {
+                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                            Icon(
+                                imageVector = if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                                contentDescription = stringResource(if (passwordVisible) R.string.account_hide_password else R.string.account_show_password)
+                            )
+                        }
+                    },
+                    singleLine = true,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .then(if (passwordErrorText != null) Modifier.semantics { error(passwordErrorText) } else Modifier)
+                        .testTag("password_field"),
+                )
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    TextButton(
+                        onClick = { onForgotPassword(email) },
+                        modifier = Modifier
+                            .align(Alignment.CenterEnd)
+                            .heightIn(min = 48.dp)
+                            .testTag("forgot_password_button"),
+                    ) {
+                        Text(stringResource(R.string.account_forgot_password))
                     }
-                },
-                singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .then(if (passwordErrorText != null) Modifier.semantics { error(passwordErrorText) } else Modifier)
-                    .testTag("password_field"),
-            )
+                }
+            }
 
-            uiState.generalErrorMessage?.let { msg ->
-                Text(msg, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+            uiState.generalErrorRes?.let { res ->
+                Text(stringResource(res), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             }
 
             Spacer(Modifier.height(Spacing.sm))

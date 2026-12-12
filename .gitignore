@@ -22,4 +22,7 @@ backend/functions/lib/
 backend/functions/.secret.local
 /.idea/appInsightsSettings.xml
 /app/google-services.json
+.artifacts/*
 
+
+.artifacts/

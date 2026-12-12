@@ -165,8 +165,8 @@ fun RegisterScreen(
                 }
             }
 
-            uiState.generalErrorMessage?.let { msg ->
-                Text(msg, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+            uiState.generalErrorRes?.let { res ->
+                Text(stringResource(res), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             }
 
             Spacer(Modifier.height(Spacing.sm))

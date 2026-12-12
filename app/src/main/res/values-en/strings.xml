@@ -187,8 +187,10 @@
     <string name="account_delete">Delete account</string>
     <string name="account_delete_confirm_title">Delete account?</string>
     <string name="account_delete_confirm_desc">This action will permanently delete your account data.</string>
-    <string name="account_save_themes">Save themes</string>
     <string name="account_entry">User account</string>
+    <string name="account_profile_section">Profile</string>
+    <string name="account_save_profile">Save changes</string>
+    <string name="account_email_verified">✓ Email verified</string>
 
     <string name="account_err_email">Invalid email address</string>
     <string name="account_err_password_short">Password must be at least 8 characters</string>
@@ -196,10 +198,23 @@
     <string name="account_err_name_long">Name is too long (max 30 characters)</string>
     <string name="account_err_no_theme">Pick at least one theme</string>
     <string name="account_err_wrong_password">Wrong email or password</string>
+    <string name="account_err_current_password">Current password is incorrect</string>
     <string name="account_err_email_used">Email address is already in use</string>
     <string name="account_err_weak_password">Password is too weak</string>
     <string name="account_err_network">No network connection</string>
     <string name="account_err_recent_login">Please sign out and sign in again to delete your account.</string>
+    <string name="account_err_too_many">Too many requests. Try again later.</string>
+    <string name="account_err_password_mismatch">Passwords do not match</string>
+    <string name="account_err_password_same">New password must be different</string>
+    <string name="account_profile_saved">Profile saved</string>
+    <string name="account_password_changed">Password changed successfully</string>
+    <string name="account_reset_title">Reset password</string>
+    <string name="account_reset_sent">If an account exists for %1$s, you\'ll get an e-mail with the reset link in a few minutes. Check your spam folder too.</string>
+    <string name="account_reset_resend">Resend in %1$ds</string>
+    <string name="account_reset_resend_now">Resend link</string>
+    <string name="account_forgot_password">Forgot password?</string>
+    <string name="account_send_reset_link">Send reset link</string>
+    <string name="account_back_to_login">Back to sign in</string>
     <string name="account_error_generic">Could not complete. Try again.</string>
     <string name="account_verify_email_prompt">Verify your email to post in the forum</string>
     <string name="account_resend_email">Resend email</string>

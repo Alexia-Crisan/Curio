@@ -186,8 +186,10 @@
     <string name="account_delete">Șterge contul</string>
     <string name="account_delete_confirm_title">Ștergi contul?</string>
     <string name="account_delete_confirm_desc">Această acțiune va șterge ireversibil datele contului.</string>
-    <string name="account_save_themes">Salvează temele</string>
     <string name="account_entry">Cont de utilizator</string>
+    <string name="account_profile_section">Profil</string>
+    <string name="account_save_profile">Salvează modificările</string>
+    <string name="account_email_verified">✓ E-mail verificat</string>
 
     <string name="account_err_email">Adresă de email nevalidă</string>
     <string name="account_err_password_short">Parola trebuie să aibă cel puțin 8 caractere</string>
@@ -195,10 +197,23 @@
     <string name="account_err_name_long">Numele este prea lung (maxim 30 caractere)</string>
     <string name="account_err_no_theme">Alege cel puțin o temă</string>
     <string name="account_err_wrong_password">Email sau parolă greșită</string>
+    <string name="account_err_current_password">Parola curentă este incorectă</string>
     <string name="account_err_email_used">Adresa de email este deja folosită</string>
     <string name="account_err_weak_password">Parolă prea slabă</string>
     <string name="account_err_network">Nu există conexiune la rețea</string>
     <string name="account_err_recent_login">Deconectează-te și conectează-te din nou pentru a putea șterge contul.</string>
+    <string name="account_err_too_many">Prea multe încercări. Încearcă mai târziu.</string>
+    <string name="account_err_password_mismatch">Parolele nu coincid</string>
+    <string name="account_err_password_same">Parola nouă trebuie să fie diferită</string>
+    <string name="account_profile_saved">Modificările au fost salvate</string>
+    <string name="account_password_changed">Parola a fost schimbată</string>
+    <string name="account_reset_title">Resetare parolă</string>
+    <string name="account_reset_sent">Dacă există un cont pentru %1$s, vei primi în câteva minute un e-mail cu linkul de resetare. Verifică și folderul Spam.</string>
+    <string name="account_reset_resend">Retrimite în %1$ds</string>
+    <string name="account_reset_resend_now">Retrimite linkul</string>
+    <string name="account_forgot_password">Ai uitat parola?</string>
+    <string name="account_send_reset_link">Trimite linkul</string>
+    <string name="account_back_to_login">Înapoi la conectare</string>
     <string name="account_error_generic">Nu s-a putut finaliza. Încearcă din nou.</string>
     <string name="account_verify_email_prompt">Verifică-ți e-mailul ca să poți posta în forum</string>
     <string name="account_resend_email">Retrimite e-mailul</string>

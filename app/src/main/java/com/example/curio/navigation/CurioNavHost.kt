@@ -54,9 +54,12 @@ import com.example.curio.di.AppContainer
 import com.example.curio.domain.AchievementSource
 import com.example.curio.domain.SourcesBuilder
 import com.example.curio.feature.account.AccountViewModel
+import com.example.curio.feature.account.ForgotPasswordScreen
 import com.example.curio.feature.account.LoginScreen
 import com.example.curio.feature.account.ProfileScreen
 import com.example.curio.feature.account.RegisterScreen
+import com.example.curio.feature.account.SessionState
+import androidx.compose.material3.CircularProgressIndicator
 import com.example.curio.feature.achievements.AchievementsScreen
 import com.example.curio.feature.achievements.AchievementsViewModel
 import com.example.curio.feature.achievements.BadgeSummary
@@ -456,6 +459,9 @@ fun CurioNavHost(
                         onGoToRegister = {
                             navController.navigate(Route.Register)
                         },
+                        onForgotPassword = { email ->
+                            navController.navigate(Route.ForgotPassword(email)) { launchSingleTop = true }
+                        },
                         onBack = { navController.popBackStack() },
                     )
                 }
@@ -486,40 +492,66 @@ fun CurioNavHost(
                     )
                 }
 
+                composable<Route.ForgotPassword> { backStackEntry ->
+                    val route = backStackEntry.toRoute<Route.ForgotPassword>()
+                    val vm: AccountViewModel = viewModel(
+                        factory = viewModelFactory {
+                            initializer { AccountViewModel(container.accounts, container.availableThemes) }
+                        }
+                    )
+                    val uiState by vm.uiState.collectAsStateWithLifecycle()
+                    ForgotPasswordScreen(
+                        initialEmail = route.email,
+                        uiState = uiState,
+                        onSendReset = vm::sendPasswordReset,
+                        onBack = { navController.popBackStack() },
+                    )
+                }
+
                 composable<Route.Profile> {
                     val vm: AccountViewModel = viewModel(
                         factory = viewModelFactory {
                             initializer { AccountViewModel(container.accounts, container.availableThemes) }
                         }
                     )
-                    val currentUser by vm.currentUser.collectAsStateWithLifecycle()
+                    val sessionState by vm.session.collectAsStateWithLifecycle()
                     val uiState by vm.uiState.collectAsStateWithLifecycle()
 
-                    if (currentUser == null) {
-                        LaunchedEffect(Unit) {
-                            navController.navigate(Route.Login) {
-                                popUpTo(Route.Profile) { inclusive = true }
+                    when (val state = sessionState) {
+                        SessionState.Loading -> {
+                            Box(Modifier.fillMaxSize(), Alignment.Center) {
+                                CircularProgressIndicator()
                             }
                         }
-                    } else {
-                        ProfileScreen(
-                            user = currentUser!!,
-                            availableThemes = container.availableThemes,
-                            uiState = uiState,
-                            onUpdateThemes = vm::updateThemes,
-                            onSignOut = {
-                                vm.signOut()
-                                navController.popBackStack()
-                            },
-                            onDeleteAccount = {
-                                vm.deleteAccount {
-                                    navController.popBackStack()
+                        SessionState.SignedOut -> {
+                            LaunchedEffect(Unit) {
+                                navController.navigate(Route.Login) {
+                                    popUpTo(Route.Profile) { inclusive = true }
                                 }
-                            },
-                            onSendEmailVerification = vm::sendEmailVerification,
-                            onReloadUser = vm::reloadUser,
-                            onBack = { navController.popBackStack() },
-                        )
+                            }
+                        }
+                        is SessionState.SignedIn -> {
+                            ProfileScreen(
+                                user = state.user,
+                                availableThemes = container.availableThemes,
+                                uiState = uiState,
+                                onSaveProfile = vm::saveProfile,
+                                onChangePassword = vm::changePassword,
+                                onConsumeInfo = vm::consumeInfo,
+                                onSignOut = {
+                                    vm.signOut()
+                                    navController.popBackStack()
+                                },
+                                onDeleteAccount = {
+                                    vm.deleteAccount {
+                                        navController.popBackStack()
+                                    }
+                                },
+                                onSendEmailVerification = vm::sendEmailVerification,
+                                onReloadUser = vm::reloadUser,
+                                onBack = { navController.popBackStack() },
+                            )
+                        }
                     }
                 }
 
