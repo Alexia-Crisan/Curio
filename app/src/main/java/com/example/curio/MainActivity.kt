@@ -13,17 +13,37 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.curio.data.settings.SettingsRepository
 import com.example.curio.feature.feed.FeedViewModel
 import com.example.curio.feature.progress.TreeViewModel
 import com.example.curio.hardware.AutoDarkDecider
 import com.example.curio.navigation.CurioNavHost
 import com.example.curio.ui.ensureDefault
 import com.example.curio.ui.theme.CurioTheme
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+
+data class StartupSettings(val onboardingDone: Boolean, val darkMode: String)
+
+class StartupViewModel(settingsRepository: SettingsRepository) : ViewModel() {
+    val settings: StateFlow<StartupSettings?> = combine(
+        settingsRepository.onboardingDone,
+        settingsRepository.darkMode
+    ) { done, mode ->
+        StartupSettings(done, mode)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+}
 
 private object NoHaptics : HapticFeedback {
     override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) = Unit
@@ -31,13 +51,28 @@ private object NoHaptics : HapticFeedback {
 
 class MainActivity : androidx.appcompat.app.AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         ensureDefault()
         enableEdgeToEdge()
         val container = (application as CurioApp).container
+        val startupVm = ViewModelProvider(this, object : ViewModelProvider.Factory {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                return StartupViewModel(container.settingsRepository) as T
+            }
+        })[StartupViewModel::class.java]
+
+        splashScreen.setKeepOnScreenCondition { startupVm.settings.value == null }
 
         setContent {
-            val darkMode by container.settingsRepository.darkMode.collectAsStateWithLifecycle(initialValue = "SYSTEM")
+            val startupSettings by startupVm.settings.collectAsStateWithLifecycle()
+            if (startupSettings == null) {
+                return@setContent
+            }
+
+            val darkMode = startupSettings!!.darkMode
+            val onboardingDone = startupSettings!!.onboardingDone
+
             val autoLightEnabled by container.settingsRepository.autoLightEnabled.collectAsStateWithLifecycle(initialValue = false)
             val systemDark = isSystemInDarkTheme()
             val manualDark = when (darkMode) {
@@ -68,7 +103,6 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
                     )
                 )
 
-                val onboardingDone by container.settingsRepository.onboardingDone.collectAsStateWithLifecycle(initialValue = false)
                 val shakeEnabled by container.settingsRepository.shakeEnabled.collectAsStateWithLifecycle(initialValue = true)
                 val hapticsEnabled by container.settingsRepository.hapticsEnabled.collectAsStateWithLifecycle(initialValue = true)
                 val tiltEnabled by container.settingsRepository.tiltEnabled.collectAsStateWithLifecycle(initialValue = true)
