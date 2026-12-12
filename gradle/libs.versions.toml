@@ -18,8 +18,10 @@ appcompat = "1.7.1"
 firebaseBom = "33.9.0"
 googleGmsServices = "4.4.2"
 kotlinxCoroutinesPlayServices = "1.10.1"
+coreSplashScreen = "1.0.1"
 
 [libraries]
+androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashScreen" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

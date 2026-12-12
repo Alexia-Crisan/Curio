@@ -14,7 +14,10 @@ import com.example.curio.domain.DailyMode
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "curio_settings")
 
-class SettingsRepository(private val context: Context) {
+open class SettingsRepository(private val context: Context? = null) {
+    constructor() : this(null as Context?)
+
+    private val activeContext: Context get() = context ?: throw IllegalStateException("Context required")
 
     private object Keys {
         val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
@@ -28,85 +31,94 @@ class SettingsRepository(private val context: Context) {
         val TREE_LAST_VISITED_AT = longPreferencesKey("tree_last_visited_at")
     }
 
-    val onboardingDone: Flow<Boolean> = context.dataStore.data.map { prefs ->
-        prefs[Keys.ONBOARDING_DONE] ?: false
-    }
+    open val onboardingDone: Flow<Boolean>
+        get() = activeContext.dataStore.data.map { prefs ->
+            prefs[Keys.ONBOARDING_DONE] ?: false
+        }
 
-    val selectedTheme: Flow<String> = context.dataStore.data.map { prefs ->
-        prefs[Keys.SELECTED_THEME] ?: "space"
-    }
+    val selectedTheme: Flow<String>
+        get() = activeContext.dataStore.data.map { prefs ->
+            prefs[Keys.SELECTED_THEME] ?: "space"
+        }
 
-    val dailyMode: Flow<String> = context.dataStore.data.map { prefs ->
-        prefs[Keys.DAILY_MODE] ?: "GUIDED"
-    }
+    val dailyMode: Flow<String>
+        get() = activeContext.dataStore.data.map { prefs ->
+            prefs[Keys.DAILY_MODE] ?: "GUIDED"
+        }
 
-    val shakeEnabled: Flow<Boolean> = context.dataStore.data.map { prefs ->
-        prefs[Keys.SHAKE_ENABLED] ?: true
-    }
+    val shakeEnabled: Flow<Boolean>
+        get() = activeContext.dataStore.data.map { prefs ->
+            prefs[Keys.SHAKE_ENABLED] ?: true
+        }
 
-    val hapticsEnabled: Flow<Boolean> = context.dataStore.data.map { prefs ->
-        prefs[Keys.HAPTICS_ENABLED] ?: true
-    }
+    val hapticsEnabled: Flow<Boolean>
+        get() = activeContext.dataStore.data.map { prefs ->
+            prefs[Keys.HAPTICS_ENABLED] ?: true
+        }
 
-    val tiltEnabled: Flow<Boolean> = context.dataStore.data.map { prefs ->
-        prefs[Keys.TILT_ENABLED] ?: true
-    }
+    val tiltEnabled: Flow<Boolean>
+        get() = activeContext.dataStore.data.map { prefs ->
+            prefs[Keys.TILT_ENABLED] ?: true
+        }
 
-    val autoLightEnabled: Flow<Boolean> = context.dataStore.data.map { prefs ->
-        prefs[Keys.AUTO_LIGHT_ENABLED] ?: false
-    }
+    val autoLightEnabled: Flow<Boolean>
+        get() = activeContext.dataStore.data.map { prefs ->
+            prefs[Keys.AUTO_LIGHT_ENABLED] ?: false
+        }
 
-    val darkMode: Flow<String> = context.dataStore.data.map { prefs ->
-        val value = prefs[Keys.DARK_MODE] ?: "SYSTEM"
-        if (value == "AUTO_LIGHT") "SYSTEM" else value
-    }
+    open val darkMode: Flow<String>
+        get() = activeContext.dataStore.data.map { prefs ->
+            val value = prefs[Keys.DARK_MODE] ?: "SYSTEM"
+            if (value == "AUTO_LIGHT") "SYSTEM" else value
+        }
 
-    val treeLastVisitedAt: Flow<Long?> = context.dataStore.data.map { prefs ->
-        prefs[Keys.TREE_LAST_VISITED_AT]
-    }
+    val treeLastVisitedAt: Flow<Long?>
+        get() = activeContext.dataStore.data.map { prefs ->
+            prefs[Keys.TREE_LAST_VISITED_AT]
+        }
 
     suspend fun setOnboardingDone(done: Boolean) {
-        context.dataStore.edit { prefs -> prefs[Keys.ONBOARDING_DONE] = done }
+        activeContext.dataStore.edit { prefs -> prefs[Keys.ONBOARDING_DONE] = done }
     }
 
     suspend fun setSelectedTheme(themeId: String) {
-        context.dataStore.edit { prefs -> prefs[Keys.SELECTED_THEME] = themeId }
+        activeContext.dataStore.edit { prefs -> prefs[Keys.SELECTED_THEME] = themeId }
     }
 
     suspend fun setDailyMode(mode: String) {
-        context.dataStore.edit { prefs -> prefs[Keys.DAILY_MODE] = mode }
+        activeContext.dataStore.edit { prefs -> prefs[Keys.DAILY_MODE] = mode }
     }
 
     suspend fun setShakeEnabled(enabled: Boolean) {
-        context.dataStore.edit { prefs -> prefs[Keys.SHAKE_ENABLED] = enabled }
+        activeContext.dataStore.edit { prefs -> prefs[Keys.SHAKE_ENABLED] = enabled }
     }
 
     suspend fun setHapticsEnabled(enabled: Boolean) {
-        context.dataStore.edit { prefs -> prefs[Keys.HAPTICS_ENABLED] = enabled }
+        activeContext.dataStore.edit { prefs -> prefs[Keys.HAPTICS_ENABLED] = enabled }
     }
 
     suspend fun setTiltEnabled(enabled: Boolean) {
-        context.dataStore.edit { prefs -> prefs[Keys.TILT_ENABLED] = enabled }
+        activeContext.dataStore.edit { prefs -> prefs[Keys.TILT_ENABLED] = enabled }
     }
 
     suspend fun setAutoLightEnabled(enabled: Boolean) {
-        context.dataStore.edit { prefs -> prefs[Keys.AUTO_LIGHT_ENABLED] = enabled }
+        activeContext.dataStore.edit { prefs -> prefs[Keys.AUTO_LIGHT_ENABLED] = enabled }
     }
 
     suspend fun setDarkMode(mode: String) {
-        context.dataStore.edit { prefs -> prefs[Keys.DARK_MODE] = mode }
+        activeContext.dataStore.edit { prefs -> prefs[Keys.DARK_MODE] = mode }
     }
 
     suspend fun setTreeLastVisitedAt(timestamp: Long) {
-        context.dataStore.edit { prefs -> prefs[Keys.TREE_LAST_VISITED_AT] = timestamp }
+        activeContext.dataStore.edit { prefs -> prefs[Keys.TREE_LAST_VISITED_AT] = timestamp }
     }
 
     suspend fun clearTreeLastVisitedAt() {
-        context.dataStore.edit { prefs -> prefs.remove(Keys.TREE_LAST_VISITED_AT) }
+        activeContext.dataStore.edit { prefs -> prefs.remove(Keys.TREE_LAST_VISITED_AT) }
     }
 
     suspend fun completeOnboarding(themeId: String, mode: DailyMode) {
-        context.dataStore.edit { prefs ->
+        activeContext.dataStore.edit { prefs ->
             prefs[Keys.SELECTED_THEME] = themeId
             prefs[Keys.DAILY_MODE] = mode.name
             prefs[Keys.ONBOARDING_DONE] = true
