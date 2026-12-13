@@ -42,7 +42,7 @@ abstract class CurioDatabase : RoomDatabase() {
         fun create(context: Context): CurioDatabase =
             Room.databaseBuilder(context.applicationContext, CurioDatabase::class.java, "curio.db")
                 .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
-                .fallbackToDestructiveMigrationOnDowngrade()
+                .fallbackToDestructiveMigrationOnDowngrade(dropAllTables = true)
                 .build()
     }
 }

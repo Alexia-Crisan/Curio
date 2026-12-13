@@ -14,6 +14,7 @@ import org.junit.runner.RunWith
 import com.example.curio.domain.DailyMode.CHOOSE
 import com.example.curio.domain.DailyMode.GUIDED
 import com.example.curio.domain.DailyMode.SURPRISE
+import com.example.curio.domain.ContentIndex
 import com.example.curio.domain.DayChoice
 import com.example.curio.domain.DayPlan
 import com.example.curio.domain.TopicSelector
@@ -33,6 +34,7 @@ class DayPlanRepositoryTest {
 
     private fun repo(date: LocalDate = d1) = DayPlanRepository(
         db,
+        ContentIndex(emptyList(), emptyList()),
         Clock.fixed(date.atStartOfDay(ZoneOffset.UTC).toInstant(), ZoneOffset.UTC)
     )
 

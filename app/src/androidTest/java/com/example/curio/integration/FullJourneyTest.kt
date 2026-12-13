@@ -58,7 +58,7 @@ class FullJourneyTest {
     }
 
     private fun createRepos() {
-        dayPlans = DayPlanRepository(db, clock)
+        dayPlans = DayPlanRepository(db, index, clock)
         bonus = BonusRepository(db, index.discoveries, clock)
         progress = ProgressRepository(db, index.membership)
         userActivity = UserActivityRepository(db, index, clock)
@@ -199,7 +199,7 @@ class FullJourneyTest {
     fun aPastDayKeepsItsTopicAfterAThemeChange() = runBlocking {
         val topicX = todaysTopic()
         val nextClock = Clock.fixed(Instant.parse("2026-10-27T09:00:00Z"), zone)
-        val nextDayPlans = DayPlanRepository(db, nextClock)
+        val nextDayPlans = DayPlanRepository(db, index, nextClock)
         nextDayPlans.ensureToday("space", listOf("u1", "u2"), DailyMode.GUIDED)
 
         val pastChoice = dayPlans.peek(date)

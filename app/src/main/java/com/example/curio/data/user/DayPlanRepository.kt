@@ -36,11 +36,19 @@ class DayPlanRepository(
 
         when (mode) {
             DailyMode.GUIDED -> {
-                val topics = contentIndex.topicsOf(themeId)
-                val topicCards = topics.associate { topic -> topic.id to contentIndex.discoveriesOf(topic.id).map { it.id } }
-                val signals = SignalsRepository(db).signals()
-                val pick = FeedRecommender.pickTopic(today, topics, topicCards, signals)
-                val choice = DayChoice(today, themeId, pick.topicId, mode, pick.reason)
+                val themeTopics = contentIndex.topicsOf(themeId)
+                val topics = topicIds.mapNotNull { id -> themeTopics.firstOrNull { it.id == id } }
+                val choice = if (topics.isNotEmpty()) {
+                    val topicCards = topics.associate { topic -> topic.id to contentIndex.discoveriesOf(topic.id).map { it.id } }
+                    val pick = FeedRecommender.pickTopic(today, topics, topicCards, SignalsRepository(db).signals())
+                    DayChoice(today, themeId, pick.topicId, mode, pick.reason)
+                } else {
+                    TopicSelector.guided(today, topicIds)?.let { DayChoice(today, themeId, it, mode, null) }
+                }
+                if (choice == null || choice.topicId.isBlank()) {
+                    choices.delete(key)
+                    return@withTransaction DayPlan.NoContent
+                }
                 choices.upsert(choice.toEntity())
                 return@withTransaction DayPlan.Ready(choice)
             }

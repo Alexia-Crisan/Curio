@@ -50,7 +50,7 @@ class FreshFirstFlowTest {
     }
 
     private fun createRepos() {
-        dayPlans = DayPlanRepository(db, clock)
+        dayPlans = DayPlanRepository(db, index, clock)
         progress = ProgressRepository(db, index.membership)
         userActivity = UserActivityRepository(db, index, clock)
         freshness = FreshnessRepository(db)
