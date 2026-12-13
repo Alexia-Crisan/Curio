@@ -34,6 +34,9 @@ interface SavedDao {
     @Query("SELECT discoveryId, note FROM saved_discovery WHERE note IS NOT NULL")
     fun observeNotes(): Flow<List<SavedNoteRow>>
 
+    @Query("SELECT discoveryId, note FROM saved_discovery WHERE note IS NOT NULL")
+    suspend fun getNotes(): List<SavedNoteRow>
+
     @Query("DELETE FROM saved_discovery WHERE discoveryId = :id")
     suspend fun delete(id: String)
 

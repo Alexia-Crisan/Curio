@@ -1,9 +1,11 @@
 package com.example.curio.data.user
 
 import androidx.room.withTransaction
+import com.example.curio.domain.ContentIndex
 import com.example.curio.domain.DailyMode
 import com.example.curio.domain.DayChoice
 import com.example.curio.domain.DayPlan
+import com.example.curio.domain.FeedRecommender
 import com.example.curio.domain.TopicConfig
 import com.example.curio.domain.TopicSelector
 import java.time.Clock
@@ -11,6 +13,7 @@ import java.time.LocalDate
 
 class DayPlanRepository(
     private val db: CurioDatabase,
+    private val contentIndex: ContentIndex,
     private val clock: Clock,
 ) {
     private val choices = db.dayChoiceDao()
@@ -31,25 +34,48 @@ class DayPlanRepository(
             }
         }
 
-        val avoid = if (TopicConfig.SURPRISE_AVOIDS_YESTERDAY) {
-            choices.find(today.minusDays(1).toString())?.toDomain()?.topicId
-        } else {
-            null
-        }
-        val topic = TopicSelector.select(mode, today, themeId, topicIds, storedChoice = null, avoidTopicId = avoid)
-        when {
-            topic != null -> {
-                val choice = DayChoice(today, themeId, topic, mode)
+        when (mode) {
+            DailyMode.GUIDED -> {
+                val themeTopics = contentIndex.topicsOf(themeId)
+                val topics = topicIds.mapNotNull { id -> themeTopics.firstOrNull { it.id == id } }
+                val choice = if (topics.isNotEmpty()) {
+                    val topicCards = topics.associate { topic -> topic.id to contentIndex.discoveriesOf(topic.id).map { it.id } }
+                    val pick = FeedRecommender.pickTopic(today, topics, topicCards, SignalsRepository(db).signals())
+                    DayChoice(today, themeId, pick.topicId, mode, pick.reason)
+                } else {
+                    TopicSelector.guided(today, topicIds)?.let { DayChoice(today, themeId, it, mode, null) }
+                }
+                if (choice == null || choice.topicId.isBlank()) {
+                    choices.delete(key)
+                    return@withTransaction DayPlan.NoContent
+                }
                 choices.upsert(choice.toEntity())
-                DayPlan.Ready(choice)
+                return@withTransaction DayPlan.Ready(choice)
             }
-            mode == DailyMode.CHOOSE && topicIds.isNotEmpty() -> {
-                choices.delete(key)
-                DayPlan.NeedsChoice(today)
+            DailyMode.SURPRISE -> {
+                val avoid = if (TopicConfig.SURPRISE_AVOIDS_YESTERDAY) {
+                    choices.find(today.minusDays(1).toString())?.toDomain()?.topicId
+                } else {
+                    null
+                }
+                val topic = TopicSelector.surprise(today, themeId, topicIds, avoidTopicId = avoid)
+                if (topic != null) {
+                    val choice = DayChoice(today, themeId, topic, mode, null)
+                    choices.upsert(choice.toEntity())
+                    return@withTransaction DayPlan.Ready(choice)
+                } else {
+                    choices.delete(key)
+                    return@withTransaction DayPlan.NoContent
+                }
             }
-            else -> {
-                choices.delete(key)
-                DayPlan.NoContent
+            DailyMode.CHOOSE -> {
+                if (topicIds.isNotEmpty()) {
+                    choices.delete(key)
+                    return@withTransaction DayPlan.NeedsChoice(today)
+                } else {
+                    choices.delete(key)
+                    return@withTransaction DayPlan.NoContent
+                }
             }
         }
     }
@@ -62,7 +88,7 @@ class DayPlanRepository(
         if (views.completedFeedCount(key) > 0) {
             choices.find(key)?.toDomain()?.let { return@withTransaction DayPlan.Ready(it, settingsLocked = true) }
         }
-        val choice = DayChoice(today, themeId, topicId, DailyMode.CHOOSE)
+        val choice = DayChoice(today, themeId, topicId, DailyMode.CHOOSE, null)
         choices.upsert(choice.toEntity())
         DayPlan.Ready(choice)
     }

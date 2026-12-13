@@ -279,7 +279,6 @@
     <string name="settings_language_desc">Language of the menus. Cards are in Romanian.</string>
     <string name="lang_ro" translatable="false">Română</string>
     <string name="lang_en" translatable="false">English</string>
-    <string name="feed_shake_button">Shake</string>
     <string name="tree_card_title">Knowledge Tree</string>
     <string name="tree_card_stage">Stage: %1$s</string>
     <string name="compose_title_label">Title (3–120 characters)</string>
@@ -290,6 +289,23 @@
     <string name="forum_error_timeout">Operation timed out. Try again.</string>
     <string name="feed_progress_accessibility">Card %1$d of %2$d</string>
     <string name="feed_bonus_progress_accessibility">Bonus %1$d of %2$d</string>
+    <plurals name="reason_interest_saved">
+        <item quantity="one">Picked for you: you saved a card about %2$s</item>
+        <item quantity="other">Picked for you: you saved %1$d cards about %2$s</item>
+    </plurals>
+    <string name="reason_interest_noted">Picked for you: you wrote notes on %1$s</string>
+    <string name="reason_interest_read">Picked for you: you read about %1$s</string>
+    <string name="reason_continue">Continuing %1$s</string>
+    <string name="reason_new_topic">A new topic to explore</string>
+    <plurals name="reason_review_quiz">
+        <item quantity="one">Review: you missed this question yesterday</item>
+        <item quantity="other">Review: you missed this question %1$d days ago</item>
+    </plurals>
+    <plurals name="reason_review_read">
+        <item quantity="one">Review: you read this yesterday</item>
+        <item quantity="other">Review: you read this %1$d days ago</item>
+    </plurals>
+    <string name="card_label_review">REVIEW</string>
     <string name="video_play">Play</string>
     <string name="video_pause">Pause</string>
     <string name="video_sound_on">Sound on</string>

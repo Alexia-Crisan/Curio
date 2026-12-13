@@ -14,6 +14,8 @@ import org.junit.runner.RunWith
 import com.example.curio.domain.DailyMode
 import com.example.curio.domain.DayChoice
 import com.example.curio.domain.DayPlan
+import com.example.curio.domain.FeedRecommender
+import com.example.curio.domain.UserSignals
 import com.example.curio.domain.TestContent
 import com.example.curio.domain.TopicSelector
 import com.example.curio.domain.ViewSource
@@ -34,7 +36,7 @@ class SurpriseAvoidanceTest {
     private fun clockOn(date: LocalDate): Clock =
         Clock.fixed(date.atTime(12, 0).atZone(zone).toInstant(), zone)
 
-    private fun repo(date: LocalDate) = DayPlanRepository(db, clockOn(date))
+    private fun repo(date: LocalDate) = DayPlanRepository(db, index, clockOn(date))
 
     private suspend fun yesterday(topic: String, theme: String = "animals") {
         db.dayChoiceDao().upsert(DayChoice(D.minusDays(1), theme, topic, DailyMode.SURPRISE).toEntity())
@@ -80,7 +82,7 @@ class SurpriseAvoidanceTest {
         yesterday(rawD)
         val first = topicOf(repo(D).ensureToday("animals", ids, DailyMode.SURPRISE))
         val second = topicOf(repo(D).ensureToday("animals", ids, DailyMode.SURPRISE))
-        val restarted = topicOf(DayPlanRepository(db, clockOn(D)).ensureToday("animals", ids, DailyMode.SURPRISE))
+        val restarted = topicOf(DayPlanRepository(db, index, clockOn(D)).ensureToday("animals", ids, DailyMode.SURPRISE))
         assertEquals(first, second)
         assertEquals(first, restarted)
     }
@@ -95,9 +97,12 @@ class SurpriseAvoidanceTest {
 
     @Test
     fun guidedIsNeverAffected() = runBlocking {
-        val g = TopicSelector.guided(D, ids)!!
-        yesterday(g)
-        assertEquals(g, topicOf(repo(D).ensureToday("animals", ids, DailyMode.GUIDED)))
+        val y = "t2"
+        yesterday(y)
+        val topics = ids.mapNotNull { id -> index.topicsOf("animals").firstOrNull { it.id == id } }
+        val cards = topics.associate { t -> t.id to index.discoveriesOf(t.id).map { it.id } }
+        val expected = FeedRecommender.pickTopic(D, topics, cards, UserSignals(shownTopicsByDate = mapOf(D.minusDays(1) to y))).topicId
+        assertEquals(expected, topicOf(repo(D).ensureToday("animals", ids, DailyMode.GUIDED)))
     }
 
     @Test

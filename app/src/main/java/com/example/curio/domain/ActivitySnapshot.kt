@@ -34,7 +34,7 @@ object ActivitySnapshotBuilder {
             }.keys
 
         val bonus = completedRows
-            .filter { it.source == ViewSource.BONUS && it.date.toEpochDay() == firstCompletedDay[it.discoveryId] }
+            .filter { (it.source == ViewSource.BONUS || it.source == ViewSource.REVIEW) && it.date.toEpochDay() == firstCompletedDay[it.discoveryId] }
             .map { it.discoveryId }.toSet()
 
         return ActivitySnapshot(

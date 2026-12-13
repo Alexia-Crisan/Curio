@@ -23,7 +23,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
@@ -57,7 +59,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -76,7 +80,6 @@ fun DiscoveryCard(
     d: Discovery,
     saved: Boolean,
     onSave: () -> Unit,
-    onQuizAnswered: () -> Unit,
     onOpenDetail: (() -> Unit)? = null,
     isCurrentPage: Boolean = true,
 ) {
@@ -84,7 +87,7 @@ fun DiscoveryCard(
         when (d.type) {
             ContentType.FACT -> FactContent(d)
             ContentType.ARTICLE -> ArticleContent(d)
-            ContentType.QUIZ -> QuizContent(d, onQuizAnswered)
+            ContentType.QUIZ -> QuizContent(d)
             ContentType.IMAGE -> ImageContent(d)
             ContentType.VIDEO -> VideoContent(d, isCurrentPage)
             else -> FactContent(d)
@@ -118,8 +121,9 @@ private fun CardScaffold(
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
+                .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(24.dp),
+                .padding(horizontal = 16.dp, vertical = 24.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             if (onOpenDetail != null) {
@@ -149,6 +153,7 @@ private fun CardScaffold(
             }
             Row(
                 modifier = Modifier
+                    .fillMaxWidth()
                     .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(50))
                     .background(Color.White.copy(alpha = 0.16f))
@@ -167,14 +172,17 @@ private fun CardScaffold(
                     text = d.source.name,
                     color = Color.White,
                     style = MaterialTheme.typography.labelLarge,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
             }
         }
         Box(
             Modifier
-                .align(Alignment.BottomEnd)
-                .navigationBarsPadding()
-                .padding(16.dp)
+                .align(Alignment.TopEnd)
+                .statusBarsPadding()
+                .padding(top = 8.dp, end = 12.dp)
         ) { SaveButton(saved, onSave) }
     }
 }
@@ -219,7 +227,7 @@ private fun ColumnScope.ArticleContent(d: Discovery) {
 }
 
 @Composable
-private fun ColumnScope.QuizContent(d: Discovery, onAnswered: () -> Unit) {
+private fun ColumnScope.QuizContent(d: Discovery) {
     val quiz = d.quiz ?: return
     var selected by rememberSaveable(d.id) { mutableStateOf<Int?>(null) }
 
@@ -242,10 +250,7 @@ private fun ColumnScope.QuizContent(d: Discovery, onAnswered: () -> Unit) {
                 .padding(vertical = 5.dp)
                 .clip(RoundedCornerShape(16.dp))
                 .background(bg)
-                .clickable(enabled = !answered) {
-                    selected = i
-                    onAnswered()
-                }
+                .clickable(enabled = !answered) { selected = i }
                 .padding(16.dp)
         ) { Text(option, color = Color.White, fontSize = 17.sp) }
     }
@@ -398,18 +403,20 @@ private fun SaveButton(saved: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .scale(scale.value)
+            .size(48.dp)
+            .clip(CircleShape)
+            .background(Color.Black.copy(alpha = 0.3f))
             .clickable(onClickLabel = contentDesc) {
                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                 onClick()
-            }
-            .padding(12.dp),
+            },
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             imageVector = if (saved) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
             contentDescription = contentDesc,
             tint = if (saved) Color(0xFFFFA3B5) else Color.White,
-            modifier = Modifier.size(36.dp),
+            modifier = Modifier.size(24.dp),
         )
     }
 }

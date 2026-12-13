@@ -44,7 +44,7 @@ class FeedBackendFlowTest {
     fun setUp() {
         db = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), CurioDatabase::class.java).build()
         clock = Clock.fixed(Instant.parse("2026-10-26T09:00:00Z"), ZoneId.of("Europe/Bucharest"))
-        dayPlans = DayPlanRepository(db, clock)
+        dayPlans = DayPlanRepository(db, TestContent.index, clock)
         bonus = BonusRepository(db, TestContent.discoveries, clock)
         index = TestContent.index
         progress = ProgressRepository(db, index.membership)
@@ -131,7 +131,7 @@ class FeedBackendFlowTest {
     fun aPastDayPeekReturnsTheStoredChoice() = runBlocking {
         dayPlans.ensureToday("animals", animalsTopics, DailyMode.GUIDED)
         val nextClock = Clock.fixed(Instant.parse("2026-10-27T09:00:00Z"), ZoneId.of("Europe/Bucharest"))
-        val nextDayPlans = DayPlanRepository(db, nextClock)
+        val nextDayPlans = DayPlanRepository(db, TestContent.index, nextClock)
         val choice = nextDayPlans.peek(date)
         assertNotNull(choice)
         assertEquals(1, count("day_choice"))

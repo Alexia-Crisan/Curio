@@ -68,7 +68,7 @@ class PastDayFeedViewModelTest {
     fun setUp() {
         db = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), CurioDatabase::class.java).allowMainThreadQueries().build()
         scope = CoroutineScope(Dispatchers.Default + SupervisorJob())
-        dayPlans = DayPlanRepository(db, clock)
+        dayPlans = DayPlanRepository(db, index, clock)
         bonus = BonusRepository(db, index.discoveries, clock)
         userActivity = UserActivityRepository(db, index, clock)
         freshness = FreshnessRepository(db)

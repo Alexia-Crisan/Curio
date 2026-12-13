@@ -8,6 +8,7 @@ import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 import com.example.curio.domain.DailyMode
 import com.example.curio.domain.DayChoice
+import com.example.curio.domain.PickReason
 import java.time.LocalDate
 
 @Entity(tableName = "day_choice")
@@ -16,10 +17,38 @@ data class DayChoiceEntity(
     val themeId: String,
     val topicId: String,
     val mode: String,
+    val reason: String? = null,
 )
 
-fun DayChoiceEntity.toDomain() = DayChoice(LocalDate.parse(date), themeId, topicId, DailyMode.valueOf(mode))
-fun DayChoice.toEntity() = DayChoiceEntity(date.toString(), themeId, topicId, mode.name)
+fun DayChoiceEntity.toDomain(topicTitle: String = ""): DayChoice {
+    val pickReason = when {
+        reason == "CONTINUE" -> PickReason.Continue(topicTitle)
+        reason?.startsWith("INTEREST:") == true -> {
+            val parts = reason.split(":")
+            PickReason.Interest(
+                parts.getOrNull(1)?.toInt() ?: 0,
+                parts.getOrNull(2)?.toInt() ?: 0,
+                parts.getOrNull(3)?.toInt() ?: 0,
+                topicTitle
+            )
+        }
+        reason == "NEW_TOPIC" -> PickReason.NewTopic
+        reason == "ROTATION" -> PickReason.Rotation
+        else -> null
+    }
+    return DayChoice(LocalDate.parse(date), themeId, topicId, DailyMode.valueOf(mode), pickReason)
+}
+
+fun DayChoice.toEntity(): DayChoiceEntity {
+    val code = when (val r = reason) {
+        is PickReason.Continue -> "CONTINUE"
+        is PickReason.Interest -> "INTEREST:${r.saved}:${r.noted}:${r.read}"
+        PickReason.NewTopic -> "NEW_TOPIC"
+        PickReason.Rotation -> "ROTATION"
+        null -> null
+    }
+    return DayChoiceEntity(date.toString(), themeId, topicId, mode.name, code)
+}
 
 @Dao
 interface DayChoiceDao {

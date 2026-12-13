@@ -7,6 +7,8 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.curio.data.user.BonusRepository
 import com.example.curio.data.user.DayPlanRepository
+import com.example.curio.data.user.NoOpSignalsRepository
+import com.example.curio.data.user.SignalsRepository
 import com.example.curio.data.user.UserActivityRepository
 import com.example.curio.di.AppContainer
 import com.example.curio.domain.ContentIndex
@@ -23,7 +25,9 @@ import com.example.curio.domain.EndCardTeaser
 import com.example.curio.domain.FeedAssembler
 import com.example.curio.domain.FeedConfig
 import com.example.curio.domain.FeedItem
+import com.example.curio.domain.FeedRecommender
 import com.example.curio.domain.FreshnessSource
+import com.example.curio.domain.ReviewPick
 import com.example.curio.domain.ShakeBonusSelector
 import com.example.curio.domain.TeaserBuilder
 import com.example.curio.domain.TouchQueue
@@ -59,6 +63,7 @@ class FeedViewModel(
     private val dailyMode: DailyModeSource,
     private val clock: Clock,
     private val freshness: FreshnessSource = FreshnessSource.None,
+    private val signals: SignalsRepository = NoOpSignalsRepository,
 ) : ViewModel() {
 
     private val isLive: Boolean = forDate == null || forDate == LocalDate.now(clock)
@@ -96,6 +101,17 @@ class FeedViewModel(
     private val revisitIds = mutableSetOf<String>()
     private var loadedDate: LocalDate? = null
     private var seenBefore: Set<String> = emptySet()
+    private var cachedReviewPick: ReviewPick? = null
+    private var cachedReviewPickDate: LocalDate? = null
+
+    private suspend fun getOrCreateReviewPick(today: LocalDate, topicId: String): ReviewPick? {
+        if (cachedReviewPickDate != today) {
+            val signalsData = signals.signals()
+            cachedReviewPick = FeedRecommender.reviewCard(today, topicId, signalsData, content.discoveries.associateBy { it.id })
+            cachedReviewPickDate = today
+        }
+        return cachedReviewPick
+    }
 
     init {
         if (isLive) {
@@ -159,11 +175,21 @@ class FeedViewModel(
         loadedDate = today
         bonusCards = bonus.todaysBonusCards()
         seenBefore = if (FeedConfig.FRESH_FIRST) freshness.seenBefore(today) else emptySet()
+        val reviewPick = getOrCreateReviewPick(today, choice.topicId)
         _state.value = FeedUiState.Ready(
             date = today,
             themeId = choice.themeId,
             topicId = choice.topicId,
-            items = FeedAssembler.assemble(choice.topicId, content.discoveries, bonusCards, revisitIds, seenBefore),
+            items = FeedAssembler.assemble(
+                topicId = choice.topicId,
+                discoveries = content.discoveries,
+                bonus = bonusCards,
+                revisitIds = revisitIds,
+                completedBefore = seenBefore,
+                reviewPick = reviewPick,
+                dayReason = choice.reason,
+                allDiscoveries = content.discoveries.associateBy { it.id },
+            ),
             readOnly = false,
             settingsLocked = locked,
         )
@@ -174,12 +200,16 @@ class FeedViewModel(
         _state.value = if (choice == null) {
             FeedUiState.PastDayMissing(date)
         } else {
+            val reviewPick = getOrCreateReviewPick(date, choice.topicId)
             FeedUiState.Ready(
                 date = date, themeId = choice.themeId, topicId = choice.topicId,
                 items = FeedAssembler.assemble(
-                    choice.topicId,
-                    content.discoveries,
+                    topicId = choice.topicId,
+                    discoveries = content.discoveries,
                     completedBefore = if (FeedConfig.FRESH_FIRST) freshness.seenBefore(date) else emptySet(),
+                    reviewPick = reviewPick,
+                    dayReason = choice.reason,
+                    allDiscoveries = content.discoveries.associateBy { it.id },
                 ),
                 readOnly = true, settingsLocked = false,
             )
@@ -227,6 +257,14 @@ class FeedViewModel(
         }
     }
 
+    fun onQuizAnswered(discoveryId: String, correct: Boolean) {
+        val s = _state.value as? FeedUiState.Ready ?: return
+        if (s.readOnly || !isLive) return
+        viewModelScope.launch {
+            signals.recordQuizAnswer(discoveryId, s.date, correct)
+        }
+    }
+
     fun onShake() {
         val s = _state.value as? FeedUiState.Ready ?: return
         if (s.readOnly || !isLive) return
@@ -235,7 +273,18 @@ class FeedViewModel(
                 is ShakeBonusSelector.Result.Found -> {
                     if (r.isRevisit) revisitIds += r.discovery.id
                     bonusCards = bonus.todaysBonusCards()
-                    val items = FeedAssembler.assemble(s.topicId, content.discoveries, bonusCards, revisitIds, seenBefore)
+                    val reviewPick = getOrCreateReviewPick(s.date, s.topicId)
+                    val dayReason = dayPlans.peek(s.date)?.reason
+                    val items = FeedAssembler.assemble(
+                        topicId = s.topicId,
+                        discoveries = content.discoveries,
+                        bonus = bonusCards,
+                        revisitIds = revisitIds,
+                        completedBefore = seenBefore,
+                        reviewPick = reviewPick,
+                        dayReason = dayReason,
+                        allDiscoveries = content.discoveries.associateBy { it.id },
+                    )
                     _state.value = s.copy(items = items)
                     val index = items.indexOfFirst { it.discovery.id == r.discovery.id }
                     if (index >= 0) _events.emit(FeedEvent.ScrollTo(index))
@@ -295,6 +344,7 @@ class FeedViewModel(
                     dailyMode = container.dailyMode,
                     clock = container.javaClock,
                     freshness = container.freshness,
+                    signals = container.signalsRepository,
                 )
             }
         }

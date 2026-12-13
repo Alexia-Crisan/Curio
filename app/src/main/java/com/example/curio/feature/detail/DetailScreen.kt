@@ -93,8 +93,6 @@ fun DetailScreen(
                 d = d,
                 saved = isSaved,
                 onSave = vm::toggleSave,
-                onQuizAnswered = {},
-                isCurrentPage = true,
             )
             Spacer(Modifier.height(Spacing.lg))
             Text(d.title, style = MaterialTheme.typography.headlineMedium)

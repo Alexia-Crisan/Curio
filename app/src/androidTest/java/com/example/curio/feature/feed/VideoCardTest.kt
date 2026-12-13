@@ -34,8 +34,6 @@ class VideoCardTest {
                 d = discovery,
                 saved = false,
                 onSave = {},
-                onQuizAnswered = {},
-                isCurrentPage = true,
             )
         }
         composeRule.onNodeWithText("Test Video").assertIsDisplayed()
