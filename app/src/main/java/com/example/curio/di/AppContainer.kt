@@ -15,6 +15,7 @@ import com.example.curio.data.user.CurioDatabase
 import com.example.curio.data.user.DayPlanRepository
 import com.example.curio.data.user.FreshnessRepository
 import com.example.curio.data.user.ProgressRepository
+import com.example.curio.data.user.SignalsRepository
 import com.example.curio.data.user.UserActivityDetailSaves
 import com.example.curio.data.user.UserActivityRepository
 import com.example.curio.domain.AchievementSource
@@ -66,7 +67,8 @@ class AppContainer(context: Context) {
     val database: CurioDatabase = CurioDatabase.create(context)
     val contentIndex: ContentIndex = ContentBootstrap.index(context)
 
-    val dayPlans: DayPlanRepository = DayPlanRepository(database, javaClock)
+    val dayPlans: DayPlanRepository = DayPlanRepository(database, contentIndex, javaClock)
+    val signalsRepository: SignalsRepository = SignalsRepository(database)
     val progress: ProgressRepository = ProgressRepository(database, contentIndex.membership)
     val bonus: BonusRepository = BonusRepository(database, contentIndex.discoveries, javaClock)
     val userActivity: UserActivityRepository = UserActivityRepository(database, contentIndex, javaClock)

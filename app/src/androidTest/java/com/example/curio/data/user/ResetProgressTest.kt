@@ -35,7 +35,7 @@ class ResetProgressTest {
     fun setUp() {
         db = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), CurioDatabase::class.java).build()
         clock = Clock.fixed(Instant.parse("2026-10-26T09:00:00Z"), ZoneId.of("Europe/Bucharest"))
-        dayPlans = DayPlanRepository(db, clock)
+        dayPlans = DayPlanRepository(db, TestContent.index, clock)
         userActivity = UserActivityRepository(db, TestContent.index, clock)
         sink = TouchSink { db.viewEventDao().record(it) }
     }

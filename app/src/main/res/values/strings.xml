@@ -297,4 +297,21 @@
     <string name="forum_error_timeout">Timpul a expirat. Încearcă din nou.</string>
     <string name="feed_progress_accessibility">Cardul %1$d din %2$d</string>
     <string name="feed_bonus_progress_accessibility">Bonus %1$d din %2$d</string>
+    <plurals name="reason_interest_saved">
+        <item quantity="one">Ales pentru tine: ai salvat un card despre %2$s</item>
+        <item quantity="other">Ales pentru tine: ai salvat %1$d carduri despre %2$s</item>
+    </plurals>
+    <string name="reason_interest_noted">Ales pentru tine: ai scris notițe la %1$s</string>
+    <string name="reason_interest_read">Ales pentru tine: ai citit despre %1$s</string>
+    <string name="reason_continue">Continui %1$s</string>
+    <string name="reason_new_topic">Topic nou de explorat</string>
+    <plurals name="reason_review_quiz">
+        <item quantity="one">Recapitulare: ai greșit întrebarea ieri</item>
+        <item quantity="other">Recapitulare: ai greșit întrebarea acum %1$d zile</item>
+    </plurals>
+    <plurals name="reason_review_read">
+        <item quantity="one">Recapitulare: ai citit asta ieri</item>
+        <item quantity="other">Recapitulare: ai citit asta acum %1$d zile</item>
+    </plurals>
+    <string name="card_label_review">RECAPITULARE</string>
 </resources>

@@ -37,7 +37,7 @@ object ProgressCalculator {
         val topicItems = membership.discoveriesOf(choice.topicId)
         val done = events.asSequence()
             .filter { it.date == choice.date }
-            .filter { it.completed && it.source != ViewSource.BONUS }
+            .filter { it.completed && it.source != ViewSource.BONUS && it.source != ViewSource.REVIEW }
             .filter { it.discoveryId in topicItems }
             .map { it.discoveryId }
             .toSet().size
