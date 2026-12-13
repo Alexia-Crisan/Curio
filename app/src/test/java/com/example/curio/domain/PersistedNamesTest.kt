@@ -7,8 +7,8 @@ import org.junit.Test
 class PersistedNamesTest {
 
     @Test fun viewSourceNamesAndPrioritiesAreFixed() {
-        assertEquals(listOf("FEED", "BONUS", "DETAIL"), ViewSource.entries.map { it.name })
-        assertEquals(listOf(3, 2, 1), ViewSource.entries.map { it.priority })
+        assertEquals(listOf("FEED", "BONUS", "REVIEW", "DETAIL"), ViewSource.entries.map { it.name })
+        assertEquals(listOf(3, 2, 2, 1), ViewSource.entries.map { it.priority })
     }
 
     @Test fun dailyModeNamesAreFixed() {

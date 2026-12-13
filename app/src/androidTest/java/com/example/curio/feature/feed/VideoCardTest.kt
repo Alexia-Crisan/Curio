@@ -34,7 +34,7 @@ class VideoCardTest {
                 d = discovery,
                 saved = false,
                 onSave = {},
-                onQuizAnswered = {},
+                onQuizAnswered = { _, _ -> },
                 isCurrentPage = true,
             )
         }

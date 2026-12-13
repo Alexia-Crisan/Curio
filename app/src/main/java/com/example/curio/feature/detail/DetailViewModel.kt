@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.curio.data.user.NoOpSignalsRepository
+import com.example.curio.data.user.SignalsRepository
 import com.example.curio.di.AppContainer
 import com.example.curio.domain.ContentIndex
 import com.example.curio.domain.DetailReadingTracker
@@ -33,6 +35,7 @@ class DetailViewModel(
     private val touches: TouchQueue,
     private val clock: Clock,
     private val notes: SavedNotes = NoSavedNotes,
+    private val signals: SignalsRepository = NoOpSignalsRepository,
 ) : ViewModel() {
 
     private val _discovery = MutableStateFlow(content.discovery(discoveryId))
@@ -81,6 +84,12 @@ class DetailViewModel(
         viewModelScope.launch { notes.saveNote(discoveryId, raw) }
     }
 
+    fun onQuizAnswered(discoveryId: String, correct: Boolean) {
+        viewModelScope.launch {
+            signals.recordQuizAnswer(discoveryId, LocalDate.now(clock), correct)
+        }
+    }
+
     override fun onCleared() {
         onHidden()
     }
@@ -95,6 +104,7 @@ class DetailViewModel(
                     touches = container.touchQueue,
                     clock = container.javaClock,
                     notes = container.savedNotes,
+                    signals = container.signalsRepository,
                 )
             }
         }

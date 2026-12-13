@@ -7,6 +7,7 @@ const val DAILY_FEED_SIZE = 6
 enum class ViewSource(val priority: Int) {
     FEED(3),
     BONUS(2),
+    REVIEW(2),
     DETAIL(1)
 }
 

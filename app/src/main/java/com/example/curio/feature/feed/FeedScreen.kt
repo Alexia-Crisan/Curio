@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -35,7 +36,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -192,6 +192,7 @@ fun FeedScreen(
                                 savedIds = savedIds,
                                 complete = todayComplete,
                                 onSave = { id, saved -> viewModel.onSave(id, saved) },
+                                onQuizAnswered = viewModel::onQuizAnswered,
                                 pagerState = pagerState,
                                 tilt = tilt,
                                 useGyroscope = useGyroscope,
@@ -215,8 +216,12 @@ fun FeedScreen(
                 if (debuggable && shakeEnabled) {
                     SmallFloatingActionButton(
                         onClick = { onShakeDetected(); viewModel.onShake() },
-                        modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-                    ) { Text(stringResource(R.string.feed_shake_button)) }
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .statusBarsPadding()
+                            .padding(16.dp)
+                            .size(40.dp),
+                    ) { Text(stringResource(R.string.feed_shake_button), fontSize = 9.sp) }
                 }
             }
         }
@@ -247,6 +252,7 @@ private fun FeedPager(
     savedIds: Set<String>,
     complete: Boolean,
     onSave: (String, Boolean) -> Unit,
+    onQuizAnswered: (String, Boolean) -> Unit,
     pagerState: PagerState,
     tilt: Flow<TiltState>,
     useGyroscope: Boolean,
@@ -262,9 +268,12 @@ private fun FeedPager(
                     d = shown,
                     saved = isSaved,
                     onSave = { onSave(d.id, !isSaved) },
-                    onQuizAnswered = {},
+                    onQuizAnswered = onQuizAnswered,
                     onOpenDetail = { onOpenDetail(d.id) },
                     isCurrentPage = (page == pagerState.currentPage),
+                    pickReason = item.pickReason,
+                    reviewReason = item.reviewReason,
+                    kind = item.kind,
                 )
             }
             Box(Modifier.fillMaxSize()) {
@@ -303,28 +312,6 @@ private fun FeedPager(
                 .align(Alignment.CenterEnd)
                 .padding(end = 8.dp),
         )
-
-        AnimatedVisibility(
-            visible = complete,
-            modifier = Modifier
-                .statusBarsPadding()
-                .padding(start = 16.dp, top = 8.dp)
-                .align(Alignment.TopStart),
-        ) {
-            val chipText = stringResource(R.string.day_complete_chip)
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = Color(0xFF22C55E).copy(alpha = 0.9f),
-                modifier = Modifier.semantics { contentDescription = chipText },
-            ) {
-                Text(
-                    text = chipText,
-                    color = Color.White,
-                    fontSize = 12.sp,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                )
-            }
-        }
     }
 }
 
