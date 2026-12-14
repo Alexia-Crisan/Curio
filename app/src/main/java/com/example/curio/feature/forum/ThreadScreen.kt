@@ -41,9 +41,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.curio.R
+import com.example.curio.domain.ModerationCodeText
 import com.example.curio.domain.PostRules
 import com.example.curio.domain.Reply
 import com.example.curio.domain.Thread
+import com.example.curio.ui.current
 import com.example.curio.ui.theme.Spacing
 import com.example.curio.ui.theme.curioCardBorder
 import com.example.curio.ui.theme.curioCardColors
@@ -60,10 +62,13 @@ fun ThreadScreen(
     onUpdateReply: (String, String, String?) -> Unit,
     onDeleteReply: (String) -> Unit,
     onReport: (String, String) -> Unit,
+    onTranslate: (String, String) -> Unit = { _, _ -> },
+    onToggleOriginal: (String) -> Unit = {},
 ) {
     val thread = uiState.thread
     val currentUser = uiState.currentUser
     val context = LocalContext.current
+    val appLang = current().tag
 
     var replyBody by remember { mutableStateOf("") }
     var replySource by remember { mutableStateOf("") }
@@ -140,13 +145,61 @@ fun ThreadScreen(
                                 StatusBadge(status = thread.status)
                             }
                         }
-                        Text(thread.body, style = MaterialTheme.typography.bodyLarge)
-                        if (thread.isMine && thread.status == "rejected" && !thread.moderationReason.isNullOrBlank()) {
-                            Text(
-                                text = "${stringResource(R.string.forum_status_rejected)}: ${thread.moderationReason}",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.error
-                            )
+
+                        val threadDetectedLang = uiState.detectedLanguages[thread.id]
+                        val threadTranslation = uiState.translations[thread.id]
+                        val showThreadTranslate = (threadDetectedLang == "ro" || threadDetectedLang == "en") && threadDetectedLang != appLang
+
+                        if (showThreadTranslate && (threadTranslation == null || threadTranslation.status == TranslateStatus.Idle)) {
+                            Text(thread.body, style = MaterialTheme.typography.bodyLarge)
+                            TextButton(
+                                onClick = { onTranslate(thread.id, thread.body) },
+                                modifier = Modifier.heightIn(min = 48.dp)
+                            ) {
+                                Text(stringResource(R.string.forum_translation_button))
+                            }
+                        } else if (threadTranslation?.status == TranslateStatus.Downloading || threadTranslation?.status == TranslateStatus.Translating) {
+                            Text(thread.body, style = MaterialTheme.typography.bodyLarge)
+                            Text(stringResource(R.string.forum_translation_downloading), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                        } else if (threadTranslation?.status == TranslateStatus.Translated) {
+                            if (threadTranslation.showOriginal) {
+                                Text(thread.body, style = MaterialTheme.typography.bodyLarge)
+                                TextButton(
+                                    onClick = { onToggleOriginal(thread.id) },
+                                    modifier = Modifier.heightIn(min = 48.dp)
+                                ) {
+                                    Text(stringResource(R.string.forum_translation_button))
+                                }
+                            } else {
+                                Text(threadTranslation.translatedText.orEmpty(), style = MaterialTheme.typography.bodyLarge)
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                    Text(stringResource(R.string.forum_translation_original), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    TextButton(
+                                        onClick = { onToggleOriginal(thread.id) },
+                                        modifier = Modifier.heightIn(min = 48.dp)
+                                    ) {
+                                        Text(stringResource(R.string.forum_translation_original))
+                                    }
+                                }
+                            }
+                        } else if (threadTranslation?.status == TranslateStatus.Error) {
+                            Text(thread.body, style = MaterialTheme.typography.bodyLarge)
+                            threadTranslation.errorMessageRes?.let { resId ->
+                                Text(stringResource(resId), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                            }
+                        } else {
+                            Text(thread.body, style = MaterialTheme.typography.bodyLarge)
+                        }
+
+                        if (thread.isMine && thread.status == "rejected") {
+                            val modText = ModerationCodeText.resolve(thread.moderationCode, thread.moderationReason, uiState.themeTitle, context)
+                            if (!modText.isNullOrBlank()) {
+                                Text(
+                                    text = "${stringResource(R.string.forum_status_rejected)}: $modText",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                            }
                         }
                         if (!thread.sourceUrl.isNullOrBlank()) {
                             Text(
@@ -219,7 +272,51 @@ fun ThreadScreen(
                                 }
                             }
                         } else {
-                            Text(reply.body, style = MaterialTheme.typography.bodyMedium)
+                            val replyDetectedLang = uiState.detectedLanguages[reply.id]
+                            val replyTranslation = uiState.translations[reply.id]
+                            val showReplyTranslate = (replyDetectedLang == "ro" || replyDetectedLang == "en") && replyDetectedLang != appLang
+
+                            if (showReplyTranslate && (replyTranslation == null || replyTranslation.status == TranslateStatus.Idle)) {
+                                Text(reply.body, style = MaterialTheme.typography.bodyMedium)
+                                TextButton(
+                                    onClick = { onTranslate(reply.id, reply.body) },
+                                    modifier = Modifier.heightIn(min = 48.dp)
+                                ) {
+                                    Text(stringResource(R.string.forum_translation_button))
+                                }
+                            } else if (replyTranslation?.status == TranslateStatus.Downloading || replyTranslation?.status == TranslateStatus.Translating) {
+                                Text(reply.body, style = MaterialTheme.typography.bodyMedium)
+                                Text(stringResource(R.string.forum_translation_downloading), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                            } else if (replyTranslation?.status == TranslateStatus.Translated) {
+                                if (replyTranslation.showOriginal) {
+                                    Text(reply.body, style = MaterialTheme.typography.bodyMedium)
+                                    TextButton(
+                                        onClick = { onToggleOriginal(reply.id) },
+                                        modifier = Modifier.heightIn(min = 48.dp)
+                                    ) {
+                                        Text(stringResource(R.string.forum_translation_button))
+                                    }
+                                } else {
+                                    Text(replyTranslation.translatedText.orEmpty(), style = MaterialTheme.typography.bodyMedium)
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                        Text(stringResource(R.string.forum_translation_original), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        TextButton(
+                                            onClick = { onToggleOriginal(reply.id) },
+                                            modifier = Modifier.heightIn(min = 48.dp)
+                                        ) {
+                                            Text(stringResource(R.string.forum_translation_original))
+                                        }
+                                    }
+                                }
+                            } else if (replyTranslation?.status == TranslateStatus.Error) {
+                                Text(reply.body, style = MaterialTheme.typography.bodyMedium)
+                                replyTranslation.errorMessageRes?.let { resId ->
+                                    Text(stringResource(resId), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                                }
+                            } else {
+                                Text(reply.body, style = MaterialTheme.typography.bodyMedium)
+                            }
+
                             if (!reply.sourceUrl.isNullOrBlank()) {
                                 Text(
                                     stringResource(R.string.forum_source, reply.sourceUrl),
@@ -302,6 +399,13 @@ fun ThreadScreen(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                     ) {
                         Text(stringResource(R.string.forum_reply))
+                    }
+                    uiState.errorMessageRes?.let { errRes ->
+                        Text(
+                            text = stringResource(errRes),
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
                     }
                 }
             }

@@ -313,4 +313,27 @@
         <item quantity="other">Recapitulare: ai citit asta acum %1$d zile</item>
     </plurals>
     <string name="card_label_review">RECAPITULARE</string>
+    <string name="forum_err_verify_email">Verifică-ți e-mailul ca să poți posta</string>
+    <string name="forum_translation_button">Vezi traducerea</string>
+    <string name="forum_translation_downloading">Se descarcă traducerea…</string>
+    <string name="forum_translation_original">Tradus automat · Vezi originalul</string>
+    <string name="forum_translation_error">Eroare la traducere</string>
+    <string name="mod_code_ok">Aprobat</string>
+    <string name="mod_code_offensive">Conținut ofensator</string>
+    <string name="mod_code_spam">Spam</string>
+    <string name="mod_code_off_topic">Nu ține de tema %1$s</string>
+    <string name="mod_code_partly_off_topic">Ține doar în parte de tema %1$s</string>
+    <string name="mod_code_risky_advice">Sfaturi riscante</string>
+    <string name="mod_code_no_source">Fără sursă</string>
+    <string name="mod_code_source_unreadable">Sursă ilizibilă</string>
+    <string name="mod_code_source_contradicts">Sursa contrazice conținutul</string>
+    <string name="mod_code_source_partial">Sursă parțială</string>
+    <string name="mod_code_invalid">Invalid</string>
+    <string name="mod_code_unknown_theme">Temă necunoscută</string>
+    <string name="mod_code_rate_limit">Limită de frecvență depășită</string>
+    <string name="mod_code_personal_data">Conține date personale (e-mail, telefon sau CNP)</string>
+    <string name="mod_code_auto_failed">Verificare automată eșuată</string>
+    <string name="mod_code_reported">Raportat</string>
+    <string name="mod_code_manual">Moderat manual</string>
+    <string name="forum_error_generic">A apărut o eroare</string>
 </resources>

@@ -1,5 +1,8 @@
 package com.example.curio.domain
 
+import android.content.Context
+import androidx.annotation.StringRes
+import com.example.curio.R
 import kotlinx.coroutines.flow.Flow
 
 data class Thread(
@@ -15,6 +18,7 @@ data class Thread(
     val replyCount: Int,
     val createdAt: Long?,
     val isMine: Boolean = false,
+    val moderationCode: String? = null,
 )
 
 data class Reply(
@@ -27,7 +31,40 @@ data class Reply(
     val status: String, // "pending", "approved", "rejected", "needs_review"
     val moderationReason: String?,
     val createdAt: Long?,
+    val moderationCode: String? = null,
 )
+
+class ForumException(@StringRes val messageRes: Int) : Exception()
+
+object ModerationCodeText {
+    fun resolve(code: String?, fallbackReason: String?, themeTitle: String, context: Context): String? {
+        if (code.isNullOrBlank()) return fallbackReason
+        val resId = when (code) {
+            "ok" -> R.string.mod_code_ok
+            "offensive" -> R.string.mod_code_offensive
+            "spam" -> R.string.mod_code_spam
+            "off_topic" -> R.string.mod_code_off_topic
+            "partly_off_topic" -> R.string.mod_code_partly_off_topic
+            "risky_advice" -> R.string.mod_code_risky_advice
+            "no_source" -> R.string.mod_code_no_source
+            "source_unreadable" -> R.string.mod_code_source_unreadable
+            "source_contradicts" -> R.string.mod_code_source_contradicts
+            "source_partial" -> R.string.mod_code_source_partial
+            "invalid" -> R.string.mod_code_invalid
+            "unknown_theme" -> R.string.mod_code_unknown_theme
+            "rate_limit" -> R.string.mod_code_rate_limit
+            "personal_data" -> R.string.mod_code_personal_data
+            "auto_failed" -> R.string.mod_code_auto_failed
+            "reported" -> R.string.mod_code_reported
+            "manual" -> R.string.mod_code_manual
+            else -> return fallbackReason
+        }
+        return when (code) {
+            "off_topic", "partly_off_topic" -> context.getString(resId, themeTitle)
+            else -> context.getString(resId)
+        }
+    }
+}
 
 interface ForumRepository {
     fun approvedThreads(themeId: String): Flow<List<Thread>>
