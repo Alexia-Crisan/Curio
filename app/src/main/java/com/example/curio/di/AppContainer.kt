@@ -8,6 +8,10 @@ import com.example.curio.data.fake.FakeInteractionRepository
 import com.example.curio.data.settings.PreferencesSettingsStore
 import com.example.curio.data.settings.PreferencesTreeVisitStore
 import com.example.curio.data.settings.SettingsRepository
+import com.example.curio.data.translate.LanguageDetector
+import com.example.curio.data.translate.MlKitLanguageDetector
+import com.example.curio.data.translate.MlKitTextTranslator
+import com.example.curio.data.translate.TextTranslator
 import com.example.curio.data.user.AchievementRepository
 import com.example.curio.data.user.AchievementTracker
 import com.example.curio.data.user.BonusRepository
@@ -59,6 +63,8 @@ class AppContainer(context: Context) {
     val settingsRepository: SettingsRepository = SettingsRepository(context)
     val accounts: AccountRepository = FirebaseAccountRepository(FirebaseAuth.getInstance(), FirebaseFirestore.getInstance())
     val forumRepository: ForumRepository = FirestoreForumRepository(FirebaseAuth.getInstance(), FirebaseFirestore.getInstance())
+    val languageDetector: LanguageDetector = MlKitLanguageDetector()
+    val textTranslator: TextTranslator = MlKitTextTranslator()
     val shakeSensor: ShakeSensor = ShakeSensor(context)
     val tiltSensor: TiltSensor = TiltSensor(context)
     val vibrationMotor: VibrationMotor = VibrationMotor(context)

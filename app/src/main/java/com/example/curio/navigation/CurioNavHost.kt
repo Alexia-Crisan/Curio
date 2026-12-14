@@ -377,7 +377,16 @@ fun CurioNavHost(
                     val route = backStackEntry.toRoute<Route.Thread>()
                     val threadVm: ThreadViewModel = viewModel(
                         factory = viewModelFactory {
-                            initializer { ThreadViewModel(container.forumRepository, container.accounts, route.id) }
+                            initializer {
+                                ThreadViewModel(
+                                    container.forumRepository,
+                                    container.accounts,
+                                    container.languageDetector,
+                                    container.textTranslator,
+                                    container.contentIndex,
+                                    route.id
+                                )
+                            }
                         }
                     )
                     val uiState by threadVm.uiState.collectAsStateWithLifecycle()
@@ -401,7 +410,9 @@ fun CurioNavHost(
                         },
                         onReport = { path, reason ->
                             threadVm.report(path, reason) { _ -> }
-                        }
+                        },
+                        onTranslate = threadVm::translatePost,
+                        onToggleOriginal = threadVm::toggleOriginal,
                     )
                 }
 

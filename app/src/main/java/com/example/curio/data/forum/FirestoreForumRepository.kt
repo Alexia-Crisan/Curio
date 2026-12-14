@@ -1,6 +1,8 @@
 package com.example.curio.data.forum
 
 import android.util.Log
+import com.example.curio.R
+import com.example.curio.domain.ForumException
 import com.example.curio.domain.ForumRepository
 import com.example.curio.domain.Reply
 import com.example.curio.domain.Thread
@@ -37,6 +39,7 @@ class FirestoreForumRepository(
     private fun parseThread(doc: com.google.firebase.firestore.DocumentSnapshot, currentUid: String? = auth.currentUser?.uid): Thread {
         val moderationMap = doc.get("moderation") as? Map<*, *>
         val moderationReason = doc.getString("moderationReason") ?: moderationMap?.get("reason") as? String
+        val moderationCode = moderationMap?.get("code") as? String ?: doc.getString("moderationCode")
         val createdAtTimestamp = doc.getTimestamp("createdAt")
         val createdAt = createdAtTimestamp?.toDate()?.time ?: doc.getLong("createdAt")
         val authorUid = doc.getString("authorUid").orEmpty()
@@ -52,6 +55,7 @@ class FirestoreForumRepository(
             sourceUrl = doc.getString("sourceUrl"),
             status = doc.getString("status") ?: "pending",
             moderationReason = moderationReason,
+            moderationCode = moderationCode,
             replyCount = (doc.getLong("replyCount") ?: 0L).toInt(),
             createdAt = createdAt,
             isMine = isMine,
@@ -61,6 +65,7 @@ class FirestoreForumRepository(
     private fun parseReply(threadId: String, doc: com.google.firebase.firestore.DocumentSnapshot): Reply {
         val moderationMap = doc.get("moderation") as? Map<*, *>
         val moderationReason = doc.getString("moderationReason") ?: moderationMap?.get("reason") as? String
+        val moderationCode = moderationMap?.get("code") as? String ?: doc.getString("moderationCode")
         val createdAtTimestamp = doc.getTimestamp("createdAt")
         val createdAt = createdAtTimestamp?.toDate()?.time ?: doc.getLong("createdAt")
 
@@ -73,6 +78,7 @@ class FirestoreForumRepository(
             sourceUrl = doc.getString("sourceUrl"),
             status = doc.getString("status") ?: "pending",
             moderationReason = moderationReason,
+            moderationCode = moderationCode,
             createdAt = createdAt,
         )
     }
@@ -195,7 +201,7 @@ class FirestoreForumRepository(
         sourceUrl: String?,
     ): Result<Unit> = runCatching {
         val user = auth.currentUser ?: throw Exception("Nu ești autentificat")
-        if (!user.isEmailVerified) throw Exception("Verifică-ți e-mailul ca să poți posta")
+        if (!user.isEmailVerified) throw ForumException(R.string.forum_err_verify_email)
         val sUrl = sourceUrl?.takeIf { it.isNotBlank() }?.trim()
         val data = mutableMapOf<String, Any>(
             "themeId" to themeId,
@@ -254,7 +260,7 @@ class FirestoreForumRepository(
         sourceUrl: String?,
     ): Result<Unit> = runCatching {
         val user = auth.currentUser ?: throw Exception("Nu ești autentificat")
-        if (!user.isEmailVerified) throw Exception("Verifică-ți e-mailul ca să poți posta")
+        if (!user.isEmailVerified) throw ForumException(R.string.forum_err_verify_email)
         val sUrl = sourceUrl?.takeIf { it.isNotBlank() }?.trim()
         val data = mutableMapOf<String, Any>(
             "authorUid" to user.uid,
