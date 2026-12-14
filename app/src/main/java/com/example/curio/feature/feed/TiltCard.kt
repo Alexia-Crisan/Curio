@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -94,10 +95,12 @@ fun TiltCard(
                 text = stringResource(R.string.tilt_revealed),
                 color = Color.White,
                 style = MaterialTheme.typography.labelLarge,
+                maxLines = 1,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .statusBarsPadding()
-                    .padding(top = 32.dp)
+                    .padding(top = 14.dp)
+                    .widthIn(max = 160.dp)
                     .semantics { liveRegion = LiveRegionMode.Polite },
             )
         } else {
@@ -105,7 +108,7 @@ fun TiltCard(
                 Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(start = 24.dp, end = 24.dp, bottom = 140.dp),
+                    .padding(start = 24.dp, end = 24.dp, bottom = 150.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
