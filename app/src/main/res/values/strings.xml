@@ -286,7 +286,6 @@
     <string name="settings_language_desc">Limba meniurilor. Cardurile sunt în română.</string>
     <string name="lang_ro" translatable="false">Română</string>
     <string name="lang_en" translatable="false">English</string>
-    <string name="feed_shake_button">Scutură</string>
     <string name="tree_card_title">Arborele cunoașterii</string>
     <string name="tree_card_stage">Etapa: %1$s</string>
     <string name="compose_title_label">Titlu (3–120 caractere)</string>

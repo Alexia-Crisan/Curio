@@ -2,7 +2,6 @@ package com.example.curio.feature.feed
 
 import com.example.curio.domain.FeedItemKind
 import android.app.Activity
-import android.content.pm.ApplicationInfo
 import androidx.core.view.WindowCompat
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.animation.AnimatedVisibility
@@ -22,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -33,9 +31,9 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -50,7 +48,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -89,7 +86,6 @@ fun FeedScreen(
     val savedIds by viewModel.savedIds.collectAsStateWithLifecycle()
     val todayComplete by viewModel.todayComplete.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
-    val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
 
     LaunchedEffect(shakes, shakeEnabled) {
@@ -209,20 +205,6 @@ fun FeedScreen(
                     hostState = snackbarHostState,
                     modifier = Modifier.align(Alignment.BottomCenter)
                 )
-
-                val debuggable = remember {
-                    (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
-                }
-                if (debuggable && shakeEnabled) {
-                    SmallFloatingActionButton(
-                        onClick = { onShakeDetected(); viewModel.onShake() },
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .statusBarsPadding()
-                            .padding(16.dp)
-                            .size(40.dp),
-                    ) { Text(stringResource(R.string.feed_shake_button), fontSize = 9.sp) }
-                }
             }
         }
 
@@ -288,22 +270,45 @@ private fun FeedPager(
                 } else {
                     card(d)
                 }
-                if (item.isRevisit) {
+            }
+        }
+
+        val currentItem = items.getOrNull(pagerState.currentPage)
+        Column(
+            modifier = Modifier
+                .statusBarsPadding()
+                .padding(start = 16.dp, top = 8.dp)
+                .align(Alignment.TopStart),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            AnimatedVisibility(visible = complete) {
+                val chipText = stringResource(R.string.day_complete_chip)
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = Color(0xFF22C55E).copy(alpha = 0.9f),
+                    modifier = Modifier.semantics { contentDescription = chipText },
+                ) {
                     Text(
-                        text = stringResource(R.string.feed_bonus_revisit),
+                        text = chipText,
                         color = Color.White,
                         fontSize = 12.sp,
-                        modifier = Modifier
-                            .statusBarsPadding()
-                            .padding(top = 20.dp, end = 16.dp)
-                            .align(Alignment.TopEnd)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF4F46E5))
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                     )
                 }
             }
+            if (currentItem?.isRevisit == true) {
+                Text(
+                    text = stringResource(R.string.feed_bonus_revisit),
+                    color = Color.White,
+                    fontSize = 12.sp,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color(0xFF4F46E5))
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                )
+            }
         }
+
         SegmentedProgress(
             items = items,
             currentIndex = pagerState.currentPage,
