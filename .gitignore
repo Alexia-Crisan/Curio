@@ -26,3 +26,5 @@ backend/functions/.secret.local
 
 
 .artifacts/
+.idea/
+*.secret.local
