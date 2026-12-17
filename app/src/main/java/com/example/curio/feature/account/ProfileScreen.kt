@@ -235,7 +235,7 @@ fun ProfileScreen(
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("change_password_button"),
             ) {
-                Text("Schimbă parola", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.account_change_password), style = MaterialTheme.typography.labelLarge)
             }
 
             Button(
@@ -260,13 +260,13 @@ fun ProfileScreen(
     if (showChangePasswordDialog) {
         AlertDialog(
             onDismissRequest = { showChangePasswordDialog = false },
-            title = { Text("Schimbă parola") },
+            title = { Text(stringResource(R.string.account_change_password)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                     OutlinedTextField(
                         value = currentPassword,
                         onValueChange = { currentPassword = it },
-                        label = { Text("Parolă curentă") },
+                        label = { Text(stringResource(R.string.account_current_password)) },
                         visualTransformation = if (currentVisible) VisualTransformation.None else PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         trailingIcon = {
@@ -280,7 +280,7 @@ fun ProfileScreen(
                     OutlinedTextField(
                         value = newPassword,
                         onValueChange = { newPassword = it },
-                        label = { Text("Parolă nouă") },
+                        label = { Text(stringResource(R.string.account_new_password)) },
                         visualTransformation = if (newVisible) VisualTransformation.None else PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         trailingIcon = {
@@ -294,7 +294,7 @@ fun ProfileScreen(
                     OutlinedTextField(
                         value = confirmPassword,
                         onValueChange = { confirmPassword = it },
-                        label = { Text("Confirmă parola nouă") },
+                        label = { Text(stringResource(R.string.account_confirm_password)) },
                         visualTransformation = if (confirmVisible) VisualTransformation.None else PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         trailingIcon = {
@@ -321,7 +321,7 @@ fun ProfileScreen(
                         }
                     },
                 ) {
-                    Text("Salvează")
+                    Text(stringResource(R.string.note_save))
                 }
             },
             dismissButton = {

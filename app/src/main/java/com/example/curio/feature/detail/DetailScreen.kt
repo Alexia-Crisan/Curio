@@ -86,7 +86,7 @@ fun DetailScreen(
                     IconButton(onClick = vm::toggleSave) {
                         Icon(
                             Icons.Default.Favorite,
-                            contentDescription = if (isSaved) "Unsave" else "Save",
+                            contentDescription = if (isSaved) stringResource(R.string.card_unsave) else stringResource(R.string.card_save),
                             tint = if (isSaved) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
                         )
                     }

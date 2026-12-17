@@ -541,7 +541,7 @@ private fun SaveButton(saved: Boolean, onClick: () -> Unit) {
             scale.animateTo(1f)
         }
     }
-    val contentDesc = if (saved) "Unsave" else "Save"
+    val contentDesc = if (saved) stringResource(R.string.card_unsave) else stringResource(R.string.card_save)
     Box(
         modifier = Modifier
             .scale(scale.value)

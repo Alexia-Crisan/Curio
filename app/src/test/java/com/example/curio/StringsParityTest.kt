@@ -16,34 +16,59 @@ class StringsParityTest {
         val roDoc = parseXml(roFile)
         val enDoc = parseXml(enFile)
 
-        val enStrings = mutableMapOf<String, String>()
-        val enPlurals = mutableMapOf<String, String>()
+        val roStrings = extractStrings(roDoc)
+        val enStrings = extractStrings(enDoc)
+        val roPlurals = extractPlurals(roDoc)
+        val enPlurals = extractPlurals(enDoc)
 
-        val enNodeList = enDoc.getElementsByTagName("string")
-        for (i in 0 until enNodeList.length) {
-            val el = enNodeList.item(i) as Element
-            val name = el.getAttribute("name")
-            enStrings[name] = el.textContent
-        }
-        val enPluralList = enDoc.getElementsByTagName("plurals")
-        for (i in 0 until enPluralList.length) {
-            val el = enPluralList.item(i) as Element
-            val name = el.getAttribute("name")
-            enPlurals[name] = el.textContent
+        // RO -> EN strings
+        roStrings.forEach { (name, item) ->
+            if (item.translatable != "false") {
+                assertTrue("Missing string $name in values-en/strings.xml", enStrings.containsKey(name))
+                checkPlaceholders(name, item.text, enStrings[name]!!.text)
+            }
         }
 
-        val roNodeList = roDoc.getElementsByTagName("string")
-        for (i in 0 until roNodeList.length) {
-            val el = roNodeList.item(i) as Element
+        // EN -> RO strings
+        enStrings.forEach { (name, item) ->
+            if (item.translatable != "false") {
+                assertTrue("Missing string $name in values/strings.xml", roStrings.containsKey(name))
+            }
+        }
+
+        // RO -> EN plurals
+        roPlurals.forEach { name ->
+            assertTrue("Missing plural $name in values-en/strings.xml", enPlurals.contains(name))
+        }
+
+        // EN -> RO plurals
+        enPlurals.forEach { name ->
+            assertTrue("Missing plural $name in values/strings.xml", roPlurals.contains(name))
+        }
+    }
+
+    data class XmlItem(val text: String, val translatable: String?)
+
+    private fun extractStrings(doc: Document): Map<String, XmlItem> {
+        val map = mutableMapOf<String, XmlItem>()
+        val nodeList = doc.getElementsByTagName("string")
+        for (i in 0 until nodeList.length) {
+            val el = nodeList.item(i) as Element
             val name = el.getAttribute("name")
             val translatable = el.getAttribute("translatable")
-            if (translatable == "false") continue
-
-            assertTrue("Missing string $name in values-en", enStrings.containsKey(name))
-            val roText = el.textContent
-            val enText = enStrings[name] ?: ""
-            checkPlaceholders(name, roText, enText)
+            map[name] = XmlItem(el.textContent, translatable)
         }
+        return map
+    }
+
+    private fun extractPlurals(doc: Document): Set<String> {
+        val set = mutableSetOf<String>()
+        val nodeList = doc.getElementsByTagName("plurals")
+        for (i in 0 until nodeList.length) {
+            val el = nodeList.item(i) as Element
+            set.add(el.getAttribute("name"))
+        }
+        return set
     }
 
     private fun parseXml(file: File): Document {

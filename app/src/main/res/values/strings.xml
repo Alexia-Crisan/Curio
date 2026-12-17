@@ -342,4 +342,12 @@
     <string name="mod_code_reported">Raportat</string>
     <string name="mod_code_manual">Moderat manual</string>
     <string name="forum_error_generic">A apărut o eroare</string>
+    <string name="account_change_password">Schimbă parola</string>
+    <string name="account_current_password">Parolă curentă</string>
+    <string name="account_new_password">Parolă nouă</string>
+    <string name="account_confirm_password">Confirmă parola nouă</string>
+    <string name="card_save">Salvează</string>
+    <string name="card_unsave">Anulează salvarea</string>
+    <string name="tree_collapse">Restrânge</string>
+    <string name="tree_expand">Extinde</string>
 </resources>

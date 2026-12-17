@@ -183,7 +183,7 @@ private fun TopicBranchRow(
             }
             Icon(
                 imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                contentDescription = if (isExpanded) "Collapse" else "Expand",
+                contentDescription = if (isExpanded) stringResource(R.string.tree_collapse) else stringResource(R.string.tree_expand),
                 tint = Color.Gray,
                 modifier = Modifier.size(16.dp),
             )
