@@ -131,21 +131,6 @@ def command_media_candidates(args):
     return 0
 
 
-def command_media_match(args):
-    print("media-match executed")
-    return 0
-
-
-def command_media_fetch(args):
-    print("media-fetch executed")
-    return 0
-
-
-def command_media_apply(args):
-    print("media-apply executed")
-    return 0
-
-
 def parser():
     root = argparse.ArgumentParser(prog="curio_ingest")
     root.add_argument("--cache", default=str(TOOL_ROOT / ".cache"))
@@ -190,15 +175,6 @@ def parser():
     mc.add_argument("--query", required=True)
     mc.add_argument("--media-type", default="image")
     mc.set_defaults(run=command_media_candidates)
-
-    mm = sub.add_parser("media-match")
-    mm.set_defaults(run=command_media_match)
-
-    mf = sub.add_parser("media-fetch")
-    mf.set_defaults(run=command_media_fetch)
-
-    ma = sub.add_parser("media-apply")
-    ma.set_defaults(run=command_media_apply)
 
     return root
 

@@ -85,3 +85,11 @@ The cards state facts that the museum's own record says (title, maker, date, mat
 - Tested only against recorded-shape fixtures in `tests/fixtures`, not against the live APIs. After the first real fetch, open one file in `records/` and check that `artist`, `date`, `medium` and `dimensions` are filled; an empty field means the API field name differs from the one the code reads.
 - The Art Institute's image address uses the `iiif_url` of the API response with a 843-pixel width, the size its documentation recommends.
 - Public-domain status is the museum's statement. Open the page before trusting it for a card.
+
+## Space media (A6)
+The Space images and videos in app/src/main/assets/content/space.json (fields media, mediaAlt, mediaSource) come from NASA's public media library (images.nasa.gov), free to use with credit.
+1. `py -m curio_ingest media-candidates --query "<topic>" --media-type image|video` lists candidates from the NASA Images API.
+2. A shortlist per topic was ranked with an LLM (curio_ingest/media_match.py, model in curio_ingest/llm.py); media_match.validate_match rejects alt texts over 200 characters or with cedillas.
+3. A person reviewed every pick and wrote or corrected the Romanian mediaAlt.
+4. The approved files were downloaded with the scripts in this folder (fetch_space_media.py searches the API; fetch_real_media.py and download_all_space_media.py download the approved URLs into app/src/main/assets/content/media/space/) and referenced in space.json.
+Size limits are checked by ContentAssetsTest (images up to 300 KB, videos up to 4 MB, all media up to 40 MB). The credit for each file is shown in Settings → Sources and licenses.
