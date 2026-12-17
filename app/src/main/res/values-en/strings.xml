@@ -40,6 +40,12 @@
     <string name="badge_deep_learner_desc">Read %1$d knowledge articles in detail.</string>
     <string name="badge_hidden_discoveries_title">Hidden Discoveries</string>
     <string name="badge_hidden_discoveries_desc">Find %1$d new bonus discoveries by shaking your phone.</string>
+    <string name="share_action">Share</string>
+    <string name="share_tagline">discovered in Curio</string>
+    <string name="badge_first_share_title">Messenger</string>
+    <string name="badge_first_share_desc">Share your first discovery.</string>
+    <string name="badge_ambassador_title">Ambassador</string>
+    <string name="badge_ambassador_desc">Share %1$d different discoveries.</string>
 
     <string name="tree_title">Knowledge tree</string>
     <string name="tree_empty">Your tree will grow here once content is available.</string>

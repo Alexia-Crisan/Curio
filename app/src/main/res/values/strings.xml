@@ -39,6 +39,12 @@
     <string name="badge_deep_learner_desc">Citește în Detalii %1$d explicații „Pe scurt”.</string>
     <string name="badge_hidden_discoveries_title">Descoperiri ascunse</string>
     <string name="badge_hidden_discoveries_desc">Găsește %1$d descoperiri bonus noi scuturând telefonul.</string>
+    <string name="share_action">Distribuie</string>
+    <string name="share_tagline">descoperit în Curio</string>
+    <string name="badge_first_share_title">Mesager</string>
+    <string name="badge_first_share_desc">Distribuie prima ta descoperire.</string>
+    <string name="badge_ambassador_title">Ambasador</string>
+    <string name="badge_ambassador_desc">Distribuie %1$d descoperiri diferite.</string>
 
     <string name="tree_title">Arborele cunoașterii</string>
     <string name="tree_empty">Arborele tău va crește aici imediat ce există conținut.</string>

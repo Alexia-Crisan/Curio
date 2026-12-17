@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.example.curio.R
+import com.example.curio.domain.AchievementCategory
 import com.example.curio.domain.AchievementId
 import com.example.curio.domain.AchievementProgress
 
@@ -24,6 +25,8 @@ object AchievementVisuals {
         AchievementId.KNOWLEDGE_COLLECTOR to AchievementVisual(R.string.badge_knowledge_collector_title, R.string.badge_knowledge_collector_desc, R.drawable.ic_badge_knowledge_collector, true),
         AchievementId.DEEP_LEARNER to AchievementVisual(R.string.badge_deep_learner_title, R.string.badge_deep_learner_desc, R.drawable.ic_badge_deep_learner, true),
         AchievementId.HIDDEN_DISCOVERIES to AchievementVisual(R.string.badge_hidden_discoveries_title, R.string.badge_hidden_discoveries_desc, R.drawable.ic_badge_hidden_discoveries, true),
+        AchievementId.FIRST_SHARE to AchievementVisual(R.string.badge_first_share_title, R.string.badge_first_share_desc, R.drawable.ic_badge_first_share, false),
+        AchievementId.AMBASSADOR to AchievementVisual(R.string.badge_ambassador_title, R.string.badge_ambassador_desc, R.drawable.ic_badge_ambassador, true),
     )
 
     fun of(id: AchievementId): AchievementVisual? = visuals[id]
@@ -40,6 +43,7 @@ data class AchievementUi(
     val fraction: Float,
     val isUnlocked: Boolean,
     val unlockedAt: Long?,
+    val category: AchievementCategory = AchievementCategory.LEARNING,
 )
 
 @Composable
@@ -53,5 +57,6 @@ fun AchievementProgress.toUi(): AchievementUi? {
         descriptionUsesTarget = v.descriptionUsesTarget,
         current = current, target = def.target, fraction = fraction,
         isUnlocked = isUnlocked, unlockedAt = unlockedAt,
+        category = def.category,
     )
 }

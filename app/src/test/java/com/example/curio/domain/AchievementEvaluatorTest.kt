@@ -25,15 +25,17 @@ class AchievementEvaluatorTest {
     private fun done(ids: Collection<String>, date: LocalDate = DAY, source: ViewSource = ViewSource.FEED) =
         ids.map { ev(it, date, source = source) }
 
-    @Test fun allNineBadgesExistWithUniqueIds() {
-        assertEquals(9, AchievementConfig.defs.size)
-        assertEquals(9, AchievementConfig.defs.map { it.id }.toSet().size)
+    @Test fun allElevenBadgesExistWithUniqueIds() {
+        assertEquals(11, AchievementConfig.defs.size)
+        assertEquals(11, AchievementConfig.defs.map { it.id }.toSet().size)
     }
 
-    @Test fun sevenBadgesAreMvp() {
-        assertEquals(7, AchievementConfig.defs.count { it.mvp })
+    @Test fun sevenMvpLearningBadgesExist() {
+        assertEquals(7, AchievementConfig.defs.count { it.mvp && it.category == AchievementCategory.LEARNING })
         assertFalse(AchievementConfig.defs.first { it.id == AchievementId.CONSISTENT_CURIOSITY }.mvp)
         assertFalse(AchievementConfig.defs.first { it.id == AchievementId.THEME_EXPLORER }.mvp)
+        assertTrue(AchievementConfig.defs.first { it.id == AchievementId.FIRST_SHARE }.mvp)
+        assertTrue(AchievementConfig.defs.first { it.id == AchievementId.AMBASSADOR }.mvp)
     }
 
     @Test fun nothingIsEarnedOnAFreshInstall() {
@@ -236,5 +238,73 @@ class AchievementEvaluatorTest {
         val e = eval(snap(saved = all30.take(7).toSet()))
         val fraction = e.badge(AchievementId.KNOWLEDGE_COLLECTOR).fraction
         assertEquals(0.7f, fraction, 0.001f)
+    }
+
+    @Test fun firstShareUnlocksOnFirstShareEvent() {
+        val shareEvents = listOf(ShareEvent("a1", 1000L))
+        val s = ActivitySnapshotBuilder.build(emptyList(), emptySet(), emptyList(), c, shareEvents)
+        val e = eval(s)
+        assertTrue(e.earned(AchievementId.FIRST_SHARE))
+        assertEquals(1, e.badge(AchievementId.FIRST_SHARE).current)
+    }
+
+    @Test fun ambassadorRequiresFiveDistinctCardsShared() {
+        val shareEvents = listOf(
+            ShareEvent("a1", 1000L),
+            ShareEvent("a2", 1001L),
+            ShareEvent("a3", 1002L),
+            ShareEvent("a4", 1003L),
+        )
+        val sNotEnough = ActivitySnapshotBuilder.build(emptyList(), emptySet(), emptyList(), c, shareEvents)
+        val eNotEnough = eval(sNotEnough)
+        assertFalse(eNotEnough.earned(AchievementId.AMBASSADOR))
+        assertEquals(4, eNotEnough.badge(AchievementId.AMBASSADOR).current)
+
+        val enoughEvents = shareEvents + ShareEvent("a5", 1004L)
+        val sEnough = ActivitySnapshotBuilder.build(emptyList(), emptySet(), emptyList(), c, enoughEvents)
+        val eEnough = eval(sEnough)
+        assertTrue(eEnough.earned(AchievementId.AMBASSADOR))
+        assertEquals(5, eEnough.badge(AchievementId.AMBASSADOR).current)
+    }
+
+    @Test fun sameCardSharedTwiceCountsOnceForAmbassador() {
+        val shareEvents = listOf(
+            ShareEvent("a1", 1000L),
+            ShareEvent("a1", 2000L),
+        )
+        val s = ActivitySnapshotBuilder.build(emptyList(), emptySet(), emptyList(), c, shareEvents)
+        val e = eval(s)
+        assertTrue(e.earned(AchievementId.FIRST_SHARE))
+        assertEquals(2, s.shares)
+        assertEquals(1, s.distinctShares)
+        assertEquals(1, e.badge(AchievementId.AMBASSADOR).current)
+        assertFalse(e.earned(AchievementId.AMBASSADOR))
+    }
+
+    @Test fun sameCardSharedFiveTimesKeepsAmbassadorLockedWithProgressOneOfFive() {
+        val ids = idsOf("a", 1..5)
+        val shareEvents = (1..5).map { ShareEvent(ids[0], 1000L * it) }
+        val s = ActivitySnapshotBuilder.build(emptyList(), emptySet(), emptyList(), c, shareEvents)
+        val e = eval(s)
+        assertTrue(e.earned(AchievementId.FIRST_SHARE))
+        assertEquals(5, s.shares)
+        assertEquals(1, s.distinctShares)
+        val ambassadorBadge = e.badge(AchievementId.AMBASSADOR)
+        assertEquals(1, ambassadorBadge.current)
+        assertFalse(ambassadorBadge.isUnlocked)
+        assertFalse(e.earned(AchievementId.AMBASSADOR))
+    }
+
+    @Test fun fiveDifferentCardsSharedUnlocksAmbassador() {
+        val ids = idsOf("a", 1..5)
+        val shareEvents = ids.map { ShareEvent(it, 1000L) }
+        val s = ActivitySnapshotBuilder.build(emptyList(), emptySet(), emptyList(), c, shareEvents)
+        val e = eval(s)
+        assertTrue(e.earned(AchievementId.FIRST_SHARE))
+        assertEquals(5, s.shares)
+        assertEquals(5, s.distinctShares)
+        val ambassadorBadge = e.badge(AchievementId.AMBASSADOR)
+        assertEquals(5, ambassadorBadge.current)
+        assertTrue(e.earned(AchievementId.AMBASSADOR))
     }
 }

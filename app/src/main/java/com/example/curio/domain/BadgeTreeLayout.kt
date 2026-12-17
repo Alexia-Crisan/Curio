@@ -1,5 +1,7 @@
 package com.example.curio.domain
 
+import com.example.curio.feature.achievements.AchievementVisuals
+
 data class TreePoint(val x: Float, val y: Float)
 
 data class TreeLimb(
@@ -43,16 +45,16 @@ data class BadgeTreeLayout(
     companion object {
         const val WIDTH = 100f
         const val HEIGHT = 120f
-        const val MAX_LEVEL = 7
+        const val MAX_LEVEL = 9
         const val SLOT_RADIUS = 8.5f
 
         fun levelOf(progress: List<AchievementProgress>): Int =
-            progress.count { it.def.mvp && it.isUnlocked }.coerceAtMost(MAX_LEVEL)
+            progress.count { AchievementVisuals.of(it.def.id) != null && it.isUnlocked }.coerceAtMost(MAX_LEVEL)
 
         fun unlockOrder(progress: List<AchievementProgress>): List<AchievementId> {
             val position = AchievementConfig.defs.withIndex().associate { it.value.id to it.index }
             return progress
-                .filter { it.def.mvp && it.isUnlocked }
+                .filter { AchievementVisuals.of(it.def.id) != null && it.isUnlocked }
                 .sortedWith(compareBy<AchievementProgress>({ it.unlockedAt }, { position[it.def.id] ?: Int.MAX_VALUE }))
                 .map { it.def.id }
                 .distinct()
@@ -96,6 +98,7 @@ data class BadgeTreeLayout(
         private val TIPS = listOf(
             TreePoint(50f, 54f), TreePoint(34f, 72f), TreePoint(66f, 72f), TreePoint(24f, 54f),
             TreePoint(76f, 54f), TreePoint(38f, 36f), TreePoint(62f, 36f),
+            TreePoint(16f, 74f), TreePoint(84f, 74f),
         )
 
         private val FOLIAGE: List<TreeFoliage> = buildList {
@@ -103,7 +106,8 @@ data class BadgeTreeLayout(
             add(TreeFoliage(TreePoint(56f, 98f), 5f, FoliageShade.MID, 0, 1))
             add(TreeFoliage(TreePoint(50f, 93f), 6f, FoliageShade.LIGHT, 0, 1))
             TIPS.forEachIndexed { j, tip ->
-                add(TreeFoliage(TreePoint(tip.x + 2f, tip.y + 3f), 17f, FoliageShade.DEEP, j + 1))
+                val deepX = if (j == 8) tip.x - 2f else tip.x + 2f
+                add(TreeFoliage(TreePoint(deepX, tip.y + 3f), 17f, FoliageShade.DEEP, j + 1))
                 add(TreeFoliage(tip, 16f, FoliageShade.MID, j + 1))
                 add(TreeFoliage(TreePoint(tip.x - 6f, tip.y - 7f), 5f, FoliageShade.LIGHT, j + 1))
             }

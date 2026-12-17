@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -35,6 +36,7 @@ import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.VolumeOff
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -223,28 +225,56 @@ private fun CardScaffold(
                     .padding(top = 8.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                if (onOpenDetail != null) {
-                    val detailText = stringResource(R.string.feed_open_detail)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (onOpenDetail != null) {
+                        val detailText = stringResource(R.string.feed_open_detail)
+                        Row(
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(50))
+                                .background(Color.White.copy(alpha = 0.16f))
+                                .clickable(onClickLabel = detailText, onClick = onOpenDetail)
+                                .padding(horizontal = 14.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Info,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Text(
+                                text = detailText,
+                                color = Color.White,
+                                style = MaterialTheme.typography.labelLarge,
+                            )
+                        }
+                    }
+                    val shareText = stringResource(R.string.share_action)
+                    val context = LocalContext.current
                     Row(
                         modifier = Modifier
                             .heightIn(min = 48.dp)
+                            .widthIn(min = 48.dp)
                             .clip(RoundedCornerShape(50))
                             .background(Color.White.copy(alpha = 0.16f))
-                            .clickable(onClickLabel = detailText, onClick = onOpenDetail)
+                            .clickable(onClickLabel = shareText) {
+                                com.example.curio.data.user.ShareHelper.shareDiscovery(context, d.id, d.title, d.body, d.source.url)
+                            }
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        horizontalArrangement = Arrangement.Center,
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.Info,
-                            contentDescription = null,
+                            imageVector = Icons.Filled.Share,
+                            contentDescription = shareText,
                             tint = Color.White,
                             modifier = Modifier.size(16.dp),
-                        )
-                        Text(
-                            text = detailText,
-                            color = Color.White,
-                            style = MaterialTheme.typography.labelLarge,
                         )
                     }
                 }

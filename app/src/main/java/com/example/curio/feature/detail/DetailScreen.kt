@@ -31,6 +31,8 @@ import com.example.curio.R
 import com.example.curio.di.AppContainer
 import com.example.curio.ui.theme.Spacing
 
+import androidx.compose.material.icons.filled.Share
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailScreen(
@@ -71,6 +73,16 @@ fun DetailScreen(
                     }
                 },
                 actions = {
+                    val shareText = stringResource(R.string.share_action)
+                    val context = androidx.compose.ui.platform.LocalContext.current
+                    IconButton(onClick = {
+                        com.example.curio.data.user.ShareHelper.shareDiscovery(context, d.id, d.title, d.body, d.source.url)
+                    }) {
+                        Icon(
+                            Icons.Default.Share,
+                            contentDescription = shareText,
+                        )
+                    }
                     IconButton(onClick = vm::toggleSave) {
                         Icon(
                             Icons.Default.Favorite,
