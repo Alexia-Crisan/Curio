@@ -19,6 +19,8 @@ import com.example.curio.domain.ViewTouch
 import java.time.Clock
 import java.time.LocalDate
 
+import com.example.curio.domain.ShareEvent
+
 class UserActivityRepository(
     private val db: CurioDatabase,
     private val content: ContentIndex,
@@ -28,16 +30,30 @@ class UserActivityRepository(
     private val savedDao = db.savedDao()
     private val choices = db.dayChoiceDao()
     private val unlocks = db.achievementDao()
+    private val shares = db.shareEventDao()
 
-    private fun build(v: List<ViewEventEntity>, s: List<String>, c: List<DayChoiceEntity>): ActivitySnapshot =
-        ActivitySnapshotBuilder.build(v.map { it.toDomain() }, s.toSet(), c.map { it.toDomain() }, content)
+    private fun build(
+        v: List<ViewEventEntity>,
+        s: List<String>,
+        c: List<DayChoiceEntity>,
+        sh: List<ShareEventEntity>,
+    ): ActivitySnapshot =
+        ActivitySnapshotBuilder.build(
+            v.map { it.toDomain() },
+            s.toSet(),
+            c.map { it.toDomain() },
+            content,
+            sh.map { ShareEvent(it.discoveryId, it.sharedAt) },
+        )
 
     override fun observeSnapshot(): Flow<ActivitySnapshot> =
-        combine(views.observeAll(), savedDao.observeIds(), choices.observeAll()) { v, s, c -> build(v, s, c) }
+        combine(views.observeAll(), savedDao.observeIds(), choices.observeAll(), shares.observeAll()) { v, s, c, sh ->
+            build(v, s, c, sh)
+        }
             .distinctUntilChanged()
             .flowOn(Dispatchers.Default)
 
-    suspend fun currentSnapshot(): ActivitySnapshot = build(views.getAll(), savedDao.getIds(), choices.getAll())
+    suspend fun currentSnapshot(): ActivitySnapshot = build(views.getAll(), savedDao.getIds(), choices.getAll(), shares.getAll())
 
     fun observeSavedIds(): Flow<Set<String>> = savedDao.observeIds().map { it.toSet() }
 
@@ -71,6 +87,7 @@ class UserActivityRepository(
         choices.deleteAll()
         savedDao.deleteAll()
         unlocks.deleteAll()
+        shares.deleteAll()
     }
 
     fun observeRecentViews(limit: Int = 50): Flow<List<ViewEvent>> = views.observeRecent(limit).map { rows -> rows.map { it.toDomain() } }

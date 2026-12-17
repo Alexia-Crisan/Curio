@@ -38,6 +38,7 @@ class ArchitectureRulesTest {
         "TreeModels.kt", "TreeBuilder.kt", "TreeExplainer.kt", "TreeSelection.kt", "TreeGrowth.kt",
         "TreeVisitStore.kt", "TouchQueue.kt", "DwellTracker.kt", "FeedAssembler.kt", "Settings.kt", "AccentContrast.kt",
         "SourcesBuilder.kt", "FreshFirst.kt", "FeedDateResolver.kt", "BadgeTreeLayout.kt",
+        "ShareEvent.kt", "ShareTextBuilder.kt",
     )
 
     private val clockInjectedDataFiles = listOf(
@@ -99,7 +100,7 @@ class ArchitectureRulesTest {
     @Test fun theDatabaseStaysAtVersionOneWithExportedSchema() {
         val database = sources.first { it.readText().contains("RoomDatabase()") && it.readText().contains("@Database") }
         val text = database.readText()
-        assertTrue("version must stay 3", Regex("""version\s*=\s*3\b""").containsMatchIn(text))
+        assertTrue("version must stay 4", Regex("""version\s*=\s*4\b""").containsMatchIn(text))
         assertTrue("exportSchema must stay true", Regex("""exportSchema\s*=\s*true""").containsMatchIn(text))
     }
 }

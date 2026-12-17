@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 4,
-    "identityHash": "75b80a275562dafd3639540e44552d79",
+    "identityHash": "21ee7531dc8dfe873a5666f42b065adb",
     "entities": [
       {
         "tableName": "view_event",
@@ -69,7 +69,7 @@
       },
       {
         "tableName": "day_choice",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`date` TEXT NOT NULL, `themeId` TEXT NOT NULL, `topicId` TEXT NOT NULL, `mode` TEXT NOT NULL, `reasonStr` TEXT, PRIMARY KEY(`date`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`date` TEXT NOT NULL, `themeId` TEXT NOT NULL, `topicId` TEXT NOT NULL, `mode` TEXT NOT NULL, `reason` TEXT, PRIMARY KEY(`date`))",
         "fields": [
           {
             "fieldPath": "date",
@@ -96,8 +96,8 @@
             "notNull": true
           },
           {
-            "fieldPath": "reasonStr",
-            "columnName": "reasonStr",
+            "fieldPath": "reason",
+            "columnName": "reason",
             "affinity": "TEXT"
           }
         ],
@@ -207,11 +207,41 @@
             "date"
           ]
         }
+      },
+      {
+        "tableName": "share_event",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `discoveryId` TEXT NOT NULL, `sharedAt` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "discoveryId",
+            "columnName": "discoveryId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sharedAt",
+            "columnName": "sharedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '75b80a275562dafd3639540e44552d79')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '21ee7531dc8dfe873a5666f42b065adb')"
     ]
   }
 }

@@ -35,7 +35,7 @@ class SchemaTablesTest {
                 }
             }
         }
-        val expected = setOf("view_event", "day_choice", "saved_discovery", "achievement_unlock")
+        val expected = setOf("view_event", "day_choice", "saved_discovery", "achievement_unlock", "quiz_answer", "share_event")
         assertEquals(expected, tables)
     }
 }

@@ -10,6 +10,8 @@ data class ActivitySnapshot(
     val bonusCompletedIds: Set<String>,
     val completedDays: Set<LocalDate>,
     val firstCompletedAt: Map<String, Long>,
+    val shares: Int = 0,
+    val distinctShares: Int = 0,
 )
 
 object ActivitySnapshotBuilder {
@@ -20,6 +22,7 @@ object ActivitySnapshotBuilder {
         savedIds: Set<String>,
         choices: List<DayChoice>,
         c: ContentIndex,
+        shareEvents: List<ShareEvent> = emptyList(),
     ): ActivitySnapshot {
         val known = events.filter { c.contains(it.discoveryId) }
         val completedRows = known.filter { it.completed }
@@ -37,6 +40,7 @@ object ActivitySnapshotBuilder {
             .filter { (it.source == ViewSource.BONUS || it.source == ViewSource.REVIEW) && it.date.toEpochDay() == firstCompletedDay[it.discoveryId] }
             .map { it.discoveryId }.toSet()
 
+        val validShares = shareEvents.filter { c.contains(it.discoveryId) }
         return ActivitySnapshot(
             completedIds = completedByCard.keys,
             completedFeedDays = completedRows.filter { it.source == ViewSource.FEED }.map { it.date }.toSet(),
@@ -47,6 +51,8 @@ object ActivitySnapshotBuilder {
                 .filter { ProgressCalculator.dayProgress(it, known, c.membership).isComplete }
                 .map { it.date }.toSet(),
             firstCompletedAt = completedByCard.mapValues { (_, rows) -> rows.minOf { it.firstViewedAt } },
+            shares = validShares.size,
+            distinctShares = validShares.map { it.discoveryId }.toSet().size,
         )
     }
 }

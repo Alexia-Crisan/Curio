@@ -14,8 +14,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         SavedDiscoveryEntity::class,
         AchievementUnlockEntity::class,
         QuizAnswerEntity::class,
+        ShareEventEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 abstract class CurioDatabase : RoomDatabase() {
@@ -24,6 +25,7 @@ abstract class CurioDatabase : RoomDatabase() {
     abstract fun savedDao(): SavedDao
     abstract fun achievementDao(): AchievementDao
     abstract fun quizAnswerDao(): QuizAnswerDao
+    abstract fun shareEventDao(): ShareEventDao
 
     companion object {
         val MIGRATION_1_2: Migration = object : Migration(1, 2) {
@@ -39,9 +41,15 @@ abstract class CurioDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_3_4: Migration = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `share_event` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `discoveryId` TEXT NOT NULL, `sharedAt` INTEGER NOT NULL)")
+            }
+        }
+
         fun create(context: Context): CurioDatabase =
             Room.databaseBuilder(context.applicationContext, CurioDatabase::class.java, "curio.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                 .fallbackToDestructiveMigrationOnDowngrade(dropAllTables = true)
                 .build()
     }

@@ -3,11 +3,19 @@ package com.example.curio.domain
 enum class AchievementId {
     FIRST_DISCOVERY, FULL_DAY, CURIOUS_MIND, TOPIC_EXPLORER, KNOWLEDGE_COLLECTOR,
     DEEP_LEARNER, HIDDEN_DISCOVERIES, CONSISTENT_CURIOSITY, THEME_EXPLORER,
+    FIRST_SHARE, AMBASSADOR,
 }
 
 enum class AchievementKind { BINARY, INCREMENTAL }
+enum class AchievementCategory { LEARNING, SOCIAL }
 
-data class AchievementDef(val id: AchievementId, val target: Int, val kind: AchievementKind, val mvp: Boolean)
+data class AchievementDef(
+    val id: AchievementId,
+    val target: Int,
+    val kind: AchievementKind,
+    val mvp: Boolean,
+    val category: AchievementCategory = AchievementCategory.LEARNING,
+)
 
 data class AchievementProgress(val def: AchievementDef, val current: Int, val unlockedAt: Long?) {
     val isUnlocked: Boolean get() = unlockedAt != null
@@ -28,19 +36,24 @@ object AchievementConfig {
     const val CONSISTENT_CURIOSITY_TARGET = 5
     const val THEME_EXPLORER_TARGET = 2
     const val THEME_EXPLORED_AT = 3
+    const val AMBASSADOR_TARGET = 5
 
     private val I = AchievementKind.INCREMENTAL
     private val B = AchievementKind.BINARY
+    private val L = AchievementCategory.LEARNING
+    private val S = AchievementCategory.SOCIAL
 
     val defs: List<AchievementDef> = listOf(
-        AchievementDef(AchievementId.FIRST_DISCOVERY, 1, B, mvp = true),
-        AchievementDef(AchievementId.FULL_DAY, 1, B, mvp = true),
-        AchievementDef(AchievementId.CURIOUS_MIND, CURIOUS_MIND_TARGET, I, mvp = true),
-        AchievementDef(AchievementId.TOPIC_EXPLORER, TOPIC_EXPLORER_TARGET, I, mvp = true),
-        AchievementDef(AchievementId.KNOWLEDGE_COLLECTOR, KNOWLEDGE_COLLECTOR_TARGET, I, mvp = true),
-        AchievementDef(AchievementId.DEEP_LEARNER, DEEP_LEARNER_TARGET, I, mvp = true),
-        AchievementDef(AchievementId.HIDDEN_DISCOVERIES, HIDDEN_DISCOVERIES_TARGET, I, mvp = true),
-        AchievementDef(AchievementId.CONSISTENT_CURIOSITY, CONSISTENT_CURIOSITY_TARGET, I, mvp = false),
-        AchievementDef(AchievementId.THEME_EXPLORER, THEME_EXPLORER_TARGET, I, mvp = false),
+        AchievementDef(AchievementId.FIRST_DISCOVERY, 1, B, mvp = true, category = L),
+        AchievementDef(AchievementId.FULL_DAY, 1, B, mvp = true, category = L),
+        AchievementDef(AchievementId.CURIOUS_MIND, CURIOUS_MIND_TARGET, I, mvp = true, category = L),
+        AchievementDef(AchievementId.TOPIC_EXPLORER, TOPIC_EXPLORER_TARGET, I, mvp = true, category = L),
+        AchievementDef(AchievementId.KNOWLEDGE_COLLECTOR, KNOWLEDGE_COLLECTOR_TARGET, I, mvp = true, category = L),
+        AchievementDef(AchievementId.DEEP_LEARNER, DEEP_LEARNER_TARGET, I, mvp = true, category = L),
+        AchievementDef(AchievementId.HIDDEN_DISCOVERIES, HIDDEN_DISCOVERIES_TARGET, I, mvp = true, category = L),
+        AchievementDef(AchievementId.CONSISTENT_CURIOSITY, CONSISTENT_CURIOSITY_TARGET, I, mvp = false, category = L),
+        AchievementDef(AchievementId.THEME_EXPLORER, THEME_EXPLORER_TARGET, I, mvp = false, category = L),
+        AchievementDef(AchievementId.FIRST_SHARE, 1, B, mvp = true, category = S),
+        AchievementDef(AchievementId.AMBASSADOR, AMBASSADOR_TARGET, I, mvp = true, category = S),
     )
 }

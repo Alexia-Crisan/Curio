@@ -32,5 +32,7 @@ object AchievementEvaluator {
             AchievementId.HIDDEN_DISCOVERIES -> s.bonusCompletedIds.size
             AchievementId.CONSISTENT_CURIOSITY -> s.completedFeedDays.size
             AchievementId.THEME_EXPLORER -> byTheme.values.count { it >= AchievementConfig.THEME_EXPLORED_AT }
+            AchievementId.FIRST_SHARE -> s.shares
+            AchievementId.AMBASSADOR -> s.distinctShares
         }
 }

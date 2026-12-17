@@ -73,6 +73,7 @@ class AppContainer(context: Context) {
     val database: CurioDatabase = CurioDatabase.create(context)
     val contentIndex: ContentIndex = ContentBootstrap.index(context)
 
+    val shareRepository: com.example.curio.data.user.ShareRepository = com.example.curio.data.user.RealShareRepository(database)
     val dayPlans: DayPlanRepository = DayPlanRepository(database, contentIndex, javaClock)
     val signalsRepository: SignalsRepository = SignalsRepository(database)
     val progress: ProgressRepository = ProgressRepository(database, contentIndex.membership)
