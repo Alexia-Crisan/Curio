@@ -78,6 +78,11 @@
 | AC-M9  | Media source attribution listed in SourcesScreen and SourcesBuilder | `SourcesBuilderTest.kt`, `SourcesScreen.kt` | Open Settings -> Sources and licenses | `SourcesBuilder`, `mediaSource` |
 | AC-M10 | Media asset size limits enforced (image <= 300 KB, video <= 4 MB, total media <= 40 MB) | `ContentAssetsTest.kt` | Check space media file sizes on disk | `ContentAssetsTest`, `space.json` |
 | AC-P1  | No user can read another user's profile or e-mail | `firestore.rules.test.ts` | Step 2.8.1 | `firestore.rules`, `register` |
+| AC-F8  | Posts off the theme (or off the thread, for replies) are rejected; borderline ones go to a moderator | `decide.test.ts`, `moderate.test.ts`, `prompt.test.ts` | Step 1 checks 1, 3, 4, 5 | `decide.ts`, `prompt.ts`, `themes.ts` |
+| AC-F9  | Posts with an e-mail, phone or CNP go to review and are never sent to the LLM | `checks.test.ts`, `moderate.test.ts` | Step 1 check 2 | `checks.ts`, `moderate.ts` |
+| AC-F10 | Approved threads and replies are counted per user by the server only | `stats.test.ts`, rules tests "social counters" | Step 1 checks 7–8 | `stats.ts`, `threadStats`, `replyStats` |
+| AC-F11 | A moderator can approve and reject from the queue | rules test "a moderator decision may not add other fields" | Step 1 check 6 | `FirestoreForumRepository.setStatus` |
+| AC-U9  | Opening the app goes straight to the feed (onboarding only on a fresh install), with the right theme from the first frame | `StartupViewModelTest` | 5 cold starts; dark theme; fresh install | `StartupViewModel`, `installSplashScreen` |
 | AC-P2  | A profile accepts only its own name (1–40) and themes; role and stats cannot be self-edited | `firestore.rules.test.ts` | – | `firestore.rules` |
 | AC-P3  | Only accounts with a verified e-mail can post | `firestore.rules.test.ts`, `FirestoreForumRepository` | Steps 2.8.2–3 | `verified()`, `FirestoreForumRepository` |
 | AC-P4  | Deleting an account removes the profile and private posts and anonymises public ones | `accountCleanup.test.ts` | Step 2.8.5 | `onUserDeleted` |
