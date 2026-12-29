@@ -4,7 +4,7 @@
     {
       "path": "theme.name",
       "ro": "Spațiu",
-      "en": "Space-bar"
+      "en": "Space"
     },
     {
       "path": "theme.tagline",
@@ -19,12 +19,12 @@
     {
       "path": "subcategory:moon.name",
       "ro": "Luna",
-      "en": "Month"
+      "en": "The Moon"
     },
     {
       "path": "subcategory:sun.name",
       "ro": "Soarele",
-      "en": "Sun."
+      "en": "The Sun"
     },
     {
       "path": "subcategory:jupiter.name",
@@ -44,7 +44,7 @@
     {
       "path": "subcategory:comets.name",
       "ro": "Comete",
-      "en": "comets"
+      "en": "Comets"
     },
     {
       "path": "discovery:space.mars.fact.01.title",
@@ -249,7 +249,7 @@
     {
       "path": "discovery:space.moon.quiz.01.quiz.options.2",
       "ro": "Peste 1 oră",
-      "en": "In 1 hour"
+      "en": "Over 1 hour"
     },
     {
       "path": "discovery:space.moon.quiz.01.quiz.options.3",
