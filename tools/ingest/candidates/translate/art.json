@@ -1,0 +1,645 @@
+{
+  "theme": "art",
+  "entries": [
+    {
+      "path": "theme.name",
+      "ro": "Artă",
+      "en": "Art"
+    },
+    {
+      "path": "theme.tagline",
+      "ro": "Privește mai atent.",
+      "en": "Look more closely."
+    },
+    {
+      "path": "subcategory:artic-20199.name",
+      "ro": "Studiu pentru Bărbați la Asnières",
+      "en": "Study for Men at Asnières"
+    },
+    {
+      "path": "subcategory:artic-27992.name",
+      "ro": "O duminică pe insula La Grande Jatte",
+      "en": "A Sunday on the island of La Grande Jatte"
+    },
+    {
+      "path": "subcategory:artic-28560.name",
+      "ro": "Dormitorul",
+      "en": "The bedroom"
+    },
+    {
+      "path": "subcategory:met-435809.name",
+      "ro": "Secerișul",
+      "en": "harvest"
+    },
+    {
+      "path": "subcategory:met-436535.name",
+      "ro": "Lan de grâu cu chiparoși",
+      "en": "Wheat field with cypress trees"
+    },
+    {
+      "path": "subcategory:met-437879.name",
+      "ro": "Studiu de tânără femeie",
+      "en": "Study of a young woman"
+    },
+    {
+      "path": "subcategory:met-459194.name",
+      "ro": "Cina cea de Taină",
+      "en": "The Last Supper"
+    },
+    {
+      "path": "discovery:art.artic-20199.image.01.title",
+      "ro": "„Final Study for \"Bathers at Asnières\"”, de Georges Seurat",
+      "en": "„Final Study for \"Bathers at Asnières\"”, by Georges Seurat"
+    },
+    {
+      "path": "discovery:art.artic-20199.image.01.body",
+      "ro": "Datare: 1883, după fișa muzeului.",
+      "en": "Date: 1883, according to the museum record."
+    },
+    {
+      "path": "discovery:art.artic-20199.image.01.mediaAlt",
+      "ro": "Pictură mică în ulei pe lemn care înfățișează personaje relaxându-se pe malul râului Sena.",
+      "en": "Small oil painting on wood depicting characters relaxing on the banks of the Seine River."
+    },
+    {
+      "path": "discovery:art.artic-20199.fact.01.title",
+      "ro": "Tehnica lucrării „Final Study for \"Bathers at Asnières\"”: ulei pe panou de lemn.",
+      "en": "Technique of the work „Final Study for \"Bathers at Asnières\"”: oil on wood panel."
+    },
+    {
+      "path": "discovery:art.artic-20199.fact.01.body",
+      "ro": "Așa descrie muzeul materialele din care e făcută.",
+      "en": "This is how the museum describes the materials it's made of."
+    },
+    {
+      "path": "discovery:art.artic-20199.quiz.01.title",
+      "ro": "Cine a creat „Final Study for \"Bathers at Asnières\"”?",
+      "en": "Who created „Final Study for \"Bathers at Asnières\"”?"
+    },
+    {
+      "path": "discovery:art.artic-20199.quiz.01.quiz.question",
+      "ro": "Cine a creat „Final Study for \"Bathers at Asnières\"”?",
+      "en": "Who created „Final Study for \"Bathers at Asnières\"”?"
+    },
+    {
+      "path": "discovery:art.artic-20199.quiz.01.quiz.explanation",
+      "ro": "Fișa din colecția Art Institute of Chicago o atribuie lui Georges Seurat.",
+      "en": "The card in the Art Institute of Chicago collection attributes it to Georges Seurat."
+    },
+    {
+      "path": "discovery:art.artic-20199.quiz.01.quiz.options.0",
+      "ro": "Pieter de Hooch",
+      "en": "Pieter de Hooch"
+    },
+    {
+      "path": "discovery:art.artic-20199.quiz.01.quiz.options.1",
+      "ro": "Georges Seurat",
+      "en": "Georges Seurat"
+    },
+    {
+      "path": "discovery:art.artic-20199.quiz.01.quiz.options.2",
+      "ro": "Johannes Vermeer",
+      "en": "Johannes Vermeer"
+    },
+    {
+      "path": "discovery:art.artic-20199.quiz.01.quiz.options.3",
+      "ro": "Gustave Le Gray",
+      "en": "Gustave Le Gray"
+    },
+    {
+      "path": "discovery:art.artic-20199.fact.02.title",
+      "ro": "„Final Study for \"Bathers at Asnières\"” măsoară 15,8 × 25,1 cm.",
+      "en": "„Final Study for \"Bathers at Asnières\"” measures 15.8 × 25.1 cm."
+    },
+    {
+      "path": "discovery:art.artic-20199.fact.02.body",
+      "ro": "Dimensiunile sunt cele din fișa muzeului.",
+      "en": "The dimensions are those in the museum's file."
+    },
+    {
+      "path": "discovery:art.artic-20199.fact.03.title",
+      "ro": "„Final Study for \"Bathers at Asnières\"” provine din Franța.",
+      "en": "„Final Study for \"Bathers at Asnières\"” comes from France."
+    },
+    {
+      "path": "discovery:art.artic-20199.fact.03.body",
+      "ro": "Locul de origine, după fișa muzeului.",
+      "en": "Place of origin, according to the museum record."
+    },
+    {
+      "path": "discovery:art.artic-20199.know.01.title",
+      "ro": "Privește mai atent: „Final Study for \"Bathers at Asnières\"”",
+      "en": "Take a closer look: „Final Study for \"Bathers at Asnières\"”"
+    },
+    {
+      "path": "discovery:art.artic-20199.know.01.body",
+      "ro": "Această lucrare este un studiu pregătitor esențial realizat de Georges Seurat în 1883 pentru celebra sa pictură monumentală „Băieți îmbăindu-se la Asnières”. Pe acest panou mic de lemn, artistul a experimentat tușe rapide și culori luminoase, surprinzând atmosfera caldă a unei zile de vară pe malul Senei. Seurat a studiat cu atenție lumina și reflexiile apei înainte de a trece la compoziția finală de mari dimensiuni. Lucrarea reflectă măiestria sa timpurie în tehnica divizionistă, punând bazele revoluției picturale neoimpresioniste care avea să schimbe cursul istoriei artei moderne.",
+      "en": "This work is an essential preparatory study made by Georges Seurat in 1883 for his famous monumental painting „Băieți îmbăindu-se la Asnières”. On this small wooden panel, the artist experimented with rapid brushstrokes and bright colors, capturing the warm atmosphere of a summer day on the banks of the Seine. Seurat carefully studied the light and reflections in the water before moving on to the final large-scale composition. The work reflects his early mastery of the Divisionist technique, laying the foundations for the Neo-Impressionist pictorial revolution that would change the course of modern art history."
+    },
+    {
+      "path": "discovery:art.artic-27992.image.01.title",
+      "ro": "„A Sunday on La Grande Jatte — 1884”",
+      "en": "„A Sunday on La Grande Jatte — 1884”"
+    },
+    {
+      "path": "discovery:art.artic-27992.image.01.body",
+      "ro": "Din colecția Art Institute of Chicago.",
+      "en": "From the collection of the Art Institute of Chicago."
+    },
+    {
+      "path": "discovery:art.artic-27992.image.01.mediaAlt",
+      "ro": "Pictură monumentală cu numeroși parizieni relaxându-se pe malul râului Sena.",
+      "en": "Monumental painting with numerous Parisians relaxing on the banks of the Seine River."
+    },
+    {
+      "path": "discovery:art.artic-27992.fact.01.title",
+      "ro": "Tehnica lucrării „A Sunday on La Grande Jatte — 1884”: ulei pe pânză.",
+      "en": "Technique of the work „A Sunday on La Grande Jatte — 1884”: oil on canvas."
+    },
+    {
+      "path": "discovery:art.artic-27992.fact.01.body",
+      "ro": "Așa descrie muzeul materialele din care e făcută.",
+      "en": "This is how the museum describes the materials it's made of."
+    },
+    {
+      "path": "discovery:art.artic-27992.quiz.01.title",
+      "ro": "Cine a creat „A Sunday on La Grande Jatte — 1884”?",
+      "en": "Who created „A Sunday on La Grande Jatte — 1884”?"
+    },
+    {
+      "path": "discovery:art.artic-27992.quiz.01.quiz.question",
+      "ro": "Cine a creat „A Sunday on La Grande Jatte — 1884”?",
+      "en": "Who created „A Sunday on La Grande Jatte — 1884”?"
+    },
+    {
+      "path": "discovery:art.artic-27992.quiz.01.quiz.explanation",
+      "ro": "Fișa din colecția Art Institute of Chicago o atribuie lui Georges Seurat.",
+      "en": "The card in the Art Institute of Chicago collection attributes it to Georges Seurat."
+    },
+    {
+      "path": "discovery:art.artic-27992.quiz.01.quiz.options.0",
+      "ro": "Katsushika Hokusai",
+      "en": "Katsushika Hokusai"
+    },
+    {
+      "path": "discovery:art.artic-27992.quiz.01.quiz.options.1",
+      "ro": "Georges Seurat",
+      "en": "Georges Seurat"
+    },
+    {
+      "path": "discovery:art.artic-27992.quiz.01.quiz.options.2",
+      "ro": "Rembrandt (Rembrandt van Rijn)",
+      "en": "Rembrandt (Rembrandt van Rijn)"
+    },
+    {
+      "path": "discovery:art.artic-27992.quiz.01.quiz.options.3",
+      "ro": "Pieter Bruegel cel Bătrân",
+      "en": "Pieter Bruegel the Elder"
+    },
+    {
+      "path": "discovery:art.artic-27992.fact.02.title",
+      "ro": "„A Sunday on La Grande Jatte — 1884” măsoară 207,5 × 308,1 cm.",
+      "en": "„A Sunday on La Grande Jatte — 1884” measures 207.5 × 308.1 cm."
+    },
+    {
+      "path": "discovery:art.artic-27992.fact.02.body",
+      "ro": "Dimensiunile sunt cele din fișa muzeului.",
+      "en": "The dimensions are those in the museum's file."
+    },
+    {
+      "path": "discovery:art.artic-27992.fact.03.title",
+      "ro": "„A Sunday on La Grande Jatte — 1884” provine din Franța.",
+      "en": "„A Sunday on La Grande Jatte — 1884” comes from France."
+    },
+    {
+      "path": "discovery:art.artic-27992.fact.03.body",
+      "ro": "Locul de origine, după fișa muzeului.",
+      "en": "Place of origin, according to the museum record."
+    },
+    {
+      "path": "discovery:art.artic-27992.know.01.title",
+      "ro": "Privește mai atent: „A Sunday on La Grande Jatte — 1884”",
+      "en": "Take a closer look: „A Sunday on La Grande Jatte — 1884”"
+    },
+    {
+      "path": "discovery:art.artic-27992.know.01.body",
+      "ro": "Această capodoperă monumentală creată de Georges Seurat între 1884 și 1886 este exemplul suprem al tehnicii pointiliste. În loc să amestece vopselele pe paletă, artistul a aplicat mii de puncte minuscule de culoare pură direct pe pânză, bazându-se pe ochiul privitorului pentru a le fuziona optic de la distanță. Pictura înfățișează parizieni din diverse clase sociale relaxându-se pe malul râului Sena pe insula La Grande Jatte. Seurat a lucrat timp de doi ani la această pânză uriașă, realizând numeroase studii preliminare. Tabloul a marcat o cotitură revoluționară în istoria artei moderne și a definit mișcarea neoimpresionistă.",
+      "en": "This monumental masterpiece created by Georges Seurat between 1884 and 1886 is the ultimate example of the pointillist technique. Instead of mixing paints on a palette, the artist applied thousands of tiny dots of pure color directly onto the canvas, relying on the viewer’s eye to optically merge them from a distance. The painting depicts Parisians from various social classes relaxing on the banks of the Seine River on the island of La Grande Jatte. Seurat worked on this huge canvas for two years, making numerous preliminary studies. The painting marked a revolutionary turning point in the history of modern art and defined the Neo-Impressionist movement."
+    },
+    {
+      "path": "discovery:art.artic-28560.image.01.title",
+      "ro": "„Dormitorul”, de Vincent van Gogh",
+      "en": "„Dormitorul”, by Vincent van Gogh"
+    },
+    {
+      "path": "discovery:art.artic-28560.image.01.body",
+      "ro": "Datare: 1889, după fișa muzeului.",
+      "en": "Date: 1889, according to the museum record."
+    },
+    {
+      "path": "discovery:art.artic-28560.image.01.mediaAlt",
+      "ro": "Pictură în ulei cu pereți albaștri, fereastră verde, pat din lemn și așternuturi roșii.",
+      "en": "Oil painting with blue walls, green window, wooden bed and red bedding."
+    },
+    {
+      "path": "discovery:art.artic-28560.fact.01.title",
+      "ro": "Tehnica lucrării „Dormitorul”: ulei pe pânză.",
+      "en": "Technique of the work „Dormitorul”: oil on canvas."
+    },
+    {
+      "path": "discovery:art.artic-28560.fact.01.body",
+      "ro": "Așa descrie muzeul materialele din care e făcută.",
+      "en": "This is how the museum describes the materials it's made of."
+    },
+    {
+      "path": "discovery:art.artic-28560.quiz.01.title",
+      "ro": "Cine a creat „Dormitorul”?",
+      "en": "Who created „Dormitorul”?"
+    },
+    {
+      "path": "discovery:art.artic-28560.quiz.01.quiz.question",
+      "ro": "Cine a creat „Dormitorul”?",
+      "en": "Who created „Dormitorul”?"
+    },
+    {
+      "path": "discovery:art.artic-28560.quiz.01.quiz.explanation",
+      "ro": "Fișa din colecția Art Institute of Chicago o atribuie lui Vincent van Gogh.",
+      "en": "The record in the Art Institute of Chicago collection attributes it to Vincent van Gogh."
+    },
+    {
+      "path": "discovery:art.artic-28560.quiz.01.quiz.options.0",
+      "ro": "Rembrandt (Rembrandt van Rijn)",
+      "en": "Rembrandt (Rembrandt van Rijn)"
+    },
+    {
+      "path": "discovery:art.artic-28560.quiz.01.quiz.options.1",
+      "ro": "Georges Seurat",
+      "en": "Georges Seurat"
+    },
+    {
+      "path": "discovery:art.artic-28560.quiz.01.quiz.options.2",
+      "ro": "Vincent van Gogh",
+      "en": "Vincent van Gogh"
+    },
+    {
+      "path": "discovery:art.artic-28560.quiz.01.quiz.options.3",
+      "ro": "Gustave Le Gray",
+      "en": "Gustave Le Gray"
+    },
+    {
+      "path": "discovery:art.artic-28560.fact.02.title",
+      "ro": "„Dormitorul” măsoară 73,6 × 92,3 cm.",
+      "en": "„Dormitorul” measures 73.6 × 92.3 cm."
+    },
+    {
+      "path": "discovery:art.artic-28560.fact.02.body",
+      "ro": "Dimensiunile sunt cele din fișa muzeului.",
+      "en": "The dimensions are those in the museum's file."
+    },
+    {
+      "path": "discovery:art.artic-28560.fact.03.title",
+      "ro": "„Dormitorul” se află astăzi în colecția Art Institute of Chicago.",
+      "en": "„Dormitorul” is today in the collection of the Art Institute of Chicago."
+    },
+    {
+      "path": "discovery:art.artic-28560.know.01.title",
+      "ro": "Privește mai atent: „Dormitorul”",
+      "en": "Take a closer look: „Dormitorul”"
+    },
+    {
+      "path": "discovery:art.artic-28560.know.01.body",
+      "ro": "Această celebra pânză pictată de Vincent van Gogh în 1889 înfățișează camera sa din „Casa Galbenă” din Arles, Franța. Van Gogh a scris în scrisorile sale că a dorit ca acest tablou să transmită un sentiment absolut de odihnă și liniște, folosind culori simple, majore și contrastante: pereții violeți-pal, patul din lemn galben și cuvertura roșie aprinsă. Deși perspectiva părea intenționat deformată pentru a crea o atmosferă de vis și intimitate, liniile oblice ale mobilierului au fost gândite cu precizie pentru a da stabilitate camerei. Această versiune aflată la Chicago este una dintre cele trei replici pe care artistul le-a creat după originalul său.",
+      "en": "This famous canvas painted by Vincent van Gogh in 1889 depicts his room in „Casa Galbenă” in Arles, France. Van Gogh wrote in his letters that he wanted the painting to convey a sense of absolute rest and tranquility, using simple, dominant, and contrasting colors: the pale purple walls, the yellow wooden bed, and the bright red bedspread. Although the perspective seems intentionally distorted to create an atmosphere of dreaminess and intimacy, the slanted lines of the furniture were carefully thought out to give the room stability. This version in Chicago is one of three replicas the artist created from his original."
+    },
+    {
+      "path": "discovery:art.met-435809.image.01.title",
+      "ro": "„Secerișul”, de Pieter Bruegel cel Bătrân",
+      "en": "„Secerișul”, by Pieter Bruegel the Elder"
+    },
+    {
+      "path": "discovery:art.met-435809.image.01.body",
+      "ro": "Datare: 1565, după fișa muzeului.",
+      "en": "Date: 1565, according to the museum record."
+    },
+    {
+      "path": "discovery:art.met-435809.image.01.mediaAlt",
+      "ro": "Pictură renascentistă înfățișând țărani secerând grâul și odihnindu-se la umbră într-o zi caldă de vară.",
+      "en": "Renaissance painting depicting peasants harvesting wheat and resting in the shade on a hot summer day."
+    },
+    {
+      "path": "discovery:art.met-435809.fact.01.title",
+      "ro": "Muzeul încadrează „Secerișul” la: pictură.",
+      "en": "The museum classifies „Secerișul” under: painting."
+    },
+    {
+      "path": "discovery:art.met-435809.quiz.01.title",
+      "ro": "Cine a creat „Secerișul”?",
+      "en": "Who created „Secerișul”?"
+    },
+    {
+      "path": "discovery:art.met-435809.quiz.01.quiz.question",
+      "ro": "Cine a creat „Secerișul”?",
+      "en": "Who created „Secerișul”?"
+    },
+    {
+      "path": "discovery:art.met-435809.quiz.01.quiz.explanation",
+      "ro": "Fișa din colecția Metropolitan Museum of Art o atribuie lui Pieter Bruegel cel Bătrân.",
+      "en": "The sheet in the Metropolitan Museum of Art collection attributes it to Pieter Bruegel the Elder."
+    },
+    {
+      "path": "discovery:art.met-435809.quiz.01.quiz.options.0",
+      "ro": "Pieter Bruegel cel Bătrân",
+      "en": "Pieter Bruegel the Elder"
+    },
+    {
+      "path": "discovery:art.met-435809.quiz.01.quiz.options.1",
+      "ro": "Paul Cézanne",
+      "en": "Paul Cézanne"
+    },
+    {
+      "path": "discovery:art.met-435809.quiz.01.quiz.options.2",
+      "ro": "Ancient Greek",
+      "en": "Ancient Greek"
+    },
+    {
+      "path": "discovery:art.met-435809.quiz.01.quiz.options.3",
+      "ro": "Johannes Vermeer",
+      "en": "Johannes Vermeer"
+    },
+    {
+      "path": "discovery:art.met-435809.fact.02.title",
+      "ro": "„Secerișul” măsoară 119 × 162 cm.",
+      "en": "„Secerișul” measures 119 × 162 cm."
+    },
+    {
+      "path": "discovery:art.met-435809.fact.02.body",
+      "ro": "Dimensiunile sunt cele din fișa muzeului.",
+      "en": "The dimensions are those in the museum's file."
+    },
+    {
+      "path": "discovery:art.met-435809.fact.03.title",
+      "ro": "„Secerișul” se află astăzi în colecția Metropolitan Museum of Art.",
+      "en": "„Secerișul” is today in the collection of the Metropolitan Museum of Art."
+    },
+    {
+      "path": "discovery:art.met-435809.know.01.title",
+      "ro": "Privește mai atent: „Secerișul”",
+      "en": "Take a closer look: „Secerișul”"
+    },
+    {
+      "path": "discovery:art.met-435809.know.01.body",
+      "ro": "Pictată de marele artist flandrez Pieter Bruegel cel Bătrân în 1565, această capodoperă face parte dintr-o serie de șase tablouri care descriu anotimpurile și muncile câmpului. Scena surprinde o zi toridă de vară în care secerătorii adună grâul copt: unii lucrează intens cu secerile printre spice, în timp ce alții mănâncă și se odihnesc la umbră într-o zi călduroasă. Bruegel îmbină măiestrit realismul cotidian al vieții rurale cu un peisaj panoramic uluitor ce se deschide spre mare. Detaliile vii și compoziția armonioasă reflectă respectul profund al artistului pentru legătura omului cu natura și ritmurile etern valabile ale agriculturii.",
+      "en": "Painted by the great Flemish artist Pieter Bruegel the Elder in 1565, this masterpiece is part of a series of six paintings depicting the seasons and the labors of the fields. The scene captures a hot summer day as reapers gather ripe wheat: some work intensively with their sickles among the ears of grain, while others eat and rest in the shade on a hot day. Bruegel masterfully combines the everyday realism of rural life with a breathtaking panoramic landscape that opens out to the sea. The vivid details and harmonious composition reflect the artist’s deep respect for man’s connection to nature and the eternal rhythms of agriculture."
+    },
+    {
+      "path": "discovery:art.met-436535.image.01.title",
+      "ro": "„Wheat Field with Cypresses”, de Vincent van Gogh",
+      "en": "„Wheat Field with Cypresses”, by Vincent van Gogh"
+    },
+    {
+      "path": "discovery:art.met-436535.image.01.body",
+      "ro": "Datare: 1889, după fișa muzeului.",
+      "en": "Date: 1889, according to the museum record."
+    },
+    {
+      "path": "discovery:art.met-436535.image.01.mediaAlt",
+      "ro": "Pictură în ulei înfățișând un lan de grâu auriu sub cerul agitat, cu chiparoși negri în dreapta.",
+      "en": "Oil painting depicting a golden wheat field under a stormy sky, with black cypress trees to the right."
+    },
+    {
+      "path": "discovery:art.met-436535.fact.01.title",
+      "ro": "Tehnica lucrării „Wheat Field with Cypresses”: ulei pe pânză.",
+      "en": "Technique of the work „Wheat Field with Cypresses”: oil on canvas."
+    },
+    {
+      "path": "discovery:art.met-436535.fact.01.body",
+      "ro": "Așa descrie muzeul materialele din care e făcută.",
+      "en": "This is how the museum describes the materials it's made of."
+    },
+    {
+      "path": "discovery:art.met-436535.quiz.01.title",
+      "ro": "Cine a creat „Wheat Field with Cypresses”?",
+      "en": "Who created „Wheat Field with Cypresses”?"
+    },
+    {
+      "path": "discovery:art.met-436535.quiz.01.quiz.question",
+      "ro": "Cine a creat „Wheat Field with Cypresses”?",
+      "en": "Who created „Wheat Field with Cypresses”?"
+    },
+    {
+      "path": "discovery:art.met-436535.quiz.01.quiz.explanation",
+      "ro": "Fișa din colecția Metropolitan Museum of Art o atribuie lui Vincent van Gogh.",
+      "en": "The sheet in the Metropolitan Museum of Art collection attributes it to Vincent van Gogh."
+    },
+    {
+      "path": "discovery:art.met-436535.quiz.01.quiz.options.0",
+      "ro": "Johannes Vermeer",
+      "en": "Johannes Vermeer"
+    },
+    {
+      "path": "discovery:art.met-436535.quiz.01.quiz.options.1",
+      "ro": "Pieter de Hooch",
+      "en": "Pieter de Hooch"
+    },
+    {
+      "path": "discovery:art.met-436535.quiz.01.quiz.options.2",
+      "ro": "Pieter Bruegel cel Bătrân",
+      "en": "Pieter Bruegel the Elder"
+    },
+    {
+      "path": "discovery:art.met-436535.quiz.01.quiz.options.3",
+      "ro": "Vincent van Gogh",
+      "en": "Vincent van Gogh"
+    },
+    {
+      "path": "discovery:art.met-436535.fact.02.title",
+      "ro": "„Wheat Field with Cypresses” măsoară 73,2 × 93,4 cm.",
+      "en": "„Wheat Field with Cypresses” measures 73.2 × 93.4 cm."
+    },
+    {
+      "path": "discovery:art.met-436535.fact.02.body",
+      "ro": "Dimensiunile sunt cele din fișa muzeului.",
+      "en": "The dimensions are those in the museum's file."
+    },
+    {
+      "path": "discovery:art.met-436535.fact.03.title",
+      "ro": "„Wheat Field with Cypresses” se află astăzi în colecția Metropolitan Museum of Art.",
+      "en": "„Wheat Field with Cypresses” is today in the collection of the Metropolitan Museum of Art."
+    },
+    {
+      "path": "discovery:art.met-436535.know.01.title",
+      "ro": "Privește mai atent: „Wheat Field with Cypresses”",
+      "en": "Take a closer look: „Wheat Field with Cypresses”"
+    },
+    {
+      "path": "discovery:art.met-436535.know.01.body",
+      "ro": "Pictată în vara anului 1889 în timp ce Vincent van Gogh se afla internat la azilul din Saint-Rémy, această pânză reflectă fascinația sa profundă pentru chiparoși, pe care îi numea „obeliscuri negre” pline de o frumusețe proporționată. Van Gogh considerase chiparoșii drept arbori dificil de capturat în pictură, dar a revenit asupra lor cu entuziasm. În această compoziție, lanul de grâu copt și unduitor creează un contrast vibrant cu formele întunecate și verticale ale copacilor și cerul plin de nori dinamici. Artistul considera această versiune ca fiind una dintre cele mai reușite picturi ale sale pe această temă.",
+      "en": "Painted in the summer of 1889 while Vincent van Gogh was confined to the asylum in Saint-Rémy, this canvas reflects his profound fascination with cypress trees, which he called „obeliscuri negre” full of proportionate beauty. Van Gogh had considered cypress trees difficult to capture in painting, but he returned to them with enthusiasm. In this composition, the ripe, undulating wheat field creates a vibrant contrast with the dark, vertical shapes of the trees and the sky filled with dynamic clouds. The artist considered this version to be one of his most successful paintings of the subject."
+    },
+    {
+      "path": "discovery:art.met-437879.image.01.title",
+      "ro": "„Study of a Young Woman”, de Johannes Vermeer",
+      "en": "„Study of a Young Woman”, by Johannes Vermeer"
+    },
+    {
+      "path": "discovery:art.met-437879.image.01.body",
+      "ro": "Datare: cca. 1665–67, după fișa muzeului.",
+      "en": "Date: ca. 1665–67, according to the museum record."
+    },
+    {
+      "path": "discovery:art.met-437879.image.01.mediaAlt",
+      "ro": "Portret al unei tinere femei cu privire luminoasă și eșarfă pe cap.",
+      "en": "Portrait of a young woman with a bright look and a scarf on her head."
+    },
+    {
+      "path": "discovery:art.met-437879.fact.01.title",
+      "ro": "Tehnica lucrării „Study of a Young Woman”: ulei pe pânză.",
+      "en": "Technique of the work „Study of a Young Woman”: oil on canvas."
+    },
+    {
+      "path": "discovery:art.met-437879.fact.01.body",
+      "ro": "Așa descrie muzeul materialele din care e făcută.",
+      "en": "This is how the museum describes the materials it's made of."
+    },
+    {
+      "path": "discovery:art.met-437879.quiz.01.title",
+      "ro": "Cine a creat „Study of a Young Woman”?",
+      "en": "Who created „Study of a Young Woman”?"
+    },
+    {
+      "path": "discovery:art.met-437879.quiz.01.quiz.question",
+      "ro": "Cine a creat „Study of a Young Woman”?",
+      "en": "Who created „Study of a Young Woman”?"
+    },
+    {
+      "path": "discovery:art.met-437879.quiz.01.quiz.explanation",
+      "ro": "Fișa din colecția Metropolitan Museum of Art o atribuie lui Johannes Vermeer.",
+      "en": "The sheet in the Metropolitan Museum of Art collection attributes it to Johannes Vermeer."
+    },
+    {
+      "path": "discovery:art.met-437879.quiz.01.quiz.options.0",
+      "ro": "Johannes Vermeer",
+      "en": "Johannes Vermeer"
+    },
+    {
+      "path": "discovery:art.met-437879.quiz.01.quiz.options.1",
+      "ro": "Pieter Bruegel cel Bătrân",
+      "en": "Pieter Bruegel the Elder"
+    },
+    {
+      "path": "discovery:art.met-437879.quiz.01.quiz.options.2",
+      "ro": "Vincent van Gogh",
+      "en": "Vincent van Gogh"
+    },
+    {
+      "path": "discovery:art.met-437879.quiz.01.quiz.options.3",
+      "ro": "Rembrandt (Rembrandt van Rijn)",
+      "en": "Rembrandt (Rembrandt van Rijn)"
+    },
+    {
+      "path": "discovery:art.met-437879.fact.02.title",
+      "ro": "„Study of a Young Woman” măsoară 44,5 × 40 cm.",
+      "en": "„Study of a Young Woman” measures 44.5 × 40 cm."
+    },
+    {
+      "path": "discovery:art.met-437879.fact.02.body",
+      "ro": "Dimensiunile sunt cele din fișa muzeului.",
+      "en": "The dimensions are those in the museum's file."
+    },
+    {
+      "path": "discovery:art.met-437879.fact.03.title",
+      "ro": "„Study of a Young Woman” se află astăzi în colecția Metropolitan Museum of Art.",
+      "en": "„Study of a Young Woman” is today in the collection of the Metropolitan Museum of Art."
+    },
+    {
+      "path": "discovery:art.met-437879.know.01.title",
+      "ro": "Privește mai atent: „Study of a Young Woman”",
+      "en": "Take a closer look: „Study of a Young Woman”"
+    },
+    {
+      "path": "discovery:art.met-437879.know.01.body",
+      "ro": "Această capodoperă delicată realizată de maestrul olandez Johannes Vermeer în jurul anilor 1665–1667 este adesea considerată o soră mai mică a celebrei „Fete cu cercel de perlă”. Vermeer folosește cu măiestrie lumina care cade din stânga pentru a ilumina fața expresivă a tinereții, contrastând-o cu fundalul neutru și întunecat. Privirea sa directă și ușor misterioasă atrage imediat privitorul. Pictura se remarcă prin tușele fluide, transparente și accentele sclipitoare de alb din zona buzelor și a ochilor, demonstrând geniul absolut al artistului în redarea texturilor și a luminozității naturale.",
+      "en": "This delicate masterpiece by Dutch master Johannes Vermeer, painted around 1665–67, is often considered a younger sibling to the famous „Fete cu cercel de perlă”. Vermeer masterfully uses the light falling from the left to illuminate the expressive face of the youth, contrasting it with the neutral, dark background. His direct, slightly mysterious gaze immediately draws the viewer in. The painting is notable for its fluid, transparent brushstrokes and sparkling white accents in the area of the lips and eyes, demonstrating the artist’s absolute genius in rendering textures and natural luminosity."
+    },
+    {
+      "path": "discovery:art.met-459194.image.01.title",
+      "ro": "„The Last Supper, after Leonardo da Vinci”, de Rembrandt (Rembrandt van Rijn)",
+      "en": "„The Last Supper, after Leonardo da Vinci”, by Rembrandt (Rembrandt van Rijn)"
+    },
+    {
+      "path": "discovery:art.met-459194.image.01.body",
+      "ro": "Datare: 1634–35, după fișa muzeului.",
+      "en": "Date: 1634–35, according to the museum record."
+    },
+    {
+      "path": "discovery:art.met-459194.image.01.mediaAlt",
+      "ro": "Desen pe hârtie care reprezintă scena Cinei celei de Taină, inspirat după Leonardo da Vinci.",
+      "en": "Drawing on paper representing the scene of the Last Supper, inspired by Leonardo da Vinci."
+    },
+    {
+      "path": "discovery:art.met-459194.fact.01.title",
+      "ro": "Muzeul încadrează „The Last Supper, after Leonardo da Vinci” la: desen.",
+      "en": "The museum classifies „The Last Supper, after Leonardo da Vinci” as: drawing."
+    },
+    {
+      "path": "discovery:art.met-459194.quiz.01.title",
+      "ro": "Cine a creat „The Last Supper, after Leonardo da Vinci”?",
+      "en": "Who created „The Last Supper, after Leonardo da Vinci”?"
+    },
+    {
+      "path": "discovery:art.met-459194.quiz.01.quiz.question",
+      "ro": "Cine a creat „The Last Supper, after Leonardo da Vinci”?",
+      "en": "Who created „The Last Supper, after Leonardo da Vinci”?"
+    },
+    {
+      "path": "discovery:art.met-459194.quiz.01.quiz.explanation",
+      "ro": "Fișa din colecția Metropolitan Museum of Art o atribuie lui Rembrandt (Rembrandt van Rijn).",
+      "en": "The record in the Metropolitan Museum of Art collection attributes it to Rembrandt (Rembrandt van Rijn)."
+    },
+    {
+      "path": "discovery:art.met-459194.quiz.01.quiz.options.0",
+      "ro": "Gustave Le Gray",
+      "en": "Gustave Le Gray"
+    },
+    {
+      "path": "discovery:art.met-459194.quiz.01.quiz.options.1",
+      "ro": "Rembrandt (Rembrandt van Rijn)",
+      "en": "Rembrandt (Rembrandt van Rijn)"
+    },
+    {
+      "path": "discovery:art.met-459194.quiz.01.quiz.options.2",
+      "ro": "Vincent van Gogh",
+      "en": "Vincent van Gogh"
+    },
+    {
+      "path": "discovery:art.met-459194.quiz.01.quiz.options.3",
+      "ro": "Ancient Greek",
+      "en": "Ancient Greek"
+    },
+    {
+      "path": "discovery:art.met-459194.fact.02.title",
+      "ro": "„The Last Supper, after Leonardo da Vinci” măsoară 36,2 × 47,5 cm.",
+      "en": "„The Last Supper, after Leonardo da Vinci” measures 36.2 × 47.5 cm."
+    },
+    {
+      "path": "discovery:art.met-459194.fact.02.body",
+      "ro": "Dimensiunile sunt cele din fișa muzeului.",
+      "en": "The dimensions are those in the museum's file."
+    },
+    {
+      "path": "discovery:art.met-459194.fact.03.title",
+      "ro": "„The Last Supper, after Leonardo da Vinci” se află astăzi în colecția Metropolitan Museum of Art.",
+      "en": "„The Last Supper, after Leonardo da Vinci” is today in the collection of the Metropolitan Museum of Art."
+    },
+    {
+      "path": "discovery:art.met-459194.know.01.title",
+      "ro": "Privește mai atent: „The Last Supper, after Leonardo da Vinci”",
+      "en": "Take a closer look: „The Last Supper, after Leonardo da Vinci”"
+    },
+    {
+      "path": "discovery:art.met-459194.know.01.body",
+      "ro": "Acest desen fascinant realizat de Rembrandt van Rijn în jurul anilor 1634–1635 este o reinterpretare în tuș și creion a celebrei fresce „Cina cea de Taină” a lui Leonardo da Vinci. Rembrandt nu a încercat să o copieze slav, ci a studiat-o cu admirație, adaptând compoziția prin prisma propriei sale viziuni dramatice asupra luminii și a psihologiei umane. Artistul olandez a folosit linii expresive și umbre puternice pentru a accentua tensiunea momentului în care Iisus anunță că unul dintre apostoli îl va trăda. Această operă demonstrează profundul respect pe care marii maeștri ai Barocului olandez îl aveau față de moștenirea Renașterii italiene.",
+      "en": "This fascinating drawing by Rembrandt van Rijn, circa 1634–1635, is a reinterpretation in ink and pencil of Leonardo da Vinci's famous fresco „Cina cea de Taină” . Rembrandt did not attempt to copy it slavishly, but rather studied it with admiration, adapting the composition through the prism of his own dramatic vision of light and human psychology. The Dutch artist used expressive lines and strong shadows to heighten the tension of the moment when Jesus announces that one of his apostles will betray him. This work demonstrates the deep respect that the great masters of the Dutch Baroque had for the heritage of the Italian Renaissance."
+    }
+  ]
+}
