@@ -10,7 +10,7 @@
 
 ## 2. Scene 1: Daily Feed & Personal Discovery (2 min)
 - **Feed & Reason Line:** Open the app; point out the daily feed with 6 cards and the personalized "why this" recommendation line.
-- **Tilt & Shake:** Tilt a knowledge card past 15° to reveal the hidden detail. Shake the device (or tap the debug shake button) to discover a bonus card.
+- **Tilt & Shake:** Tilt a knowledge card past 15° to reveal the hidden detail. Shake the device twice to discover a bonus card (on the emulator: Extended controls → Virtual sensors).
 - **Quiz & Library:** Answer a quiz card and tap the heart icon to save the card. Add a personal note in the Detail view and verify it appears in the Library tab.
 
 ## 3. Scene 2: Day Complete Celebration & Progress (1 min)
