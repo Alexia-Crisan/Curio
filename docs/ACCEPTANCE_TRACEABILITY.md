@@ -86,6 +86,8 @@
 | AC-P2  | A profile accepts only its own name (1–40) and themes; role and stats cannot be self-edited | `firestore.rules.test.ts` | – | `firestore.rules` |
 | AC-P3  | Only accounts with a verified e-mail can post | `firestore.rules.test.ts`, `FirestoreForumRepository` | Steps 2.8.2–3 | `verified()`, `FirestoreForumRepository` |
 | AC-P4  | Deleting an account removes the profile and private posts and anonymises public ones | `accountCleanup.test.ts` | Step 2.8.5 | `onUserDeleted` |
+| AC-L1  | Every card, topic and theme has an English version reviewed by a person; Romanian content and ids unchanged | `test_translate.py`, `ContentLanguageTest` | Review of candidates/translate/*.json; git diff shows only "en" blocks | `translate.py`, `space.json`, `art.json` |
+| AC-L2  | The translation key never reaches the repo or the app | `test_translate.py` (missing key) | Key restricted to Cloud Translation, kept only in the terminal | `translate.api_key` |
 
 ## Gaps
 - Art theme images and their Romanian alt text with TalkBack.

@@ -4,50 +4,75 @@
     "name": "Spațiu",
     "tagline": "Privește în sus.",
     "available": true,
-    "accentColor": "0xFF6366F1"
+    "accentColor": "0xFF6366F1",
+    "en": {
+      "name": "Space",
+      "tagline": "Look up."
+    }
   },
   "subcategories": [
     {
       "id": "mars",
       "name": "Marte",
       "guidedOrder": 1,
-      "accentColor": "0xFF6366F1"
+      "accentColor": "0xFF6366F1",
+      "en": {
+        "name": "Mars"
+      }
     },
     {
       "id": "moon",
       "name": "Luna",
       "guidedOrder": 1,
-      "accentColor": "0xFF6366F1"
+      "accentColor": "0xFF6366F1",
+      "en": {
+        "name": "The Moon"
+      }
     },
     {
       "id": "sun",
       "name": "Soarele",
       "guidedOrder": 1,
-      "accentColor": "0xFF6366F1"
+      "accentColor": "0xFF6366F1",
+      "en": {
+        "name": "The Sun"
+      }
     },
     {
       "id": "jupiter",
       "name": "Jupiter",
       "guidedOrder": 1,
-      "accentColor": "0xFF6366F1"
+      "accentColor": "0xFF6366F1",
+      "en": {
+        "name": "Jupiter"
+      }
     },
     {
       "id": "saturn",
       "name": "Saturn",
       "guidedOrder": 1,
-      "accentColor": "0xFF6366F1"
+      "accentColor": "0xFF6366F1",
+      "en": {
+        "name": "Saturn"
+      }
     },
     {
       "id": "venus",
       "name": "Venus",
       "guidedOrder": 1,
-      "accentColor": "0xFF6366F1"
+      "accentColor": "0xFF6366F1",
+      "en": {
+        "name": "Venus"
+      }
     },
     {
       "id": "comets",
       "name": "Comete",
       "guidedOrder": 1,
-      "accentColor": "0xFF6366F1"
+      "accentColor": "0xFF6366F1",
+      "en": {
+        "name": "Comets"
+      }
     }
   ],
   "discoveries": [
@@ -61,6 +86,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/mars/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "A day on Mars lasts just over 40 minutes longer than an Earth day.",
+        "body": "A Martian day, called a sol, lasts 24 hours, 39 minutes, and 35 seconds."
       }
     },
     {
@@ -73,6 +102,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/mars/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Fascinating details about Mars.",
+        "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru."
       }
     },
     {
@@ -92,6 +125,11 @@
         "name": "NASA Image and Video Library, Peisaj marțian capturat de roverul Opportunity",
         "url": "https://images-assets.nasa.gov/image/PIA07081/PIA07081~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Peisaj marțian capturat de roverul Opportunity",
+        "body": "Suprafața roșie a planetei Marte fotografiată de misiunea de explorare a NASA.",
+        "mediaAlt": "Fotografie panoramică pe suprafața roșie a planetei Marte cu roci și dune de nisip."
       }
     },
     {
@@ -111,6 +149,11 @@
         "name": "NASA Image and Video Library, Zborul elicopterului Ingenuity pe Marte",
         "url": "https://images-assets.nasa.gov/video/JPL-20210430-TECHs-0002-Ingenuity%204th%20Flight%20Recap/JPL-20210430-TECHs-0002-Ingenuity%204th%20Flight%20Recap~mobile.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Zborul elicopterului Ingenuity pe Marte",
+        "body": "Secvență video capturată în timpul misiunii istorice de explorare pe Marte.",
+        "mediaAlt": "Secvență video scurtă înfățișând zborul elicopterului Ingenuity pe Marte."
       }
     },
     {
@@ -133,6 +176,19 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/mars/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Mars quiz",
+        "quiz": {
+          "question": "What is the tallest volcano in the solar system, located on Mars?",
+          "explanation": "Olympus Mons is about 22 km high, nearly three times taller than Mount Everest.",
+          "options": [
+            "Olympus Mons",
+            "Mauna Kea",
+            "Elysium Mons",
+            "Ascraeus Mons"
+          ]
+        }
       }
     },
     {
@@ -145,6 +201,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/mars/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe scurt: Marte",
+        "body": "Essential information summarized for quick understanding of the phenomenon."
       }
     },
     {
@@ -158,6 +218,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/mars/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Mars is home to the largest canyon in the solar system.",
+        "body": "The Valles Marineris canyon system would span almost the entire width of the United States."
       }
     },
     {
@@ -171,6 +235,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/mars/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Mars has two small and irregular natural satellites.",
+        "body": "Phobos and Deimos look more like captured asteroids."
       }
     },
     {
@@ -184,6 +252,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/mars/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "The thin atmosphere of Mars is composed primarily of carbon dioxide.",
+        "body": "Massive dust storms frequently occur on the surface, covering the entire planet for weeks."
       }
     },
     {
@@ -196,6 +268,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/moon/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "The Moon is the fifth largest satellite in the solar system.",
+        "body": "Although it looks huge in the night sky, it has a diameter of about 3,474 kilometers."
       }
     },
     {
@@ -208,6 +284,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/moon/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Detalii fascinante despre Luna.",
+        "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru."
       }
     },
     {
@@ -227,6 +307,11 @@
         "name": "NASA Image and Video Library, Răsăritul Pământului văzut din orbita Lunii",
         "url": "https://images-assets.nasa.gov/image/art002e016299/art002e016299~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Răsăritul Pământului văzut din orbita Lunii",
+        "body": "Imagini spectaculoase capturate din spațiul cosmic în timpul misiunilor Artemis.",
+        "mediaAlt": "Celebrul răsărit al Pământului albastru deasupra orizontului pustiu al Lunii."
       }
     },
     {
@@ -246,6 +331,11 @@
         "name": "NASA Image and Video Library, Survol orbital deasupra craterelor lunare",
         "url": "https://images-assets.nasa.gov/video/GSFC_20140717_LROC_m11612_Lunar_Pit/GSFC_20140717_LROC_m11612_Lunar_Pit~mobile.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Survol orbital deasupra craterelor lunare",
+        "body": "Înregistrare orbitală a suprafeței lunare realizată de sonda LROC.",
+        "mediaAlt": "Clip video scurt înfățișând craterele și suprafața Lunii."
       }
     },
     {
@@ -268,6 +358,19 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/moon/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Moon quiz",
+        "quiz": {
+          "question": "How long does it take reflected light from the Moon to reach Earth?",
+          "explanation": "The average distance between Earth and Moon is about 384,400 km, light traversing it in about 1.3 seconds.",
+          "options": [
+            "Aproximativ 1,3 secunde",
+            "Exact 8 minute",
+            "Peste 1 oră",
+            "5 secunde"
+          ]
+        }
       }
     },
     {
@@ -280,6 +383,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/moon/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe scurt: Luna",
+        "body": "Essential information summarized for quick understanding of the phenomenon."
       }
     },
     {
@@ -293,6 +400,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/moon/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "There is no atmosphere on the Moon to retain heat.",
+        "body": "Temperatures oscillate extremely between day and night."
       }
     },
     {
@@ -306,6 +417,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/moon/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Lunar craters are preserved intact for billions of years.",
+        "body": "The lack of wind and water means erosion is almost nonexistent."
       }
     },
     {
@@ -319,6 +434,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/moon/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "The far side of the Moon was photographed for the first time in 1959.",
+        "body": "The Soviet probe Luna 3 transmitted the first images of the invisible hemisphere from Earth."
       }
     },
     {
@@ -331,6 +450,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/sun/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "The Sun contains over 99% of the total mass of the solar system.",
+        "body": "Our central star is a giant of hydrogen and helium in permanent fusion."
       }
     },
     {
@@ -343,6 +466,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/sun/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Detalii fascinante despre Soarele.",
+        "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru."
       }
     },
     {
@@ -362,6 +489,11 @@
         "name": "NASA Image and Video Library, Erupție solară capturată în ultraviolet",
         "url": "https://images-assets.nasa.gov/image/PIA26681/PIA26681~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Erupție solară capturată în ultraviolet",
+        "body": "Captură în ultraviolet realizată de observatorul spațial SDO al NASA.",
+        "mediaAlt": "Imagine spectaculoasă a Soarelui în raze ultraviolete cu erupții solare la margine."
       }
     },
     {
@@ -381,6 +513,11 @@
         "name": "NASA Image and Video Library, Dinamica erupțiilor solare în ultraviolet",
         "url": "https://images-assets.nasa.gov/video/GSFC_20140404_SDO_m11517_Flare/GSFC_20140404_SDO_m11517_Flare~mobile.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Dinamica erupțiilor solare în ultraviolet",
+        "body": "Animație time-lapse a activității solare înfățișând erupțiile de plasmă.",
+        "mediaAlt": "Videoclip uimitor înfățișând bulele de plasmă și erupțiile solare."
       }
     },
     {
@@ -403,6 +540,19 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/sun/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Sun quiz",
+        "quiz": {
+          "question": "What chemical element is the Sun mostly made of?",
+          "explanation": "The Sun is made of approximately 73% hydrogen and 25% helium.",
+          "options": [
+            "Oxigen și azot",
+            "Hidrogen și heliu",
+            "Carbon și fier",
+            "Siliciu și magneziu"
+          ]
+        }
       }
     },
     {
@@ -415,6 +565,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/sun/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe scurt: Soarele",
+        "body": "Essential information summarized for quick understanding of the phenomenon."
       }
     },
     {
@@ -428,6 +582,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/sun/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Sunlight reaches Earth in about eight minutes.",
+        "body": "Photons travel 150 million kilometers through cosmic vacuum."
       }
     },
     {
@@ -441,6 +599,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/sun/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "The Sun generates energy through nuclear fusion in its core.",
+        "body": "Billions of tons of hydrogen are converted into helium every second."
       }
     },
     {
@@ -454,6 +616,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/sun/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Surface temperature of the Sun reaches approximately 5,500 degrees Celsius.",
+        "body": "In the core however, temperatures climb over 15 million degrees Celsius."
       }
     },
     {
@@ -466,6 +632,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/jupiter/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Jupiter is the largest planet in the solar system.",
+        "body": "It has a mass more than twice that of all other planets combined."
       }
     },
     {
@@ -478,6 +648,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/jupiter/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Fascinating details about Jupiter.",
+        "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru."
       }
     },
     {
@@ -497,6 +671,11 @@
         "name": "NASA Image and Video Library, Furtunile uriașe din atmosfera lui Jupiter",
         "url": "https://images-assets.nasa.gov/image/PIA21771/PIA21771~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Furtunile uriașe din atmosfera lui Jupiter",
+        "body": "Imagini de înaltă rezoluție transmise de sonda spațială Juno.",
+        "mediaAlt": "Fotografie din spațiu a norilor învolburați și a Marii Pete Roșii de pe Jupiter."
       }
     },
     {
@@ -516,6 +695,11 @@
         "name": "NASA Image and Video Library, Misiunea spațială spre jupiter",
         "url": "https://images-assets.nasa.gov/video/Lucy_EP6_Into_the_Unknown/Lucy_EP6_Into_the_Unknown~mobile.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Misiunea spațială spre jupiter",
+        "body": "Secvențe de imagini asamblate prezentând explorarea sistemului jupiterian.",
+        "mediaAlt": "Secvență video înfățișând atmosfera planetei Jupiter și sateliții săi."
       }
     },
     {
@@ -538,6 +722,19 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/jupiter/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Jupiter quiz",
+        "quiz": {
+          "question": "What is the largest anticyclonic storm on Jupiter called, visible as a red spot?",
+          "explanation": "The Great Red Spot is a huge storm that has persisted on Jupiter for at least 300 years.",
+          "options": [
+            "Marea Pată Întunecată",
+            "Marea Pată Roșie",
+            "Ciclonul Jovis",
+            "Furtuna Echinocțială"
+          ]
+        }
       }
     },
     {
@@ -550,6 +747,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/jupiter/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe scurt: Jupiter",
+        "body": "Essential information summarized for quick understanding of the phenomenon."
       }
     },
     {
@@ -563,6 +764,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/jupiter/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Jupiter has the strongest magnetic field of all planets.",
+        "body": "Its magnetosphere extends millions of kilometers into deep space."
       }
     },
     {
@@ -576,6 +781,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/jupiter/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "The planet has over 90 known natural satellites.",
+        "body": "The four largest are Io, Europa, Ganymede, and Callisto, discovered by Galileo Galilei."
       }
     },
     {
@@ -589,6 +798,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/jupiter/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Jupiter has a faint planetary ring system.",
+        "body": "Composed mainly of fine dust, it is difficult to observe from Earth."
       }
     },
     {
@@ -601,6 +814,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/saturn/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Saturn's rings are made primarily of ice and rock.",
+        "body": "Particles vary from the size of a grain of sand to small mountains."
       }
     },
     {
@@ -613,6 +830,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/saturn/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Fascinating details about Saturn.",
+        "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru."
       }
     },
     {
@@ -632,6 +853,11 @@
         "name": "NASA Image and Video Library, Inelele maiestuoase ale lui Saturn",
         "url": "https://images-assets.nasa.gov/image/PIA22766/PIA22766~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Inelele maiestuoase ale lui Saturn",
+        "body": "Viziune uimitoare transmisă de misiunea internațională Cassini.",
+        "mediaAlt": "Vedere panoramică a planetei Saturn cu inelele sale strălucitoare de gheață."
       }
     },
     {
@@ -651,6 +877,11 @@
         "name": "NASA Image and Video Library, Survol al sondei Cassini lângă inelele lui Saturn",
         "url": "https://images-assets.nasa.gov/video/ksc_082404_newmoons/ksc_082404_newmoons~mobile.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Survol al sondei Cassini lângă inelele lui Saturn",
+        "body": "Secvență video capturată în timpul orbitării planetei Saturn.",
+        "mediaAlt": "Clip video cu inelele lui Saturn și umbra planetei."
       }
     },
     {
@@ -673,6 +904,19 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/saturn/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Saturn quiz",
+        "quiz": {
+          "question": "What are the spectacular rings of Saturn mainly made of?",
+          "explanation": "Saturn's rings are composed of over 99% pure ice particles, with traces of rock and dust.",
+          "options": [
+            "Gheață și particule de rocă",
+            "Gaze comprimate",
+            "Plasma solară",
+            "Cristale de cuarț pur"
+          ]
+        }
       }
     },
     {
@@ -685,6 +929,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/saturn/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe scurt: Saturn",
+        "body": "Essential information summarized for quick understanding of the phenomenon."
       }
     },
     {
@@ -698,6 +946,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/saturn/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Saturn has an average density lower than water.",
+        "body": "If you could find a bathtub big enough, Saturn would float in it."
       }
     },
     {
@@ -711,6 +963,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/saturn/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Titan, Saturn's largest moon, has a dense atmosphere.",
+        "body": "It is the only known celestial body outside Earth with liquid lakes and rivers on the surface."
       }
     },
     {
@@ -724,6 +980,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/saturn/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "At Saturn's north pole there is a hurricane with a unique geometric shape.",
+        "body": "It forms a huge and stable hexagonal vortex."
       }
     },
     {
@@ -736,6 +996,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/venus/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Venus is the hottest planet in the solar system.",
+        "body": "The extreme greenhouse effect raises surface temperature above 460 degrees Celsius."
       }
     },
     {
@@ -748,6 +1012,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/venus/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Fascinating details about Venus.",
+        "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru."
       }
     },
     {
@@ -767,6 +1035,11 @@
         "name": "NASA Image and Video Library, Harta radar globală a suprafeței lui Venus",
         "url": "https://images-assets.nasa.gov/image/PIA00207/PIA00207~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Harta radar globală a suprafeței lui Venus",
+        "body": "Hartă topografică a suprafeței lui Venus generată prin semnale radar.",
+        "mediaAlt": "Imagine radar a planetei Venus evidențiind structurile vulcanice."
       }
     },
     {
@@ -786,6 +1059,11 @@
         "name": "NASA Image and Video Library, Atmosfera fierbinte a planetei Venus",
         "url": "https://images-assets.nasa.gov/video/Why%20is%20Venus%20so%20Hot/Why%20is%20Venus%20so%20Hot~mobile.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Atmosfera fierbinte a planetei Venus",
+        "body": "Observații atmosferice înfățișând structura și suprafața fierbinte a lui Venus.",
+        "mediaAlt": "Animație video a planetei Venus și a atmosferei sale dense."
       }
     },
     {
@@ -808,6 +1086,19 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/venus/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Venus quiz",
+        "quiz": {
+          "question": "Why is Venus the hottest planet in the solar system, even though Mercury is closer to the Sun?",
+          "explanation": "Venus's thick carbon dioxide atmosphere traps heat via greenhouse effect, maintaining temperatures over 460°C.",
+          "options": [
+            "Din cauza vulcanilor activi permanenți",
+            "Din cauza unui efect de seră extrem de puternic",
+            "Deoarece are o orbită foarte eliptică",
+            "Din cauza fricțiunii magnetice"
+          ]
+        }
       }
     },
     {
@@ -820,6 +1111,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/venus/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe scurt: Venus",
+        "body": "Essential information summarized for quick understanding of the phenomenon."
       }
     },
     {
@@ -833,6 +1128,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/venus/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Venus rotates in the opposite direction to most planets.",
+        "body": "The Sun rises in the west and sets in the east on Venus."
       }
     },
     {
@@ -846,6 +1145,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/venus/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Atmospheric pressure on Venus's surface is overwhelming.",
+        "body": "It is about 90 times greater than Earth's, equivalent to one kilometer deep in the ocean."
       }
     },
     {
@@ -859,6 +1162,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/venus/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Venus is the brightest natural celestial object in the night sky after the Moon.",
+        "body": "For this reason it is often called the Morning Star or Lucifer."
       }
     },
     {
@@ -871,6 +1178,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/comets/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Comets are cosmic ice balls, dust, and rock.",
+        "body": "When approaching the Sun, ice melts and forms a spectacular tail."
       }
     },
     {
@@ -883,6 +1194,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/comets/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Fascinating details about Comets.",
+        "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru."
       }
     },
     {
@@ -902,6 +1217,11 @@
         "name": "NASA Image and Video Library, Cometa NEOWISE strălucind pe cerul nocturn",
         "url": "https://images-assets.nasa.gov/image/PIA18032/PIA18032~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Cometa NEOWISE strălucind pe cerul nocturn",
+        "body": "Fotografie astronomică a unei comete strălucitoare apropiate de Soare.",
+        "mediaAlt": "Fotografie a cometei NEOWISE cu coada sa dublă de praf și gaz pe cerul nopții."
       }
     },
     {
@@ -921,6 +1241,11 @@
         "name": "NASA Image and Video Library, Sosirea misiunii Deep Impact la cometă",
         "url": "https://images-assets.nasa.gov/video/ksc_112904_di_arrives/ksc_112904_di_arrives~orig.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Sosirea misiunii Deep Impact la cometă",
+        "body": "Înregistrări ale misiunii Deep Impact întâlnind nucleul cometei.",
+        "mediaAlt": "Secvență video înfățișând coada cometei împinsă de vântul solar."
       }
     },
     {
@@ -943,6 +1268,19 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/comets/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Comets quiz",
+        "quiz": {
+          "question": "What is the distant region in the solar system where many long-period comets originate called?",
+          "explanation": "The Oort Cloud is a hypothetical spherical shell of icy objects located at the extreme edge of the solar system.",
+          "options": [
+            "Centura de Asteroizi",
+            "Norul lui Oort",
+            "Sistemul Alpha Centauri",
+            "Bariera Kuiper-Gauss"
+          ]
+        }
       }
     },
     {
@@ -955,6 +1293,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/comets/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe scurt: Comete",
+        "body": "Essential information summarized for quick understanding of the phenomenon."
       }
     },
     {
@@ -968,6 +1310,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/comets/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "A comet's tail always points in the direction opposite to the Sun.",
+        "body": "Solar wind pushes cometary gas and dust away from the nucleus."
       }
     },
     {
@@ -981,6 +1327,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/comets/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Multe comete au orbite puternic eliptice care le duc adânc în spațiul interstelor.",
+        "body": "Some return to our solar system once every few thousand years."
       }
     },
     {
@@ -994,6 +1344,10 @@
         "name": "NASA Science",
         "url": "https://science.nasa.gov/comets/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "A comet's nucleus is often described as a 'dirty snowball'.",
+        "body": "It is made of ice mixed with organic compounds and dark rock."
       }
     }
   ]
