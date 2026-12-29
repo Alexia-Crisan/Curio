@@ -4,43 +4,68 @@
     "name": "Artă",
     "tagline": "Privește mai atent.",
     "available": true,
-    "accentColor": "0xFFB45309"
+    "accentColor": "0xFFB45309",
+    "en": {
+      "name": "Art",
+      "tagline": "Look more closely."
+    }
   },
   "subcategories": [
     {
       "id": "artic-20199",
       "name": "Studiu pentru Bărbați la Asnières",
-      "guidedOrder": 1
+      "guidedOrder": 1,
+      "en": {
+        "name": "Study for Men at Asnières"
+      }
     },
     {
       "id": "artic-27992",
       "name": "O duminică pe insula La Grande Jatte",
-      "guidedOrder": 2
+      "guidedOrder": 2,
+      "en": {
+        "name": "A Sunday on the island of La Grande Jatte"
+      }
     },
     {
       "id": "artic-28560",
       "name": "Dormitorul",
-      "guidedOrder": 3
+      "guidedOrder": 3,
+      "en": {
+        "name": "The bedroom"
+      }
     },
     {
       "id": "met-435809",
       "name": "Secerișul",
-      "guidedOrder": 4
+      "guidedOrder": 4,
+      "en": {
+        "name": "harvest"
+      }
     },
     {
       "id": "met-436535",
       "name": "Lan de grâu cu chiparoși",
-      "guidedOrder": 5
+      "guidedOrder": 5,
+      "en": {
+        "name": "Wheat field with cypress trees"
+      }
     },
     {
       "id": "met-437879",
       "name": "Studiu de tânără femeie",
-      "guidedOrder": 6
+      "guidedOrder": 6,
+      "en": {
+        "name": "Study of a young woman"
+      }
     },
     {
       "id": "met-459194",
       "name": "Cina cea de Taină",
-      "guidedOrder": 7
+      "guidedOrder": 7,
+      "en": {
+        "name": "The Last Supper"
+      }
     }
   ],
   "discoveries": [
@@ -57,6 +82,11 @@
         "url": "https://www.artic.edu/artworks/20199",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„Final Study for \"Bathers at Asnières\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "„Final Study for \"Bathers at Asnières\"”, by Georges Seurat",
+        "body": "Date: 1883, according to the museum record.",
+        "mediaAlt": "Small oil painting on wood depicting characters relaxing on the banks of the Seine River."
       }
     },
     {
@@ -70,6 +100,10 @@
         "url": "https://www.artic.edu/artworks/20199",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„Final Study for \"Bathers at Asnières\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "Technique of the work „Final Study for \"Bathers at Asnières\"”: oil on wood panel.",
+        "body": "This is how the museum describes the materials it's made of."
       }
     },
     {
@@ -93,6 +127,19 @@
         "url": "https://www.artic.edu/artworks/20199",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„Final Study for \"Bathers at Asnières\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "Who created „Final Study for \"Bathers at Asnières\"”?",
+        "quiz": {
+          "question": "Who created „Final Study for \"Bathers at Asnières\"”?",
+          "explanation": "The card in the Art Institute of Chicago collection attributes it to Georges Seurat.",
+          "options": [
+            "Pieter de Hooch",
+            "Georges Seurat",
+            "Johannes Vermeer",
+            "Gustave Le Gray"
+          ]
+        }
       }
     },
     {
@@ -106,6 +153,10 @@
         "url": "https://www.artic.edu/artworks/20199",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„Final Study for \"Bathers at Asnières\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "„Final Study for \"Bathers at Asnières\"” measures 15.8 × 25.1 cm.",
+        "body": "The dimensions are those in the museum's file."
       }
     },
     {
@@ -119,6 +170,10 @@
         "url": "https://www.artic.edu/artworks/20199",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„Final Study for \"Bathers at Asnières\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "„Final Study for \"Bathers at Asnières\"” comes from France.",
+        "body": "Place of origin, according to the museum record."
       }
     },
     {
@@ -132,6 +187,10 @@
         "url": "https://www.artic.edu/artworks/20199",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„Final Study for \"Bathers at Asnières\"”, Georges Seurat, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "Take a closer look: „Final Study for \"Bathers at Asnières\"”",
+        "body": "This work is an essential preparatory study made by Georges Seurat in 1883 for his famous monumental painting „Băieți îmbăindu-se la Asnières”. On this small wooden panel, the artist experimented with rapid brushstrokes and bright colors, capturing the warm atmosphere of a summer day on the banks of the Seine. Seurat carefully studied the light and reflections in the water before moving on to the final large-scale composition. The work reflects his early mastery of the Divisionist technique, laying the foundations for the Neo-Impressionist pictorial revolution that would change the course of modern art history."
       }
     },
     {
@@ -147,6 +206,11 @@
         "url": "https://www.artic.edu/artworks/27992",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„A Sunday on La Grande Jatte — 1884”, Georges Seurat, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "„A Sunday on La Grande Jatte — 1884”",
+        "body": "From the collection of the Art Institute of Chicago.",
+        "mediaAlt": "Monumental painting with numerous Parisians relaxing on the banks of the Seine River."
       }
     },
     {
@@ -160,6 +224,10 @@
         "url": "https://www.artic.edu/artworks/27992",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„A Sunday on La Grande Jatte — 1884”, Georges Seurat, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "Technique of the work „A Sunday on La Grande Jatte — 1884”: oil on canvas.",
+        "body": "This is how the museum describes the materials it's made of."
       }
     },
     {
@@ -183,6 +251,19 @@
         "url": "https://www.artic.edu/artworks/27992",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„A Sunday on La Grande Jatte — 1884”, Georges Seurat, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "Who created „A Sunday on La Grande Jatte — 1884”?",
+        "quiz": {
+          "question": "Who created „A Sunday on La Grande Jatte — 1884”?",
+          "explanation": "The card in the Art Institute of Chicago collection attributes it to Georges Seurat.",
+          "options": [
+            "Katsushika Hokusai",
+            "Georges Seurat",
+            "Rembrandt (Rembrandt van Rijn)",
+            "Pieter Bruegel the Elder"
+          ]
+        }
       }
     },
     {
@@ -196,6 +277,10 @@
         "url": "https://www.artic.edu/artworks/27992",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„A Sunday on La Grande Jatte — 1884”, Georges Seurat, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "„A Sunday on La Grande Jatte — 1884” measures 207.5 × 308.1 cm.",
+        "body": "The dimensions are those in the museum's file."
       }
     },
     {
@@ -209,6 +294,10 @@
         "url": "https://www.artic.edu/artworks/27992",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„A Sunday on La Grande Jatte — 1884”, Georges Seurat, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "„A Sunday on La Grande Jatte — 1884” comes from France.",
+        "body": "Place of origin, according to the museum record."
       }
     },
     {
@@ -222,6 +311,10 @@
         "url": "https://www.artic.edu/artworks/27992",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„A Sunday on La Grande Jatte — 1884”, Georges Seurat, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "Take a closer look: „A Sunday on La Grande Jatte — 1884”",
+        "body": "This monumental masterpiece created by Georges Seurat between 1884 and 1886 is the ultimate example of the pointillist technique. Instead of mixing paints on a palette, the artist applied thousands of tiny dots of pure color directly onto the canvas, relying on the viewer’s eye to optically merge them from a distance. The painting depicts Parisians from various social classes relaxing on the banks of the Seine River on the island of La Grande Jatte. Seurat worked on this huge canvas for two years, making numerous preliminary studies. The painting marked a revolutionary turning point in the history of modern art and defined the Neo-Impressionist movement."
       }
     },
     {
@@ -237,6 +330,11 @@
         "url": "https://www.artic.edu/artworks/28560",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„Dormitorul”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "„Dormitorul”, by Vincent van Gogh",
+        "body": "Date: 1889, according to the museum record.",
+        "mediaAlt": "Oil painting with blue walls, green window, wooden bed and red bedding."
       }
     },
     {
@@ -250,6 +348,10 @@
         "url": "https://www.artic.edu/artworks/28560",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„Dormitorul”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "Technique of the work „Dormitorul”: oil on canvas.",
+        "body": "This is how the museum describes the materials it's made of."
       }
     },
     {
@@ -273,6 +375,19 @@
         "url": "https://www.artic.edu/artworks/28560",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„Dormitorul”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "Who created „Dormitorul”?",
+        "quiz": {
+          "question": "Who created „Dormitorul”?",
+          "explanation": "The record in the Art Institute of Chicago collection attributes it to Vincent van Gogh.",
+          "options": [
+            "Rembrandt (Rembrandt van Rijn)",
+            "Georges Seurat",
+            "Vincent van Gogh",
+            "Gustave Le Gray"
+          ]
+        }
       }
     },
     {
@@ -286,6 +401,10 @@
         "url": "https://www.artic.edu/artworks/28560",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„Dormitorul”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "„Dormitorul” measures 73.6 × 92.3 cm.",
+        "body": "The dimensions are those in the museum's file."
       }
     },
     {
@@ -298,6 +417,9 @@
         "url": "https://www.artic.edu/artworks/28560",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„Dormitorul”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "„Dormitorul” is today in the collection of the Art Institute of Chicago."
       }
     },
     {
@@ -311,6 +433,10 @@
         "url": "https://www.artic.edu/artworks/28560",
         "license": "CC0 1.0 (Art Institute of Chicago data); public-domain artwork",
         "attribution": "„Dormitorul”, Vincent van Gogh, Art Institute of Chicago"
+      },
+      "en": {
+        "title": "Take a closer look: „Dormitorul”",
+        "body": "This famous canvas painted by Vincent van Gogh in 1889 depicts his room in „Casa Galbenă” in Arles, France. Van Gogh wrote in his letters that he wanted the painting to convey a sense of absolute rest and tranquility, using simple, dominant, and contrasting colors: the pale purple walls, the yellow wooden bed, and the bright red bedspread. Although the perspective seems intentionally distorted to create an atmosphere of dreaminess and intimacy, the slanted lines of the furniture were carefully thought out to give the room stability. This version in Chicago is one of three replicas the artist created from his original."
       }
     },
     {
@@ -326,6 +452,11 @@
         "url": "https://www.metmuseum.org/art/collection/search/435809",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Secerișul”, Pieter Bruegel cel Bătrân, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "„Secerișul”, by Pieter Bruegel the Elder",
+        "body": "Date: 1565, according to the museum record.",
+        "mediaAlt": "Renaissance painting depicting peasants harvesting wheat and resting in the shade on a hot summer day."
       }
     },
     {
@@ -338,6 +469,9 @@
         "url": "https://www.metmuseum.org/art/collection/search/435809",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Secerișul”, Pieter Bruegel cel Bătrân, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "The museum classifies „Secerișul” under: painting."
       }
     },
     {
@@ -361,6 +495,19 @@
         "url": "https://www.metmuseum.org/art/collection/search/435809",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Secerișul”, Pieter Bruegel cel Bătrân, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "Who created „Secerișul”?",
+        "quiz": {
+          "question": "Who created „Secerișul”?",
+          "explanation": "The sheet in the Metropolitan Museum of Art collection attributes it to Pieter Bruegel the Elder.",
+          "options": [
+            "Pieter Bruegel the Elder",
+            "Paul Cézanne",
+            "Ancient Greek",
+            "Johannes Vermeer"
+          ]
+        }
       }
     },
     {
@@ -374,6 +521,10 @@
         "url": "https://www.metmuseum.org/art/collection/search/435809",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Secerișul”, Pieter Bruegel cel Bătrân, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "„Secerișul” measures 119 × 162 cm.",
+        "body": "The dimensions are those in the museum's file."
       }
     },
     {
@@ -386,6 +537,9 @@
         "url": "https://www.metmuseum.org/art/collection/search/435809",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Secerișul”, Pieter Bruegel cel Bătrân, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "„Secerișul” is today in the collection of the Metropolitan Museum of Art."
       }
     },
     {
@@ -399,6 +553,10 @@
         "url": "https://www.metmuseum.org/art/collection/search/435809",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Secerișul”, Pieter Bruegel cel Bătrân, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "Take a closer look: „Secerișul”",
+        "body": "Painted by the great Flemish artist Pieter Bruegel the Elder in 1565, this masterpiece is part of a series of six paintings depicting the seasons and the labors of the fields. The scene captures a hot summer day as reapers gather ripe wheat: some work intensively with their sickles among the ears of grain, while others eat and rest in the shade on a hot day. Bruegel masterfully combines the everyday realism of rural life with a breathtaking panoramic landscape that opens out to the sea. The vivid details and harmonious composition reflect the artist’s deep respect for man’s connection to nature and the eternal rhythms of agriculture."
       }
     },
     {
@@ -414,6 +572,11 @@
         "url": "https://www.metmuseum.org/art/collection/search/436535",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Wheat Field with Cypresses”, Vincent van Gogh, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "„Wheat Field with Cypresses”, by Vincent van Gogh",
+        "body": "Date: 1889, according to the museum record.",
+        "mediaAlt": "Oil painting depicting a golden wheat field under a stormy sky, with black cypress trees to the right."
       }
     },
     {
@@ -427,6 +590,10 @@
         "url": "https://www.metmuseum.org/art/collection/search/436535",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Wheat Field with Cypresses”, Vincent van Gogh, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "Technique of the work „Wheat Field with Cypresses”: oil on canvas.",
+        "body": "This is how the museum describes the materials it's made of."
       }
     },
     {
@@ -450,6 +617,19 @@
         "url": "https://www.metmuseum.org/art/collection/search/436535",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Wheat Field with Cypresses”, Vincent van Gogh, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "Who created „Wheat Field with Cypresses”?",
+        "quiz": {
+          "question": "Who created „Wheat Field with Cypresses”?",
+          "explanation": "The sheet in the Metropolitan Museum of Art collection attributes it to Vincent van Gogh.",
+          "options": [
+            "Johannes Vermeer",
+            "Pieter de Hooch",
+            "Pieter Bruegel the Elder",
+            "Vincent van Gogh"
+          ]
+        }
       }
     },
     {
@@ -463,6 +643,10 @@
         "url": "https://www.metmuseum.org/art/collection/search/436535",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Wheat Field with Cypresses”, Vincent van Gogh, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "„Wheat Field with Cypresses” measures 73.2 × 93.4 cm.",
+        "body": "The dimensions are those in the museum's file."
       }
     },
     {
@@ -475,6 +659,9 @@
         "url": "https://www.metmuseum.org/art/collection/search/436535",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Wheat Field with Cypresses”, Vincent van Gogh, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "„Wheat Field with Cypresses” is today in the collection of the Metropolitan Museum of Art."
       }
     },
     {
@@ -488,6 +675,10 @@
         "url": "https://www.metmuseum.org/art/collection/search/436535",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Wheat Field with Cypresses”, Vincent van Gogh, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "Take a closer look: „Wheat Field with Cypresses”",
+        "body": "Painted in the summer of 1889 while Vincent van Gogh was confined to the asylum in Saint-Rémy, this canvas reflects his profound fascination with cypress trees, which he called „obeliscuri negre” full of proportionate beauty. Van Gogh had considered cypress trees difficult to capture in painting, but he returned to them with enthusiasm. In this composition, the ripe, undulating wheat field creates a vibrant contrast with the dark, vertical shapes of the trees and the sky filled with dynamic clouds. The artist considered this version to be one of his most successful paintings of the subject."
       }
     },
     {
@@ -503,6 +694,11 @@
         "url": "https://www.metmuseum.org/art/collection/search/437879",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Study of a Young Woman”, Johannes Vermeer, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "„Study of a Young Woman”, by Johannes Vermeer",
+        "body": "Date: ca. 1665–67, according to the museum record.",
+        "mediaAlt": "Portrait of a young woman with a bright look and a scarf on her head."
       }
     },
     {
@@ -516,6 +712,10 @@
         "url": "https://www.metmuseum.org/art/collection/search/437879",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Study of a Young Woman”, Johannes Vermeer, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "Technique of the work „Study of a Young Woman”: oil on canvas.",
+        "body": "This is how the museum describes the materials it's made of."
       }
     },
     {
@@ -539,6 +739,19 @@
         "url": "https://www.metmuseum.org/art/collection/search/437879",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Study of a Young Woman”, Johannes Vermeer, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "Who created „Study of a Young Woman”?",
+        "quiz": {
+          "question": "Who created „Study of a Young Woman”?",
+          "explanation": "The sheet in the Metropolitan Museum of Art collection attributes it to Johannes Vermeer.",
+          "options": [
+            "Johannes Vermeer",
+            "Pieter Bruegel the Elder",
+            "Vincent van Gogh",
+            "Rembrandt (Rembrandt van Rijn)"
+          ]
+        }
       }
     },
     {
@@ -552,6 +765,10 @@
         "url": "https://www.metmuseum.org/art/collection/search/437879",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Study of a Young Woman”, Johannes Vermeer, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "„Study of a Young Woman” measures 44.5 × 40 cm.",
+        "body": "The dimensions are those in the museum's file."
       }
     },
     {
@@ -564,6 +781,9 @@
         "url": "https://www.metmuseum.org/art/collection/search/437879",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Study of a Young Woman”, Johannes Vermeer, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "„Study of a Young Woman” is today in the collection of the Metropolitan Museum of Art."
       }
     },
     {
@@ -577,6 +797,10 @@
         "url": "https://www.metmuseum.org/art/collection/search/437879",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„Study of a Young Woman”, Johannes Vermeer, Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "Take a closer look: „Study of a Young Woman”",
+        "body": "This delicate masterpiece by Dutch master Johannes Vermeer, painted around 1665–67, is often considered a younger sibling to the famous „Fete cu cercel de perlă”. Vermeer masterfully uses the light falling from the left to illuminate the expressive face of the youth, contrasting it with the neutral, dark background. His direct, slightly mysterious gaze immediately draws the viewer in. The painting is notable for its fluid, transparent brushstrokes and sparkling white accents in the area of the lips and eyes, demonstrating the artist’s absolute genius in rendering textures and natural luminosity."
       }
     },
     {
@@ -592,6 +816,11 @@
         "url": "https://www.metmuseum.org/art/collection/search/459194",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„The Last Supper, after Leonardo da Vinci”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "„The Last Supper, after Leonardo da Vinci”, by Rembrandt (Rembrandt van Rijn)",
+        "body": "Date: 1634–35, according to the museum record.",
+        "mediaAlt": "Drawing on paper representing the scene of the Last Supper, inspired by Leonardo da Vinci."
       }
     },
     {
@@ -604,6 +833,9 @@
         "url": "https://www.metmuseum.org/art/collection/search/459194",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„The Last Supper, after Leonardo da Vinci”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "The museum classifies „The Last Supper, after Leonardo da Vinci” as: drawing."
       }
     },
     {
@@ -627,6 +859,19 @@
         "url": "https://www.metmuseum.org/art/collection/search/459194",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„The Last Supper, after Leonardo da Vinci”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "Who created „The Last Supper, after Leonardo da Vinci”?",
+        "quiz": {
+          "question": "Who created „The Last Supper, after Leonardo da Vinci”?",
+          "explanation": "The record in the Metropolitan Museum of Art collection attributes it to Rembrandt (Rembrandt van Rijn).",
+          "options": [
+            "Gustave Le Gray",
+            "Rembrandt (Rembrandt van Rijn)",
+            "Vincent van Gogh",
+            "Ancient Greek"
+          ]
+        }
       }
     },
     {
@@ -640,6 +885,10 @@
         "url": "https://www.metmuseum.org/art/collection/search/459194",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„The Last Supper, after Leonardo da Vinci”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "„The Last Supper, after Leonardo da Vinci” measures 36.2 × 47.5 cm.",
+        "body": "The dimensions are those in the museum's file."
       }
     },
     {
@@ -652,6 +901,9 @@
         "url": "https://www.metmuseum.org/art/collection/search/459194",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„The Last Supper, after Leonardo da Vinci”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "„The Last Supper, after Leonardo da Vinci” is today in the collection of the Metropolitan Museum of Art."
       }
     },
     {
@@ -665,6 +917,10 @@
         "url": "https://www.metmuseum.org/art/collection/search/459194",
         "license": "CC0 1.0 (Met Open Access); public-domain work",
         "attribution": "„The Last Supper, after Leonardo da Vinci”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
+      },
+      "en": {
+        "title": "Take a closer look: „The Last Supper, after Leonardo da Vinci”",
+        "body": "This fascinating drawing by Rembrandt van Rijn, circa 1634–1635, is a reinterpretation in ink and pencil of Leonardo da Vinci's famous fresco „Cina cea de Taină” . Rembrandt did not attempt to copy it slavishly, but rather studied it with admiration, adapting the composition through the prism of his own dramatic vision of light and human psychology. The Dutch artist used expressive lines and strong shadows to heighten the tension of the moment when Jesus announces that one of his apostles will betray him. This work demonstrates the deep respect that the great masters of the Dutch Baroque had for the heritage of the Italian Renaissance."
       }
     }
   ]
