@@ -45,7 +45,7 @@ data class BadgeTreeLayout(
     companion object {
         const val WIDTH = 100f
         const val HEIGHT = 120f
-        const val MAX_LEVEL = 9
+        const val MAX_LEVEL = 12
         const val SLOT_RADIUS = 8.5f
 
         fun levelOf(progress: List<AchievementProgress>): Int =
@@ -69,7 +69,10 @@ data class BadgeTreeLayout(
                 level = order.size,
                 trunk = TRUNK,
                 foliage = FOLIAGE,
-                slots = TIPS.mapIndexed { index, tip -> TreeSlot(index, tip, SLOT_RADIUS, order.getOrNull(index)) },
+                slots = TIPS.mapIndexed { index, tip ->
+                    val r = if (index >= 9) 6.5f else SLOT_RADIUS
+                    TreeSlot(index, tip, r, order.getOrNull(index))
+                },
                 ground = GROUND,
             )
         }
@@ -99,6 +102,7 @@ data class BadgeTreeLayout(
             TreePoint(50f, 54f), TreePoint(34f, 72f), TreePoint(66f, 72f), TreePoint(24f, 54f),
             TreePoint(76f, 54f), TreePoint(38f, 36f), TreePoint(62f, 36f),
             TreePoint(16f, 74f), TreePoint(84f, 74f),
+            TreePoint(10f, 48f), TreePoint(90f, 48f), TreePoint(50f, 12f),
         )
 
         private val FOLIAGE: List<TreeFoliage> = buildList {
@@ -106,10 +110,14 @@ data class BadgeTreeLayout(
             add(TreeFoliage(TreePoint(56f, 98f), 5f, FoliageShade.MID, 0, 1))
             add(TreeFoliage(TreePoint(50f, 93f), 6f, FoliageShade.LIGHT, 0, 1))
             TIPS.forEachIndexed { j, tip ->
-                val deepX = if (j == 8) tip.x - 2f else tip.x + 2f
-                add(TreeFoliage(TreePoint(deepX, tip.y + 3f), 17f, FoliageShade.DEEP, j + 1))
-                add(TreeFoliage(tip, 16f, FoliageShade.MID, j + 1))
-                add(TreeFoliage(TreePoint(tip.x - 6f, tip.y - 7f), 5f, FoliageShade.LIGHT, j + 1))
+                val deepX = if (tip.x > 50f) tip.x - 2f else tip.x + 2f
+                val rMid = minOf(16f, tip.x, 100f - tip.x, tip.y, 120f - tip.y)
+                val rDeep = minOf(17f, deepX, 100f - deepX, tip.y + 3f, 120f - (tip.y + 3f))
+                val rLight = minOf(5f, tip.x - 6f, 100f - (tip.x - 6f), tip.y - 7f, 120f - (tip.y - 7f))
+
+                add(TreeFoliage(TreePoint(deepX, tip.y + 3f), rDeep, FoliageShade.DEEP, j + 1))
+                add(TreeFoliage(tip, rMid, FoliageShade.MID, j + 1))
+                add(TreeFoliage(TreePoint(tip.x - 6f, tip.y - 7f), rLight, FoliageShade.LIGHT, j + 1))
             }
             add(TreeFoliage(TreePoint(50f, 70f), 14f, FoliageShade.DEEP, 3))
             add(TreeFoliage(TreePoint(50f, 38f), 14f, FoliageShade.DEEP, 7))

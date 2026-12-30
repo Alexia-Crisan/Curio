@@ -143,7 +143,11 @@ private fun BadgeSheet(badge: AchievementUi, onGoToFeed: () -> Unit) {
                 trackColor = MaterialTheme.colorScheme.surfaceVariant,
             )
             Spacer(Modifier.height(Spacing.xs))
-            Text(stringResource(R.string.badge_progress, badge.current, badge.target), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (badge.isAccountNeeded) {
+                Text(stringResource(R.string.badge_account_needed), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else {
+                Text(stringResource(R.string.badge_progress, badge.current, badge.target), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             Spacer(Modifier.height(Spacing.lg))
             Button(onClick = onGoToFeed, shape = CircleShape) { Text(stringResource(R.string.badge_go_to_feed), style = MaterialTheme.typography.labelLarge) }
         }

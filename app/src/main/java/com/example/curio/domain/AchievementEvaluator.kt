@@ -34,5 +34,8 @@ object AchievementEvaluator {
             AchievementId.THEME_EXPLORER -> byTheme.values.count { it >= AchievementConfig.THEME_EXPLORED_AT }
             AchievementId.FIRST_SHARE -> s.shares
             AchievementId.AMBASSADOR -> s.distinctShares
+            AchievementId.FIRST_THREAD -> s.forum?.threadsApproved ?: 0
+            AchievementId.FIRST_REPLY -> s.forum?.repliesApproved ?: 0
+            AchievementId.CONVERSATIONALIST -> s.forum?.repliesApproved ?: 0
         }
 }

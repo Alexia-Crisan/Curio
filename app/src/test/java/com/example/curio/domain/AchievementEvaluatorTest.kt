@@ -26,8 +26,8 @@ class AchievementEvaluatorTest {
         ids.map { ev(it, date, source = source) }
 
     @Test fun allElevenBadgesExistWithUniqueIds() {
-        assertEquals(11, AchievementConfig.defs.size)
-        assertEquals(11, AchievementConfig.defs.map { it.id }.toSet().size)
+        assertEquals(14, AchievementConfig.defs.size)
+        assertEquals(14, AchievementConfig.defs.map { it.id }.toSet().size)
     }
 
     @Test fun sevenMvpLearningBadgesExist() {
@@ -306,5 +306,48 @@ class AchievementEvaluatorTest {
         val ambassadorBadge = e.badge(AchievementId.AMBASSADOR)
         assertEquals(5, ambassadorBadge.current)
         assertTrue(e.earned(AchievementId.AMBASSADOR))
+    }
+
+    @Test fun forumStatsNullLeavesForumBadgesLocked() {
+        val s = snap().copy(forum = null)
+        val e = eval(s)
+        assertFalse(e.earned(AchievementId.FIRST_THREAD))
+        assertFalse(e.earned(AchievementId.FIRST_REPLY))
+        assertFalse(e.earned(AchievementId.CONVERSATIONALIST))
+        assertEquals(0, e.badge(AchievementId.FIRST_THREAD).current)
+        assertEquals(0, e.badge(AchievementId.FIRST_REPLY).current)
+        assertEquals(0, e.badge(AchievementId.CONVERSATIONALIST).current)
+    }
+
+    @Test fun threadsApprovedOneEarnsFirstThread() {
+        val s = snap().copy(forum = ForumStats(threadsApproved = 1))
+        val e = eval(s)
+        assertTrue(e.earned(AchievementId.FIRST_THREAD))
+        assertEquals(1, e.badge(AchievementId.FIRST_THREAD).current)
+    }
+
+    @Test fun repliesApprovedNineDoesNotEarnConversationalistButTenDoes() {
+        val s9 = snap().copy(forum = ForumStats(repliesApproved = 9))
+        val e9 = eval(s9)
+        assertTrue(e9.earned(AchievementId.FIRST_REPLY))
+        assertFalse(e9.earned(AchievementId.CONVERSATIONALIST))
+        assertEquals(9, e9.badge(AchievementId.CONVERSATIONALIST).current)
+
+        val s10 = snap().copy(forum = ForumStats(repliesApproved = 10))
+        val e10 = eval(s10)
+        assertTrue(e10.earned(AchievementId.FIRST_REPLY))
+        assertTrue(e10.earned(AchievementId.CONVERSATIONALIST))
+        assertEquals(10, e10.badge(AchievementId.CONVERSATIONALIST).current)
+    }
+
+    @Test fun unlockedForumBadgeStaysUnlockedWhenForumStatsNull() {
+        val unlocked = mapOf(AchievementId.FIRST_THREAD to 123L)
+        val s = snap().copy(forum = null)
+        val e = eval(s, unlocked = unlocked)
+        val badge = e.badge(AchievementId.FIRST_THREAD)
+        assertTrue(badge.isUnlocked)
+        assertEquals(1, badge.current)
+        assertEquals(123L, badge.unlockedAt)
+        assertFalse(e.earned(AchievementId.FIRST_THREAD))
     }
 }

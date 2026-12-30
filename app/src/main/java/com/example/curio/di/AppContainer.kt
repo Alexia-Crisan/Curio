@@ -79,7 +79,13 @@ class AppContainer(context: Context) {
     val progress: ProgressRepository = ProgressRepository(database, contentIndex.membership)
     val bonus: BonusRepository = BonusRepository(database, contentIndex.discoveries, javaClock)
     val userActivity: UserActivityRepository = UserActivityRepository(database, contentIndex, javaClock)
-    val achievements: AchievementRepository = AchievementRepository(database, userActivity, contentIndex, javaClock)
+    val achievements: AchievementRepository = AchievementRepository(
+        database,
+        userActivity,
+        contentIndex,
+        javaClock,
+        forumStats = accounts.currentUser.map { it?.stats }.distinctUntilChanged(),
+    )
     val achievementSource: AchievementSource get() = achievements
     val achievementTracker: AchievementTracker = AchievementTracker(appScope, userActivity, achievements)
     val detailSaves: DetailSaves = UserActivityDetailSaves(userActivity)

@@ -46,6 +46,13 @@
     <string name="badge_first_share_desc">Share your first discovery.</string>
     <string name="badge_ambassador_title">Ambassador</string>
     <string name="badge_ambassador_desc">Share %1$d different discoveries.</string>
+    <string name="badge_first_thread_title">First thread</string>
+    <string name="badge_first_thread_desc">Publish a thread that gets approved.</string>
+    <string name="badge_first_reply_title">First reply</string>
+    <string name="badge_first_reply_desc">Publish a reply that gets approved.</string>
+    <string name="badge_conversationalist_title">Conversationalist</string>
+    <string name="badge_conversationalist_desc">Publish %1$d approved replies.</string>
+    <string name="badge_account_needed">Account needed</string>
 
     <string name="tree_title">Knowledge tree</string>
     <string name="tree_empty">Your tree will grow here once content is available.</string>

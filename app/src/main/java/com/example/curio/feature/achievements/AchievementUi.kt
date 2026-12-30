@@ -27,6 +27,9 @@ object AchievementVisuals {
         AchievementId.HIDDEN_DISCOVERIES to AchievementVisual(R.string.badge_hidden_discoveries_title, R.string.badge_hidden_discoveries_desc, R.drawable.ic_badge_hidden_discoveries, true),
         AchievementId.FIRST_SHARE to AchievementVisual(R.string.badge_first_share_title, R.string.badge_first_share_desc, R.drawable.ic_badge_first_share, false),
         AchievementId.AMBASSADOR to AchievementVisual(R.string.badge_ambassador_title, R.string.badge_ambassador_desc, R.drawable.ic_badge_ambassador, true),
+        AchievementId.FIRST_THREAD to AchievementVisual(R.string.badge_first_thread_title, R.string.badge_first_thread_desc, R.drawable.ic_badge_first_thread, false),
+        AchievementId.FIRST_REPLY to AchievementVisual(R.string.badge_first_reply_title, R.string.badge_first_reply_desc, R.drawable.ic_badge_first_reply, false),
+        AchievementId.CONVERSATIONALIST to AchievementVisual(R.string.badge_conversationalist_title, R.string.badge_conversationalist_desc, R.drawable.ic_badge_conversationalist, true),
     )
 
     fun of(id: AchievementId): AchievementVisual? = visuals[id]
@@ -44,6 +47,7 @@ data class AchievementUi(
     val isUnlocked: Boolean,
     val unlockedAt: Long?,
     val category: AchievementCategory = AchievementCategory.LEARNING,
+    val isAccountNeeded: Boolean = false,
 )
 
 @Composable
@@ -52,11 +56,18 @@ fun AchievementUi.description(): String =
 
 fun AchievementProgress.toUi(): AchievementUi? {
     val v = AchievementVisuals.of(def.id) ?: return null
+    val isSignedOut = try {
+        com.google.firebase.auth.FirebaseAuth.getInstance().currentUser == null
+    } catch (_: Exception) {
+        false
+    }
+    val isAccountNeeded = def.category == AchievementCategory.SOCIAL && !isUnlocked && isSignedOut
     return AchievementUi(
         id = def.id, titleRes = v.title, descriptionRes = v.description, iconRes = v.icon,
         descriptionUsesTarget = v.descriptionUsesTarget,
         current = current, target = def.target, fraction = fraction,
         isUnlocked = isUnlocked, unlockedAt = unlockedAt,
         category = def.category,
+        isAccountNeeded = isAccountNeeded,
     )
 }

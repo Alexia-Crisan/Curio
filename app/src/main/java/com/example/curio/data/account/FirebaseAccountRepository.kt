@@ -4,6 +4,7 @@ import android.util.Log
 import com.example.curio.R
 import com.example.curio.domain.AccountException
 import com.example.curio.domain.AccountRepository
+import com.example.curio.domain.ForumStats
 import com.example.curio.domain.UserProfile
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.FirebaseTooManyRequestsException
@@ -54,9 +55,13 @@ class FirebaseAccountRepository(
                             @Suppress("UNCHECKED_CAST")
                             val themes = snapshot.get("themes") as? List<String> ?: emptyList()
                             val role = snapshot.getString("role") ?: "user"
-                            trySend(UserProfile(user.uid, name, themes, role, isVerified, email))
+                            val statsMap = snapshot.get("stats") as? Map<*, *>
+                            val threadsApproved = (snapshot.getLong("stats.threadsApproved") ?: (statsMap?.get("threadsApproved") as? Number)?.toLong() ?: 0L).toInt()
+                            val repliesApproved = (snapshot.getLong("stats.repliesApproved") ?: (statsMap?.get("repliesApproved") as? Number)?.toLong() ?: 0L).toInt()
+                            val stats = ForumStats(threadsApproved, repliesApproved)
+                            trySend(UserProfile(user.uid, name, themes, role, isVerified, email, stats))
                         } else {
-                            trySend(UserProfile(user.uid, user.displayName.orEmpty(), emptyList(), "user", isVerified, email))
+                            trySend(UserProfile(user.uid, user.displayName.orEmpty(), emptyList(), "user", isVerified, email, ForumStats()))
                         }
                     }
             }
