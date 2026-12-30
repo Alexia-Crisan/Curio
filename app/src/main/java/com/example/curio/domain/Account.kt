@@ -3,6 +3,11 @@ package com.example.curio.domain
 import androidx.annotation.StringRes
 import kotlinx.coroutines.flow.Flow
 
+data class ForumStats(
+    val threadsApproved: Int = 0,
+    val repliesApproved: Int = 0,
+)
+
 data class UserProfile(
     val uid: String,
     val displayName: String,
@@ -10,6 +15,7 @@ data class UserProfile(
     val role: String = "user",
     val isEmailVerified: Boolean = false,
     val email: String = "",
+    val stats: ForumStats = ForumStats(),
 )
 
 class AccountException(@StringRes val messageRes: Int, cause: Throwable? = null) : Exception(null, cause)

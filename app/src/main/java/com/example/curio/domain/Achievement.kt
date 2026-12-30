@@ -3,7 +3,7 @@ package com.example.curio.domain
 enum class AchievementId {
     FIRST_DISCOVERY, FULL_DAY, CURIOUS_MIND, TOPIC_EXPLORER, KNOWLEDGE_COLLECTOR,
     DEEP_LEARNER, HIDDEN_DISCOVERIES, CONSISTENT_CURIOSITY, THEME_EXPLORER,
-    FIRST_SHARE, AMBASSADOR,
+    FIRST_SHARE, AMBASSADOR, FIRST_THREAD, FIRST_REPLY, CONVERSATIONALIST,
 }
 
 enum class AchievementKind { BINARY, INCREMENTAL }
@@ -37,6 +37,7 @@ object AchievementConfig {
     const val THEME_EXPLORER_TARGET = 2
     const val THEME_EXPLORED_AT = 3
     const val AMBASSADOR_TARGET = 5
+    const val CONVERSATIONALIST_TARGET = 10
 
     private val I = AchievementKind.INCREMENTAL
     private val B = AchievementKind.BINARY
@@ -55,5 +56,8 @@ object AchievementConfig {
         AchievementDef(AchievementId.THEME_EXPLORER, THEME_EXPLORER_TARGET, I, mvp = false, category = L),
         AchievementDef(AchievementId.FIRST_SHARE, 1, B, mvp = true, category = S),
         AchievementDef(AchievementId.AMBASSADOR, AMBASSADOR_TARGET, I, mvp = true, category = S),
+        AchievementDef(AchievementId.FIRST_THREAD, 1, B, mvp = true, category = S),
+        AchievementDef(AchievementId.FIRST_REPLY, 1, B, mvp = true, category = S),
+        AchievementDef(AchievementId.CONVERSATIONALIST, CONVERSATIONALIST_TARGET, I, mvp = true, category = S),
     )
 }

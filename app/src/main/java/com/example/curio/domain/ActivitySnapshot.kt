@@ -12,6 +12,7 @@ data class ActivitySnapshot(
     val firstCompletedAt: Map<String, Long>,
     val shares: Int = 0,
     val distinctShares: Int = 0,
+    val forum: ForumStats? = null,
 )
 
 object ActivitySnapshotBuilder {

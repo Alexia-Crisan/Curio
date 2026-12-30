@@ -18,16 +18,27 @@ class BadgeTreeLayoutTest {
         return AchievementConfig.defs.map { d -> progress(d, if (d.id in shownIds) 100L else null) }
     }
 
-    @Test fun nineShownBadgesExist() = assertEquals(9, shown.size)
+    @Test fun twelveShownBadgesExist() = assertEquals(12, shown.size)
+
+    @Test fun twelveSlotsWithFirstNineUnchanged() {
+        val layout = BadgeTreeLayout.ofOrder(emptyList())
+        assertEquals(12, layout.slots.size)
+        val expectedFirstNine = listOf(
+            TreePoint(50f, 54f), TreePoint(34f, 72f), TreePoint(66f, 72f), TreePoint(24f, 54f),
+            TreePoint(76f, 54f), TreePoint(38f, 36f), TreePoint(62f, 36f),
+            TreePoint(16f, 74f), TreePoint(84f, 74f),
+        )
+        assertEquals(expectedFirstNine, layout.slots.take(9).map { it.center })
+    }
 
     @Test fun levelCountsOnlyUnlockedShownBadges() {
-        for (n in 0..9) assertEquals(n, BadgeTreeLayout.levelOf(unlockedFirst(n)))
+        for (n in 0..12) assertEquals(n, BadgeTreeLayout.levelOf(unlockedFirst(n)))
     }
 
     @Test fun nonShownBadgesNeverRaiseTheLevel() {
         val all = AchievementConfig.defs.map { progress(it, 500L) }
-        assertEquals(9, BadgeTreeLayout.levelOf(all))
-        assertEquals(9, BadgeTreeLayout.of(all).slots.count { it.isFilled })
+        assertEquals(12, BadgeTreeLayout.levelOf(all))
+        assertEquals(12, BadgeTreeLayout.of(all).slots.count { it.isFilled })
         assertTrue(BadgeTreeLayout.unlockOrder(all).all { id -> shown.any { it.id == id } })
     }
 
@@ -35,7 +46,7 @@ class BadgeTreeLayoutTest {
         val layout = BadgeTreeLayout.of(AchievementConfig.defs.map { progress(it, null) })
         assertEquals(0, layout.level)
         assertTrue(layout.slots.none { it.isFilled })
-        assertEquals(9, layout.slots.size)
+        assertEquals(12, layout.slots.size)
     }
 
     @Test fun emptyProgressIsLevelZero() {
@@ -56,7 +67,7 @@ class BadgeTreeLayoutTest {
 
     @Test fun sameTimestampFallsBackToDefinitionOrder() {
         val list = AchievementConfig.defs.map { progress(it, if (AchievementVisuals.of(it.id) != null) 7L else null) }
-        assertEquals(shown.map { it.id }, BadgeTreeLayout.unlockOrder(list))
+        assertEquals(shown.take(BadgeTreeLayout.MAX_LEVEL).map { it.id }, BadgeTreeLayout.unlockOrder(list))
     }
 
     @Test fun inputOrderDoesNotChangeTheLayout() {
@@ -68,8 +79,8 @@ class BadgeTreeLayoutTest {
     @Test fun duplicatesAndOverflowAreIgnored() {
         val ids = shown.map { it.id }
         val layout = BadgeTreeLayout.ofOrder(ids + ids + AchievementId.CONSISTENT_CURIOSITY)
-        assertEquals(9, layout.level)
-        assertEquals(ids, layout.slots.map { it.badge })
+        assertEquals(12, layout.level)
+        assertEquals(ids.take(BadgeTreeLayout.MAX_LEVEL), layout.slots.map { it.badge })
         val dup = BadgeTreeLayout.ofOrder(listOf(ids[0], ids[0], ids[1]))
         assertEquals(2, dup.level)
     }
@@ -108,7 +119,7 @@ class BadgeTreeLayoutTest {
 
     @Test fun slotsFormAClimbingCanopy() {
         val s = BadgeTreeLayout.ofOrder(emptyList()).slots
-        assertEquals(9, s.size)
+        assertEquals(12, s.size)
         assertEquals(50f, s[0].center.x, 0f)
     }
 
@@ -128,12 +139,12 @@ class BadgeTreeLayoutTest {
     }
 
     @Test fun visibleFoliageNeverShrinksAsLevelsRiseExceptTheSprout() {
-        val sizes = (0..9).map { lvl ->
+        val sizes = (0..12).map { lvl ->
             val l = BadgeTreeLayout.ofOrder(shown.take(lvl).map { it.id })
             l.foliage.count { l.isVisible(it.appearAt, it.untilLevel) }
         }
         assertEquals(3, sizes[0])
-        for (i in 2..9) assertTrue("level $i", sizes[i] > sizes[i - 1])
+        for (i in 2..12) assertTrue("level $i", sizes[i] > sizes[i - 1])
     }
 
     @Test fun theSproutExistsOnlyAtLevelZero() {
@@ -156,16 +167,15 @@ class BadgeTreeLayoutTest {
         assertEquals(0f, BadgeTreeLayout.growth(2f, 3), 0f)
         assertEquals(0.5f, BadgeTreeLayout.growth(2.5f, 3), 0.0001f)
         assertEquals(1f, BadgeTreeLayout.growth(3f, 3), 0f)
-        assertEquals(1f, BadgeTreeLayout.growth(9f, 3), 0f)
+        assertEquals(1f, BadgeTreeLayout.growth(12f, 3), 0f)
         assertEquals(1f, BadgeTreeLayout.growth(0f, 0), 0f)
     }
 
     @Test fun thicknessGrowsWithLevelAndIsClamped() {
         assertEquals(0.55f, BadgeTreeLayout.thickness(0f), 0.0001f)
-        assertEquals(1f, BadgeTreeLayout.thickness(9f), 0.0001f)
         assertEquals(1f, BadgeTreeLayout.thickness(12f), 0.0001f)
         assertEquals(0.55f, BadgeTreeLayout.thickness(-3f), 0.0001f)
-        for (i in 0 until 9) assertTrue(BadgeTreeLayout.thickness(i.toFloat()) < BadgeTreeLayout.thickness(i + 1f))
+        for (i in 0 until 12) assertTrue(BadgeTreeLayout.thickness(i.toFloat()) < BadgeTreeLayout.thickness(i + 1f))
     }
 
     @Test fun filledFlagFollowsTheBadge() {
@@ -186,19 +196,19 @@ class BadgeTreeLayoutTest {
         assertEquals(0f, BadgeTreeLayout.scaleOf(leaf, 2f), 0f)
         assertEquals(0.25f, BadgeTreeLayout.scaleOf(leaf, 2.25f), 0.0001f)
         assertEquals(1f, BadgeTreeLayout.scaleOf(leaf, 3f), 0f)
-        assertEquals(1f, BadgeTreeLayout.scaleOf(leaf, 9f), 0f)
+        assertEquals(1f, BadgeTreeLayout.scaleOf(leaf, 12f), 0f)
     }
 
     @Test fun everyElementIsFullyGrownAtMaxLevel() {
         val layout = BadgeTreeLayout.ofOrder(shown.map { it.id })
         layout.foliage.filter { it.untilLevel == Int.MAX_VALUE }.forEach {
-            assertEquals(1f, BadgeTreeLayout.scaleOf(it, 9f), 0f)
+            assertEquals(1f, BadgeTreeLayout.scaleOf(it, 12f), 0f)
         }
-        layout.trunk.forEach { assertEquals(1f, BadgeTreeLayout.growth(9f, it.appearAt), 0f) }
+        layout.trunk.forEach { assertEquals(1f, BadgeTreeLayout.growth(12f, it.appearAt), 0f) }
     }
 
     @Test fun onlyNonShownBadgesGiveLevelZero() {
-        val list = AchievementConfig.defs.map { progress(it, if (AchievementVisuals.of(it.id) != null) null else 9L) }
+        val list = AchievementConfig.defs.map { progress(it, if (AchievementVisuals.of(it.id) != null) null else 12L) }
         assertEquals(0, BadgeTreeLayout.levelOf(list))
         assertTrue(BadgeTreeLayout.unlockOrder(list).isEmpty())
         assertEquals(0, BadgeTreeLayout.of(list).level)
@@ -213,23 +223,23 @@ class BadgeTreeLayoutTest {
         assertTrue(crown(7) > 0)
     }
 
-    @Test fun allNineBadgesUnlockedHasNineSlotsFilledAndLevelNine() {
+    @Test fun allTwelveBadgesUnlockedHasTwelveSlotsFilledAndLevelTwelve() {
         val allUnlocked = shown.map { progress(it, 1000L) }
         val layout = BadgeTreeLayout.of(allUnlocked)
-        assertEquals(9, layout.level)
-        assertEquals(9, layout.slots.size)
+        assertEquals(12, layout.level)
+        assertEquals(12, layout.slots.size)
         assertTrue(layout.slots.all { it.isFilled })
     }
 
-    @Test fun onlySevenLearningBadgesUnlockedLeavesTwoNewSlotsEmpty() {
+    @Test fun onlySevenLearningBadgesUnlockedLeavesFiveNewSlotsEmpty() {
         val learningUnlocked = shown.filter { it.category == AchievementCategory.LEARNING }.map { progress(it, 1000L) }
         val layout = BadgeTreeLayout.of(learningUnlocked)
         assertEquals(7, layout.level)
-        assertEquals(9, layout.slots.size)
+        assertEquals(12, layout.slots.size)
         assertTrue(layout.slots.take(7).all { it.isFilled })
-        assertFalse(layout.slots[7].isFilled)
-        assertFalse(layout.slots[8].isFilled)
-        assertNull(layout.slots[7].badge)
-        assertNull(layout.slots[8].badge)
+        for (i in 7 until 12) {
+            assertFalse(layout.slots[i].isFilled)
+            assertNull(layout.slots[i].badge)
+        }
     }
 }

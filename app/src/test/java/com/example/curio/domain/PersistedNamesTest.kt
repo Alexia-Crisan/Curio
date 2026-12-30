@@ -29,7 +29,7 @@ class PersistedNamesTest {
             setOf(
                 "FIRST_DISCOVERY", "FULL_DAY", "CURIOUS_MIND", "TOPIC_EXPLORER",
                 "KNOWLEDGE_COLLECTOR", "DEEP_LEARNER", "HIDDEN_DISCOVERIES",
-                "FIRST_SHARE", "AMBASSADOR",
+                "FIRST_SHARE", "AMBASSADOR", "FIRST_THREAD", "FIRST_REPLY", "CONVERSATIONALIST",
             ),
             mvp,
         )
@@ -47,6 +47,7 @@ class PersistedNamesTest {
                 "KNOWLEDGE_COLLECTOR" to 10, "DEEP_LEARNER" to 5, "HIDDEN_DISCOVERIES" to 3,
                 "CONSISTENT_CURIOSITY" to 5, "THEME_EXPLORER" to 2,
                 "FIRST_SHARE" to 1, "AMBASSADOR" to 5,
+                "FIRST_THREAD" to 1, "FIRST_REPLY" to 1, "CONVERSATIONALIST" to 10,
             ),
             targets,
         )
