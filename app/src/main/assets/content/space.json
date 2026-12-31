@@ -6,8 +6,8 @@
     "available": true,
     "accentColor": "0xFF6366F1",
     "en": {
-      "name": "Space",
-      "tagline": "Look up."
+      "name": "Spațiu",
+      "tagline": "Privește în sus."
     }
   },
   "subcategories": [
@@ -17,7 +17,7 @@
       "guidedOrder": 1,
       "accentColor": "0xFF6366F1",
       "en": {
-        "name": "Mars"
+        "name": "Marte"
       }
     },
     {
@@ -26,7 +26,7 @@
       "guidedOrder": 1,
       "accentColor": "0xFF6366F1",
       "en": {
-        "name": "The Moon"
+        "name": "Luna"
       }
     },
     {
@@ -35,7 +35,7 @@
       "guidedOrder": 1,
       "accentColor": "0xFF6366F1",
       "en": {
-        "name": "The Sun"
+        "name": "Soarele"
       }
     },
     {
@@ -71,7 +71,7 @@
       "guidedOrder": 1,
       "accentColor": "0xFF6366F1",
       "en": {
-        "name": "Comets"
+        "name": "Comete"
       }
     }
   ],
@@ -88,8 +88,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "A day on Mars lasts just over 40 minutes longer than a day on Earth.",
-        "body": "A Martian day, called a sol, lasts 24 hours, 39 minutes and 35 seconds."
+        "title": "O zi pe Marte durează cu puțin peste 40 de minute în plus față de una terstră.",
+        "body": "O zi marțiană, numită sol, durează 24 de ore, 39 de minute și 35 de secunde."
       }
     },
     {
@@ -102,6 +102,10 @@
         "name": "NASA Photojournal",
         "url": "https://science.nasa.gov/photojournal/the-sun-sets-on-mars/",
         "license": "Public domain (NASA); credit NASA/JPL/Texas A&M/Cornell"
+      },
+      "en": {
+        "title": "Apusurile pe Marte sunt de un albastru straniu.",
+        "body": "Particulele de praf fin din atmosferă permit luminii albastre să pătrundă mai eficient în jurul Soarelui, în timp ce restul cerului capătă o nuanță ruginie."
       }
     },
     {
@@ -121,6 +125,11 @@
         "name": "NASA Image and Video Library, Roverul Spirit studiază solul marțian",
         "url": "https://images-assets.nasa.gov/image/PIA07081/PIA07081~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Roverul Spirit studiază solul marțian",
+        "body": "Fotografie alb-negru făcută de roverul Spirit pe 19 noiembrie 2004, în a 314-a zi marțiană a misiunii sale.",
+        "mediaAlt": "Fotografie alb-negru: brațul robotic al roverului Spirit deasupra solului marțian, cu dealuri la orizont."
       }
     },
     {
@@ -140,6 +149,11 @@
         "name": "NASA Image and Video Library, Al patrulea zbor al elicopterului Ingenuity",
         "url": "https://images-assets.nasa.gov/video/JPL-20210430-TECHs-0002-Ingenuity%204th%20Flight%20Recap/JPL-20210430-TECHs-0002-Ingenuity%204th%20Flight%20Recap~mobile.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Al patrulea zbor al elicopterului Ingenuity",
+        "body": "Pe 30 aprilie 2021, echipa NASA urmărește din camera de control datele celui de-al patrulea zbor pe Marte.",
+        "mediaAlt": "Ingineri în camera de control și imagini de pe Marte, de la al patrulea zbor al elicopterului Ingenuity."
       }
     },
     {
@@ -164,10 +178,10 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Mars Test",
+        "title": "Test Marte",
         "quiz": {
-          "question": "What is the tallest volcano in the solar system, located on Mars?",
-          "explanation": "Olympus Mons is approximately 22 km high, making it almost three times taller than Everest.",
+          "question": "Care este cel mai înalt vulcan din sistemul solar, situat pe Marte?",
+          "explanation": "Olympus Mons are o înălțime de aproximativ 22 km, fiind de aproape trei ori mai înalt decât Everestul.",
           "options": [
             "Olympus Mons",
             "Mauna Kea",
@@ -187,6 +201,10 @@
         "name": "NASA/JPL-Caltech, Mars at a Glance",
         "url": "https://www.jpl.nasa.gov/news/press_kits/insight/launch/facts/mars-at-a-glance",
         "license": "Public domain (NASA); credit NASA/JPL-Caltech"
+      },
+      "en": {
+        "title": "Pe scurt: De ce este Marte roșu?",
+        "body": "Solul marțian este bogat în oxid de fier, adică rugină fină. Praful ridicat de vânturile puternice colorează cerul și peisajul în tonuri cărămizii."
       }
     },
     {
@@ -202,8 +220,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Mars is home to the largest canyon in the solar system.",
-        "body": "The Valles Marineris canyon system would span almost the entire width of the United States."
+        "title": "Marte găzduiește cel mai mare canion din sistemul solar.",
+        "body": "Sistemul de canioane Valles Marineris s-ar întinde pe aproape toată lățimea Statelor Unite."
       }
     },
     {
@@ -219,8 +237,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Mars has two small and irregular natural satellites.",
-        "body": "Phobos and Deimos look more like captured asteroids."
+        "title": "Marte are doi sateliți naturali mici și neregulați.",
+        "body": "Phobos și Deimos seamănă mai degrabă cu niște asteroizi capturați."
       }
     },
     {
@@ -236,8 +254,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Mars' thin atmosphere is composed mainly of carbon dioxide.",
-        "body": "Massive dust storms frequently occur on the surface that can cover the entire planet for weeks at a time."
+        "title": "Atmosfera subțire a lui Marte este compusă în principal din dioxid de carbon.",
+        "body": "La suprafață se produc frecvent furtuni de praf masive care pot acoperi întreaga planetă săptămâni la rând."
       }
     },
     {
@@ -252,8 +270,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "The Moon is the fifth largest satellite in the solar system.",
-        "body": "Although it appears huge in the night sky, it has a diameter of approximately 3,474 kilometers."
+        "title": "Luna este al cincilea cel mai mare satelit din sistemul solar.",
+        "body": "Deși pare uriașă pe cerul nopții, are un diametru de aproximativ 3.474 de kilometri."
       }
     },
     {
@@ -266,6 +284,10 @@
         "name": "NASA Science, Tidal Locking",
         "url": "https://science.nasa.gov/moon/tidal-locking/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Aceeași emisferă a Lunii este mereu îndreptată spre Pământ.",
+        "body": "Datorită rotației sincrone, perioada de rotație a Lunii în jurul axei sale este egală cu perioada sa de revoluție în jurul Pământului."
       }
     },
     {
@@ -285,6 +307,11 @@
         "name": "NASA Image and Video Library, Răsăritul Pământului văzut de nava Orion",
         "url": "https://images-assets.nasa.gov/image/art002e016299/art002e016299~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Răsăritul Pământului văzut de nava Orion",
+        "body": "Fotografie din 6 aprilie 2026, făcută de o cameră de pe aripa solară a navei, când misiunea Artemis II trecea pe lângă fața ascunsă a Lunii.",
+        "mediaAlt": "Pământul ca o seceră subțire pe cerul negru; în stânga, o parte din nava Orion."
       }
     },
     {
@@ -304,6 +331,11 @@
         "name": "NASA Image and Video Library, Gropile adânci de pe suprafața Lunii",
         "url": "https://images-assets.nasa.gov/video/GSFC_20140717_LROC_m11612_Lunar_Pit/GSFC_20140717_LROC_m11612_Lunar_Pit~mobile.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Gropile adânci de pe suprafața Lunii",
+        "body": "Din 2009, camera sondei Lunar Reconnaissance Orbiter a găsit peste 200 de gropi. Ele ar putea adăposti viitorii exploratori de radiații și meteoriți.",
+        "mediaAlt": "Imagini din orbită cu gropi adânci în solul cenușiu al Lunii."
       }
     },
     {
@@ -328,15 +360,15 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Moon Test",
+        "title": "Test Luna",
         "quiz": {
-          "question": "How long does it take for light reflected from the Moon to reach Earth?",
-          "explanation": "The average distance between the Earth and the Moon is about 384,400 km, with light traveling it in approximately 1.3 seconds.",
+          "question": "Cât timp îi ia luminii reflectate de Lună să ajungă pe Pământ?",
+          "explanation": "Distanța medie dintre Pământ și Lună este de circa 384.400 km, lumina parcurgând-o în aproximativ 1,3 secunde.",
           "options": [
-            "Approximately 1.3 seconds",
-            "Exactly 8 minutes",
-            "Over 1 hour",
-            "5 seconds"
+            "Aproximativ 1,3 secunde",
+            "Exact 8 minute",
+            "Peste 1 oră",
+            "5 secunde"
           ]
         }
       }
@@ -351,6 +383,10 @@
         "name": "NASA Science, Moon Facts",
         "url": "https://science.nasa.gov/moon/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe scurt: Cum s-a format Luna?",
+        "body": "Teoria predominantă spune că un corp de mărimea lui Marte, numit Theia, s-a ciocnit cu Pământul primar, iar resturile rezultate s-au comasat formând Luna."
       }
     },
     {
@@ -366,8 +402,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "There is no atmosphere on the Moon to retain heat.",
-        "body": "Temperatures fluctuate greatly between day and night."
+        "title": "Pe Lună nu există atmosferă care să rețină căldura.",
+        "body": "Temperaturile oscilează extrem între zi și noapte."
       }
     },
     {
@@ -383,7 +419,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "body": "The lack of wind and water means that erosion is almost non-existent."
+        "body": "Lipsa vântului și a apei înseamnă că eroziunea este aproape inexistentă.",
+        "title": "Craterele lunare sunt păstrate intacte timp de miliarde de ani."
       }
     },
     {
@@ -399,8 +436,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "The far side of the Moon was first photographed in 1959.",
-        "body": "The Soviet probe Luna 3 transmitted the first images of the invisible hemisphere from Earth."
+        "title": "Fața ascunsă a Lunii a fost fotografiată pentru prima dată în 1959.",
+        "body": "Sonda sovietică Luna 3 a transmis primele imagini cu emisfera invizibilă de pe Pământ."
       }
     },
     {
@@ -415,8 +452,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "The Sun contains over 99% of the total mass of the solar system.",
-        "body": "Our central star is a giant of hydrogen and helium in permanent fusion."
+        "title": "Soarele conține peste 99% din masa totală a sistemului solar.",
+        "body": "Steaua noastră centrală este un gigant de hidrogen și heliu în fuziune permanentă."
       }
     },
     {
@@ -429,6 +466,10 @@
         "name": "NASA",
         "url": "https://science.nasa.gov/sun/facts/",
         "license": "Public domain"
+      },
+      "en": {
+        "title": "Soarele este cam la jumătatea vieții sale.",
+        "body": "Are în jur de 4,6 miliarde de ani și mai are combustibil pentru încă aproximativ 5 miliarde de ani."
       }
     },
     {
@@ -448,6 +489,11 @@
         "name": "NASA Image and Video Library, Soarele văzut în ultraviolet",
         "url": "https://images-assets.nasa.gov/image/PIA26681/PIA26681~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Soarele văzut în ultraviolet",
+        "body": "Imagine captată de observatorul spațial SDO al NASA pe 10 septembrie 2025.",
+        "mediaAlt": "Discul Soarelui în tonuri aurii, cu regiuni active strălucitoare și bucle de plasmă la margine."
       }
     },
     {
@@ -467,6 +513,11 @@
         "name": "NASA Image and Video Library, O erupție solară din 2 aprilie 2014",
         "url": "https://images-assets.nasa.gov/video/GSFC_20140404_SDO_m11517_Flare/GSFC_20140404_SDO_m11517_Flare~mobile.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "O erupție solară din 2 aprilie 2014",
+        "body": "Observatorul SDO al NASA a filmat în ultraviolet o erupție de clasă M6.5.",
+        "mediaAlt": "Soarele în ultraviolet, cu o erupție strălucitoare în partea stângă a discului."
       }
     },
     {
@@ -491,15 +542,15 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "The Sun Test",
+        "title": "Test Soarele",
         "quiz": {
-          "question": "What chemical element is the Sun mostly made of?",
-          "explanation": "The Sun is made up of approximately 73% hydrogen and 25% helium.",
+          "question": "Din ce element chimic este format în cea mai mare parte Soarele?",
+          "explanation": "Soarele este alcătuit în proporție de aproximativ 73% din hidrogen și 25% din heliu.",
           "options": [
-            "Oxygen and nitrogen",
-            "Hydrogen and helium",
-            "Carbon and iron",
-            "Silicon and magnesium"
+            "Oxigen și azot",
+            "Hidrogen și heliu",
+            "Carbon și fier",
+            "Siliciu și magneziu"
           ]
         }
       }
@@ -514,6 +565,10 @@
         "name": "NASA Science, Sun Facts",
         "url": "https://science.nasa.gov/sun/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe scurt: Ciclul solar",
+        "body": "Soarele trece printr-un ciclu de activitate de aproximativ 11 ani, marcat de variații în numărul de pete solare, erupții și furtuni geomagnetice."
       }
     },
     {
@@ -529,7 +584,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Light from the Sun reaches Earth in about eight minutes."
+        "title": "Lumina de la Soare ajunge la Pământ în aproximativ opt minute.",
+        "body": "Fotonii călătoresc 150 de milioane de kilometri prin vidul cosmic."
       }
     },
     {
@@ -545,7 +601,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "The sun generates energy through nuclear fusion in its core."
+        "title": "Soarele generează energie prin fuziune nucleară în nucleul său.",
+        "body": "Aproximativ 600 de milioane de tone de hidrogen sunt transformate în heliu în fiecare secundă."
       }
     },
     {
@@ -561,8 +618,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "The temperature at the surface of the Sun reaches approximately 5,500 degrees Celsius.",
-        "body": "In the core, however, temperatures rise to over 15 million degrees Celsius."
+        "title": "Temperatura la suprafața Soarelui atinge aproximativ 5.500 de grade Celsius.",
+        "body": "În nucleu însă, temperaturile urcă la peste 15 milioane de grade Celsius."
       }
     },
     {
@@ -577,8 +634,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Jupiter is the largest planet in the solar system.",
-        "body": "It has a mass more than twice that of all the other planets combined."
+        "title": "Jupiter este cea mai mare planetă din sistemul solar.",
+        "body": "Are o masă de peste două ori mai mare decât a tuturor celorlalte planete la un loc."
       }
     },
     {
@@ -591,6 +648,10 @@
         "name": "NASA Science, Jupiter Facts",
         "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "O zi pe Jupiter durează doar aproximativ 10 ore.",
+        "body": "Deși este cea mai mare planetă din sistemul solar, Jupiter se rotește cel mai repede: o zi durează circa 9,9 ore, de aproximativ 2,4 ori mai puțin decât una pe Pământ."
       }
     },
     {
@@ -610,6 +671,11 @@
         "name": "NASA Image and Video Library, Sonda Juno deasupra polului sud al lui Jupiter",
         "url": "https://images-assets.nasa.gov/image/PIA21771/PIA21771~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Sonda Juno deasupra polului sud al lui Jupiter",
+        "body": "Ilustrație NASA. Sonda Juno studiază planeta de pe orbită.",
+        "mediaAlt": "Ilustrație: sonda Juno, cu trei panouri solare lungi, deasupra norilor lui Jupiter."
       }
     },
     {
@@ -629,6 +695,11 @@
         "name": "NASA Image and Video Library, Misiunea Lucy, spre asteroizii troieni ai lui Jupiter",
         "url": "https://images-assets.nasa.gov/video/Lucy_EP6_Into_the_Unknown/Lucy_EP6_Into_the_Unknown~mobile.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Misiunea Lucy, spre asteroizii troieni ai lui Jupiter",
+        "body": "Lucy este prima misiune către asteroizii troieni, corpuri mici și vechi care se rotesc în jurul Soarelui odată cu Jupiter.",
+        "mediaAlt": "Desen animat: sonda Lucy zboară printre asteroizii troieni."
       }
     },
     {
@@ -653,15 +724,15 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Jupiter test",
+        "title": "Test Jupiter",
         "quiz": {
-          "question": "What is the name of the largest anticyclonic storm on Jupiter, visible as a red spot?",
-          "explanation": "The Great Red Spot is a giant storm that has persisted on Jupiter for at least 300 years.",
+          "question": "Cum se numește cea mai mare furtună anticiclonică de pe Jupiter, vizibilă ca o pată roșie?",
+          "explanation": "Marea Pată Roșie este o furtună uriașă care persistă pe Jupiter de cel puțin 300 de ani.",
           "options": [
-            "The Great Dark Spot",
-            "The Great Red Spot",
-            "Cyclone Jovis",
-            "Equinoctial Storm"
+            "Marea Pată Întunecată",
+            "Marea Pată Roșie",
+            "Ciclonul Jovis",
+            "Furtuna Echinocțială"
           ]
         }
       }
@@ -676,6 +747,10 @@
         "name": "NASA Science, Jupiter Facts",
         "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe scurt: Ganymede, cel mai mare satelit din sistemul solar",
+        "body": "Ganymede, unul dintre sateliții lui Jupiter, este mai mare chiar decât planeta Mercur și este singurul satelit cunoscut care are propriul câmp magnetic."
       }
     },
     {
@@ -691,8 +766,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Jupiter has the strongest magnetic field of all the planets.",
-        "body": "Its magnetosphere extends millions of kilometers into outer space."
+        "title": "Jupiter are cel mai puternic câmp magnetic dintre toate planetele.",
+        "body": "Magnetosfera sa se extinde pe milioane de kilometri în spațiul cosmic."
       }
     },
     {
@@ -708,8 +783,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "The planet has over 90 known natural satellites.",
-        "body": "The four largest are Io, Europa, Ganymede, and Callisto, discovered by Galileo Galilei."
+        "title": "Planeta are peste 90 de sateliți naturali cunoscuți.",
+        "body": "Cei mai mari patru sunt Io, Europa, Ganymede și Callisto, descoperiți de Galileo Galilei."
       }
     },
     {
@@ -725,8 +800,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Jupiter has a weak planetary ring system.",
-        "body": "Composed mainly of fine dust, it is difficult to observe from Earth."
+        "title": "Jupiter are un sistem slab de inele planetare.",
+        "body": "Compus în principal din praf fin, acesta este greu de observat de pe Pământ."
       }
     },
     {
@@ -741,8 +816,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Saturn's rings are made up mainly of ice and rock.",
-        "body": "The particles range from the size of a grain of sand to small mountains."
+        "title": "Inelele lui Saturn sunt alcătuite în principal din gheață și rocă.",
+        "body": "Particulele variază de la dimensiunea unui grăunte de nisip până la munți mici."
       }
     },
     {
@@ -755,6 +830,10 @@
         "name": "NASA Science, Saturn Facts",
         "url": "https://science.nasa.gov/saturn/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Un an pe Saturn durează aproape 29,5 ani tereștri.",
+        "body": "În schimb, o zi este foarte scurtă: Saturn face o rotație completă în jurul axei sale în aproximativ 10,7 ore."
       }
     },
     {
@@ -774,6 +853,11 @@
         "name": "NASA Image and Video Library, Sonda Cassini pe orbită în jurul lui Saturn",
         "url": "https://images-assets.nasa.gov/image/PIA22766/PIA22766~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Sonda Cassini pe orbită în jurul lui Saturn",
+        "body": "Ilustrație NASA. Cassini a trecut de 22 de ori printre inele și planetă înainte de finalul misiunii, pe 15 septembrie 2017.",
+        "mediaAlt": "Ilustrație: Saturn și inelele sale luminate din spate de Soare, cu sonda Cassini foarte mică în depărtare."
       }
     },
     {
@@ -793,6 +877,11 @@
         "name": "NASA Image and Video Library, Cassini a descoperit două luni noi ale lui Saturn",
         "url": "https://images-assets.nasa.gov/video/ksc_082404_newmoons/ksc_082404_newmoons~mobile.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Cassini a descoperit două luni noi ale lui Saturn",
+        "body": "Reportaj NASA din august 2004. Cei doi sateliți mici se află între orbitele lunilor Mimas și Enceladus.",
+        "mediaAlt": "Reportaj cu imagini ale planetei Saturn și o animație a sondei Cassini."
       }
     },
     {
@@ -817,15 +906,15 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Saturn test",
+        "title": "Test Saturn",
         "quiz": {
-          "question": "What are Saturn's spectacular rings mainly made of?",
-          "explanation": "Saturn's rings are composed of over 99% pure ice particles, with traces of rock and dust.",
+          "question": "Din ce sunt alcătuite în principal inelele spectaculoase ale lui Saturn?",
+          "explanation": "Inelele lui Saturn sunt compuse din particule de gheață pură în proporție de peste 99%, cu urme de rocă și praf.",
           "options": [
-            "Ice and rock particles",
-            "Compressed gases",
-            "Solar plasma",
-            "Pure quartz crystals"
+            "Gheață și particule de rocă",
+            "Gaze comprimate",
+            "Plasma solară",
+            "Cristale de cuarț pur"
           ]
         }
       }
@@ -840,6 +929,10 @@
         "name": "NASA Science, Saturn Facts",
         "url": "https://science.nasa.gov/saturn/facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe scurt: Titan, luna cu lacuri de metan",
+        "body": "Titan, cel mai mare satelit al lui Saturn, are o atmosferă densă și lacuri și mări de metan și etan lichid – singurul loc în afară de Pământ cu lichide stabile la suprafață."
       }
     },
     {
@@ -855,8 +948,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Saturn has an average density lower than that of water.",
-        "body": "If you could find a bathtub big enough, Saturn would float in it."
+        "title": "Saturn are o densitate medie mai mică decât a apei.",
+        "body": "Dacă ai putea găsi o cadă suficient de mare, Saturn ar pluti în ea."
       }
     },
     {
@@ -870,6 +963,10 @@
         "name": "NASA",
         "url": "https://science.nasa.gov/saturn/moons/enceladus/",
         "license": "Public domain"
+      },
+      "en": {
+        "title": "Luna Enceladus aruncă gheizere de apă în spațiu.",
+        "body": "Prin crăpăturile de la polul sud al lui Enceladus țâșnesc jeturi de vapori și cristale de gheață, provenite dintr-un ocean ascuns sub suprafață."
       }
     },
     {
@@ -885,8 +982,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "At Saturn's north pole there is a hurricane with a unique geometric shape.",
-        "body": "This forms a huge and stable hexagonal vortex."
+        "title": "La polul nord al lui Saturn există un uragan cu o formă geometrică unică.",
+        "body": "Acesta formează un vortex hexagonal uriaș și stabil."
       }
     },
     {
@@ -901,8 +998,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Venus is the hottest planet in the solar system.",
-        "body": "The extreme greenhouse effect raises the surface temperature to over 460 degrees Celsius."
+        "title": "Venus este cea mai fierbinte planetă din sistemul solar.",
+        "body": "Efectul de seră extrem ridică temperatura la suprafață peste 460 de grade Celsius."
       }
     },
     {
@@ -915,6 +1012,10 @@
         "name": "NASA Science, Venus Facts",
         "url": "https://science.nasa.gov/venus/venus-facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe Venus, o zi durează mai mult decât un an.",
+        "body": "Venus are nevoie de aproximativ 243 de zile terestre ca să se rotească o dată în jurul axei sale, dar doar de circa 225 de zile ca să înconjoare Soarele."
       }
     },
     {
@@ -934,6 +1035,11 @@
         "name": "NASA Image and Video Library, Suprafața lui Venus văzută cu radarul",
         "url": "https://images-assets.nasa.gov/image/PIA00207/PIA00207~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Suprafața lui Venus văzută cu radarul",
+        "body": "În stânga, o imagine obținută de pe Pământ cu radarul Arecibo; în dreapta, o fâșie din aceeași zonă, văzută mai clar de sonda Magellan.",
+        "mediaAlt": "Două imagini radar alb-negru ale suprafeței lui Venus: una mare în stânga și o fâșie îngustă, mai clară, în dreapta."
       }
     },
     {
@@ -953,6 +1059,11 @@
         "name": "NASA Image and Video Library, De ce este Venus atât de fierbinte?",
         "url": "https://images-assets.nasa.gov/video/Why%20is%20Venus%20so%20Hot/Why%20is%20Venus%20so%20Hot~mobile.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "De ce este Venus atât de fierbinte?",
+        "body": "Videoclip NASA despre efectul de seră, care reține căldura în atmosfera groasă a planetei.",
+        "mediaAlt": "Animație: molecule de gaze și raze de căldură reținute în atmosferă, apoi o suprafață stâncoasă și încețoșată."
       }
     },
     {
@@ -977,15 +1088,15 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Venus Test",
+        "title": "Test Venus",
         "quiz": {
-          "question": "Why is Venus the hottest planet in the solar system, even though Mercury is closer to the Sun?",
-          "explanation": "Venus's thick carbon dioxide atmosphere traps heat through the greenhouse effect, maintaining temperatures above 460°C.",
+          "question": "De ce Venus este cea mai fierbinte planetă din sistemul solar, deși Mercur este mai aproape de Soare?",
+          "explanation": "Atmosfera groasă de dioxid de carbon a lui Venus captează căldura prin efect de seră, menținând temperaturi de peste 460°C.",
           "options": [
-            "Because of permanently active volcanoes",
-            "Because of an extremely strong greenhouse effect",
-            "Because it has a highly elliptical orbit",
-            "Because of magnetic friction"
+            "Din cauza vulcanilor activi permanenți",
+            "Din cauza unui efect de seră extrem de puternic",
+            "Deoarece are o orbită foarte eliptică",
+            "Din cauza fricțiunii magnetice"
           ]
         }
       }
@@ -1000,6 +1111,10 @@
         "name": "NASA Science, Venus Facts",
         "url": "https://science.nasa.gov/venus/venus-facts/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe scurt: Luceafărul de pe cer",
+        "body": "După Lună, Venus este cel mai strălucitor obiect de pe cerul nopții. Norii săi groși, din acid sulfuric, reflectă foarte bine lumina Soarelui, motiv pentru care e numită „Luceafărul de dimineață” sau „de seară”."
       }
     },
     {
@@ -1015,8 +1130,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Venus rotates in the opposite direction to most planets.",
-        "body": "The sun rises in the west and sets in the east on Venus."
+        "title": "Venus se rotește în sens invers față de majoritatea planetelor.",
+        "body": "Soarele răsare la vest și apune la est pe Venus."
       }
     },
     {
@@ -1032,8 +1147,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "The atmospheric pressure at the surface of Venus is overwhelming.",
-        "body": "This is about 90 times greater than that on Earth, the equivalent of a kilometer deep in the ocean."
+        "title": "Presiunea atmosferică la suprafața lui Venus este covârșitoare.",
+        "body": "Aceasta este de circa 90 de ori mai mare decât cea de pe Pământ, echivalentul adâncimii de un kilometru în ocean."
       }
     },
     {
@@ -1047,6 +1162,10 @@
         "name": "NASA",
         "url": "https://science.nasa.gov/venus/venus-facts/",
         "license": "Public domain"
+      },
+      "en": {
+        "title": "Venus nu are niciun satelit și niciun inel.",
+        "body": "Alături de Mercur, este una dintre singurele două planete din sistemul solar care nu are nicio lună."
       }
     },
     {
@@ -1061,8 +1180,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Comets are lumps of cosmic ice, dust, and rock.",
-        "body": "When it approaches the Sun, the ice melts and forms a spectacular tail."
+        "title": "Cometele sunt bulgări de gheață cosmică, praf și rocă.",
+        "body": "Când se apropie de Soare, gheața se topește și formează o coadă spectaculoasă."
       }
     },
     {
@@ -1075,6 +1194,10 @@
         "name": "NASA Science, Comets",
         "url": "https://science.nasa.gov/solar-system/comets/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Cometa Halley revine aproximativ o dată la 76 de ani.",
+        "body": "A fost văzută ultima dată de pe Pământ în 1986 și se va întoarce în 2061 – unii oameni au șansa s-o vadă de două ori în viață."
       }
     },
     {
@@ -1094,6 +1217,11 @@
         "name": "NASA Image and Video Library, Cometa NEOWISE (C/2014 C3) în infraroșu",
         "url": "https://images-assets.nasa.gov/image/PIA18032/PIA18032~orig.jpg",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Cometa NEOWISE (C/2014 C3) în infraroșu",
+        "body": "Punctul luminos din centru este cometa găsită de telescopul spațial NEOWISE pe 14 februarie 2014.",
+        "mediaAlt": "Punct strălucitor roșu pe un fundal granulat de pixeli roșii și verzi."
       }
     },
     {
@@ -1113,6 +1241,11 @@
         "name": "NASA Image and Video Library, Misiunea Deep Impact, pregătită pentru lansare",
         "url": "https://images-assets.nasa.gov/video/ksc_112904_di_arrives/ksc_112904_di_arrives~orig.mp4",
         "license": "Public domain (NASA media usage guidelines)"
+      },
+      "en": {
+        "title": "Misiunea Deep Impact, pregătită pentru lansare",
+        "body": "Reportaj NASA din 2004. Sonda avea ca țintă cometa Tempel 1, pe care a ajuns să o lovească intenționat în iulie 2005.",
+        "mediaAlt": "Camion care transportă sonda, tehnicieni în sala curată și o animație a întâlnirii cu o cometă."
       }
     },
     {
@@ -1137,15 +1270,15 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Comet Test",
+        "title": "Test Comete",
         "quiz": {
-          "question": "What is the name of the distant region in the solar system where many long-period comets originate?",
-          "explanation": "The Oort Cloud is a hypothetical spherical shell of icy objects located at the extreme edge of the solar system.",
+          "question": "Cum se numește regiunea îndepărtată din sistemul solar de unde provin multe comete cu perioadă lungă?",
+          "explanation": "Norul lui Oort este o cochilie sferică ipotetică de obiecte înghețate situată la marginea extremă a sistemului solar.",
           "options": [
-            "Asteroid Belt",
-            "Oort Cloud",
-            "Alpha Centauri system",
-            "Kuiper–Gauss barrier"
+            "Centura de Asteroizi",
+            "Norul lui Oort",
+            "Sistemul Alpha Centauri",
+            "Bariera Kuiper-Gauss"
           ]
         }
       }
@@ -1160,6 +1293,10 @@
         "name": "NASA Science, Comets",
         "url": "https://science.nasa.gov/solar-system/comets/",
         "license": "Public domain (NASA); credit NASA"
+      },
+      "en": {
+        "title": "Pe scurt: De unde vin cometele?",
+        "body": "Majoritatea cometelor vin din două „rezervoare” îndepărtate: Centura Kuiper, dincolo de Neptun, și Norul lui Oort, un înveliș uriaș de corpuri înghețate aflat la marginea sistemului solar."
       }
     },
     {
@@ -1175,8 +1312,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "The tail of a comet always points in the direction opposite the Sun.",
-        "body": "The solar wind pushes cometary gases and dust away from the nucleus."
+        "title": "Coada unei comete indică întotdeauna în direcția opusă Soarelui.",
+        "body": "Vântul solar împinge gazele și praful cometar departe de nucleu."
       }
     },
     {
@@ -1192,8 +1329,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Many comets have highly elliptical orbits that take them deep into interstellar space.",
-        "body": "Some return to our solar system every few thousand years."
+        "title": "Multe comete au orbite puternic eliptice care le duc adânc în spațiul interstelor.",
+        "body": "Unele revin în sistemul nostru solar o dată la câteva mii de ani."
       }
     },
     {
@@ -1209,7 +1346,8 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "body": "It is made up of ice mixed with organic compounds and dark rock."
+        "body": "Acesta este format din gheață amestecată cu compuși organici și rocă întunecată.",
+        "title": "Nucleul unei comete este adesea descris ca un „bulgăre de zăpadă murdar”."
       }
     }
   ]
