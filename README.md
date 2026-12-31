@@ -29,6 +29,7 @@ Curio is an adaptive Android discovery and learning app. Its learning features w
 - **Secret Manager:** The Anthropic AI API key is securely stored in Google Cloud Secret Manager and accessed exclusively by Cloud Functions.
 
 ## Privacy Summary
+- **Learning data:** Progress, saved cards, notes and answers stay on the phone. They are excluded from cloud backup.
 - **Authentication:** User email addresses reside exclusively in Firebase Authentication and are never stored in Firestore documents.
 - **Forum Privacy:** User profiles (`users/{uid}`) are readable only by their respective owners and moderators.
 - **Data Moderation & Filtering:** Personal data (emails, phone numbers, CNPs) is detected on the server by fixed rules, before any AI call. Such posts are held for a moderator and never sent to the AI.
