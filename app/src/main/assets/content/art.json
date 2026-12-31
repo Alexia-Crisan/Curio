@@ -427,7 +427,7 @@
       "subcategoryId": "artic-28560",
       "type": "KNOWLEDGE",
       "title": "Privește mai atent: „Dormitorul”",
-      "body": "Această celebra pânză pictată de Vincent van Gogh în 1889 înfățișează camera sa din „Casa Galbenă” din Arles, Franța. Van Gogh a scris în scrisorile sale că a dorit ca acest tablou să transmită un sentiment absolut de odihnă și liniște, folosind culori simple, majore și contrastante: pereții violeți-pal, patul din lemn galben și cuvertura roșie aprinsă. Deși perspectiva părea intenționat deformată pentru a crea o atmosferă de vis și intimitate, liniile oblice ale mobilierului au fost gândite cu precizie pentru a da stabilitate camerei. Această versiune aflată la Chicago este una dintre cele trei replici pe care artistul le-a creat după originalul său.",
+      "body": "Această celebră pânză pictată de Vincent van Gogh în 1889 înfățișează camera sa din „Casa Galbenă” din Arles, Franța. Van Gogh a scris în scrisorile sale că a dorit ca acest tablou să transmită un sentiment absolut de odihnă și liniște, folosind culori simple, majore și contrastante: pereții violeți-pal, patul din lemn galben și cuvertura roșie aprinsă. Deși perspectiva părea intenționat deformată pentru a crea o atmosferă de vis și intimitate, liniile oblice ale mobilierului au fost gândite cu precizie pentru a da stabilitate camerei. Această versiune aflată la Chicago este una dintre cele trei replici pe care artistul le-a creat după originalul său.",
       "source": {
         "name": "Art Institute of Chicago, colecția online",
         "url": "https://www.artic.edu/artworks/28560",
@@ -435,8 +435,7 @@
         "attribution": "„Dormitorul”, Vincent van Gogh, Art Institute of Chicago"
       },
       "en": {
-        "title": "Take a closer look: „Dormitorul”",
-        "body": "This famous canvas painted by Vincent van Gogh in 1889 depicts his room in „Casa Galbenă” in Arles, France. Van Gogh wrote in his letters that he wanted the painting to convey a sense of absolute rest and tranquility, using simple, dominant, and contrasting colors: the pale purple walls, the yellow wooden bed, and the bright red bedspread. Although the perspective seems intentionally distorted to create an atmosphere of dreaminess and intimacy, the slanted lines of the furniture were carefully thought out to give the room stability. This version in Chicago is one of three replicas the artist created from his original."
+        "title": "Take a closer look: „Dormitorul”"
       }
     },
     {
@@ -911,7 +910,7 @@
       "subcategoryId": "met-459194",
       "type": "KNOWLEDGE",
       "title": "Privește mai atent: „The Last Supper, after Leonardo da Vinci”",
-      "body": "Acest desen fascinant realizat de Rembrandt van Rijn în jurul anilor 1634–1635 este o reinterpretare în tuș și creion a celebrei fresce „Cina cea de Taină” a lui Leonardo da Vinci. Rembrandt nu a încercat să o copieze slav, ci a studiat-o cu admirație, adaptând compoziția prin prisma propriei sale viziuni dramatice asupra luminii și a psihologiei umane. Artistul olandez a folosit linii expresive și umbre puternice pentru a accentua tensiunea momentului în care Iisus anunță că unul dintre apostoli îl va trăda. Această operă demonstrează profundul respect pe care marii maeștri ai Barocului olandez îl aveau față de moștenirea Renașterii italiene.",
+      "body": "Acest desen fascinant realizat de Rembrandt van Rijn în jurul anilor 1634–1635 este o reinterpretare în cretă roșie a celebrei picturi murale „Cina cea de Taină” a lui Leonardo da Vinci, realizată după o gravură timpurie. Rembrandt nu a încercat să o copieze întocmai, ci a studiat-o cu admirație, adaptând compoziția prin prisma propriei sale viziuni dramatice asupra luminii și a psihologiei umane. Artistul olandez a folosit linii expresive și umbre puternice pentru a accentua tensiunea momentului în care Iisus anunță că unul dintre apostoli îl va trăda. Această operă demonstrează profundul respect pe care marii maeștri ai Barocului olandez îl aveau față de moștenirea Renașterii italiene.",
       "source": {
         "name": "Metropolitan Museum of Art, colecția online",
         "url": "https://www.metmuseum.org/art/collection/search/459194",
@@ -919,8 +918,7 @@
         "attribution": "„The Last Supper, after Leonardo da Vinci”, Rembrandt (Rembrandt van Rijn), Metropolitan Museum of Art"
       },
       "en": {
-        "title": "Take a closer look: „The Last Supper, after Leonardo da Vinci”",
-        "body": "This fascinating drawing by Rembrandt van Rijn, circa 1634–1635, is a reinterpretation in ink and pencil of Leonardo da Vinci's famous fresco „Cina cea de Taină” . Rembrandt did not attempt to copy it slavishly, but rather studied it with admiration, adapting the composition through the prism of his own dramatic vision of light and human psychology. The Dutch artist used expressive lines and strong shadows to heighten the tension of the moment when Jesus announces that one of his apostles will betray him. This work demonstrates the deep respect that the great masters of the Dutch Baroque had for the heritage of the Italian Renaissance."
+        "title": "Take a closer look: „The Last Supper, after Leonardo da Vinci”"
       }
     }
   ]

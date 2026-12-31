@@ -25,7 +25,7 @@ class VideoCardTest {
             type = ContentType.VIDEO,
             title = "Test Video",
             body = "Test body",
-            mediaUrl = "asset:///content/media/space/mars/video.mp4",
+            mediaUrl = "asset:///content/media/mars/video.mp4",
             mediaAlt = "Test alt",
             source = Source("NASA", "https://nasa.gov", "PD", "NASA")
         )

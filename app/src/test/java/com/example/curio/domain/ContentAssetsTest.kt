@@ -35,6 +35,19 @@ class ContentAssetsTest {
     }
 
     @Test
+    fun everyMediaFileIsUsedByACard() {
+        val used = result.index.discoveries.mapNotNull { it.mediaUrl }
+            .map { it.removePrefix(ContentLoader.IMAGE_ROOT).removePrefix(ContentLoader.VIDEO_ROOT) }
+            .toSet()
+        val mediaDir = File(contentDir, "media")
+        val unused = mediaDir.walkTopDown().filter { it.isFile }
+            .map { it.relativeTo(mediaDir).invariantSeparatorsPath }
+            .filter { it !in used }
+            .toList()
+        assertTrue("Media files no card uses:\n" + unused.joinToString("\n"), unused.isEmpty())
+    }
+
+    @Test
     fun eachThemeFileIsNamedAfterItsThemeId() {
         val wrong = jsonFiles.mapNotNull { f ->
             val themes = ContentLoader.load(listOf(contentFile(f))).index.themes
