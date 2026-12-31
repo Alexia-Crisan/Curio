@@ -93,11 +93,14 @@
 | AC-F10 | Approved threads and replies are counted per user by the server only | `stats.test.ts`, rules tests "social counters" | Step 1 checks 7–8 | `stats.ts`, `threadStats`, `replyStats` |
 | AC-F11 | A moderator can approve and reject from the queue | rules test "a moderator decision may not add other fields" | Step 1 check 6 | `FirestoreForumRepository.setStatus` |
 | AC-F13 | Only moderators can list the replies held for review | `firestore.rules.test.ts` | - | `match /{path=**}/replies/{r}` |
+| AC-F15 | A post never stays in review for ever when a report or a reply arrives during the check, and a text that changed is never approved unchecked | `outcome.test.ts` | - | `writeOutcome` |
+| AC-F16 | Each person gets at most 30 automatic checks a day, edits included; later posts wait for a moderator | `moderate.test.ts`, `outcome.test.ts` | - | `MAX_CHECKS_PER_DAY`, `moderationUsage` |
 | AC-U9  | Opening the app goes straight to the feed (onboarding only on a fresh install), with the right theme from the first frame | `StartupViewModelTest` | 5 cold starts; dark theme; fresh install | `StartupViewModel`, `installSplashScreen` |
 | AC-P2  | A profile accepts only its own name (1–40) and themes; role and stats cannot be self-edited | `firestore.rules.test.ts` | – | `firestore.rules` |
 | AC-P3  | Only accounts with a verified e-mail can post | `firestore.rules.test.ts`, `FirestoreForumRepository` | Steps 2.8.2–3 | `verified()`, `FirestoreForumRepository` |
 | AC-P4  | Deleting an account removes the profile and private posts and anonymises public ones | `accountCleanup.test.ts` | Step 2.8.5 | `onUserDeleted` |
 | AC-P5  | An author can edit only the text and source of a post; counters, dates and moderation are protected | `firestore.rules.test.ts` | Edit your own discussion: it goes back to review | `authorEdit`, `freshPost` |
+| AC-P6  | Learning data and notes stay on the phone: they are left out of the cloud backup | `BackupRulesTest.nothingIsCopiedToTheCloud` | Uninstall and install again: the app starts empty | `data_extraction_rules.xml`, `backup_rules.xml` |
 
 ## Gaps
 - Art theme images and their Romanian alt text with TalkBack.
