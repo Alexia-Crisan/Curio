@@ -4,7 +4,7 @@ import {
   assertFails, assertSucceeds, initializeTestEnvironment, RulesTestEnvironment,
 } from "@firebase/rules-unit-testing";
 import {
-  collection, deleteDoc, doc, getDoc, getDocs, query, setDoc, updateDoc, where,
+  collection, collectionGroup, deleteDoc, deleteField, doc, getDoc, getDocs, orderBy, query, serverTimestamp, setDoc, updateDoc, where,
 } from "firebase/firestore";
 
 let env: RulesTestEnvironment;
@@ -22,6 +22,9 @@ const thread = (over: Record<string, unknown> = {}) => ({
   createdAt: 1,
   ...over,
 });
+
+// What the app sends: the rules accept only the server's date.
+const newThread = (over: Record<string, unknown> = {}) => thread({ createdAt: serverTimestamp(), ...over });
 
 const as = (uid: string) => env.authenticatedContext(uid).firestore();
 const asVerified = (uid: string) => env.authenticatedContext(uid, { email_verified: true }).firestore();
@@ -123,22 +126,31 @@ describe("users", () => {
 
 describe("threads: create", () => {
   it("a signed-out visitor cannot create a thread", async () => {
-    await assertFails(setDoc(doc(anon(), "threads/t1"), thread()));
+    await assertFails(setDoc(doc(anon(), "threads/t1"), newThread()));
   });
   it("an unverified signed-in user cannot create a thread", async () => {
-    await assertFails(setDoc(doc(as("alice"), "threads/t1"), thread()));
+    await assertFails(setDoc(doc(as("alice"), "threads/t1"), newThread()));
   });
   it("a verified user can create a pending thread as themselves", async () => {
-    await assertSucceeds(setDoc(doc(asVerified("alice"), "threads/t1"), thread()));
+    await assertSucceeds(setDoc(doc(asVerified("alice"), "threads/t1"), newThread()));
   });
   it("a verified user cannot publish directly or post as someone else", async () => {
-    await assertFails(setDoc(doc(asVerified("alice"), "threads/t1"), thread({ status: "approved" })));
-    await assertFails(setDoc(doc(asVerified("alice"), "threads/t2"), thread({ authorUid: "bob" })));
+    await assertFails(setDoc(doc(asVerified("alice"), "threads/t1"), newThread({ status: "approved" })));
+    await assertFails(setDoc(doc(asVerified("alice"), "threads/t2"), newThread({ authorUid: "bob" })));
   });
   it("lengths and the source link are checked", async () => {
-    await assertFails(setDoc(doc(asVerified("alice"), "threads/t1"), thread({ title: "x".repeat(121) })));
-    await assertFails(setDoc(doc(asVerified("alice"), "threads/t2"), thread({ body: "x".repeat(2001) })));
-    await assertFails(setDoc(doc(asVerified("alice"), "threads/t3"), thread({ sourceUrl: "http://exemplu.ro" })));
+    await assertFails(setDoc(doc(asVerified("alice"), "threads/t1"), newThread({ title: "x".repeat(121) })));
+    await assertFails(setDoc(doc(asVerified("alice"), "threads/t2"), newThread({ body: "x".repeat(2001) })));
+    await assertFails(setDoc(doc(asVerified("alice"), "threads/t3"), newThread({ sourceUrl: "http://exemplu.ro" })));
+  });
+});
+
+describe("threads: server-owned fields on create", () => {
+  it("a new post cannot be back-dated, start with counters or carry extra fields", async () => {
+    const bad = [{ createdAt: 1 }, { reportCount: -5 }, { replyCount: 3 }, { moderation: { by: "mod" } }, { authorName: "x".repeat(41) }];
+    for (const [i, over] of bad.entries()) {
+      await assertFails(setDoc(doc(asVerified("alice"), `threads/b${i}`), newThread(over)));
+    }
   });
 });
 
@@ -165,12 +177,25 @@ describe("threads: read", () => {
 describe("threads: update and delete", () => {
   it("an author's edit must go back to pending", async () => {
     await seed("threads/a", thread({ status: "approved" }));
-    await assertFails(updateDoc(doc(as("alice"), "threads/a"), { body: "Text nou." }));
-    await assertSucceeds(updateDoc(doc(as("alice"), "threads/a"), { body: "Text nou.", status: "pending" }));
+    await assertFails(updateDoc(doc(asVerified("alice"), "threads/a"), { body: "Text nou." }));
+    await assertSucceeds(updateDoc(doc(asVerified("alice"), "threads/a"), {
+      body: "Text nou.", status: "pending", sourceUrl: deleteField(), editedAt: serverTimestamp(),
+    }));
+  });
+  it("editing requires a verified e-mail", async () => {
+    await seed("threads/a", thread({ status: "approved" }));
+    await assertFails(updateDoc(doc(as("alice"), "threads/a"), { body: "Text nou.", status: "pending" }));
+  });
+  it("an author cannot touch counters, the date, the theme or the moderation result", async () => {
+    await seed("threads/a", thread({ status: "approved", reportCount: 2 }));
+    const extras = [{ reportCount: 0 }, { replyCount: 99 }, { createdAt: 0 }, { themeId: "art" }, { authorName: "Mod" }, { moderation: { by: "mod" } }];
+    for (const extra of extras) {
+      await assertFails(updateDoc(doc(asVerified("alice"), "threads/a"), { body: "Text nou.", status: "pending", ...extra }));
+    }
   });
   it("someone else cannot edit the thread", async () => {
     await seed("threads/a", thread({ status: "approved" }));
-    await assertFails(updateDoc(doc(as("bob"), "threads/a"), { body: "x", status: "pending" }));
+    await assertFails(updateDoc(doc(asVerified("bob"), "threads/a"), { body: "x", status: "pending" }));
   });
   it("a moderator can change only status and moderation", async () => {
     await seed("threads/p", thread({ status: "needs_review" }));
@@ -189,16 +214,31 @@ describe("threads: update and delete", () => {
 describe("replies and reports", () => {
   it("a reply requires a verified user", async () => {
     await seed("threads/a", thread({ status: "approved" }));
-    const r = { authorUid: "bob", authorName: "Bob", body: "Și au și pietre.", status: "pending", reportCount: 0, createdAt: 2 };
+    const r = { authorUid: "bob", authorName: "Bob", body: "Și au și pietre.", status: "pending", reportCount: 0, createdAt: serverTimestamp() };
     await assertFails(setDoc(doc(as("bob"), "threads/a/replies/r1"), r));
     await assertSucceeds(setDoc(doc(asVerified("bob"), "threads/a/replies/r1"), r));
     await assertFails(setDoc(doc(asVerified("bob"), "threads/a/replies/r2"), { ...r, status: "approved" }));
     await assertFails(getDoc(doc(as("alice"), "threads/a/replies/r1")));
   });
+  it("an author edits only the text of a reply", async () => {
+    await seed("threads/a", thread({ status: "approved" }));
+    await seed("threads/a/replies/r1", { authorUid: "bob", authorName: "Bob", body: "Unu.", status: "approved", reportCount: 2, createdAt: 2 });
+    await assertSucceeds(updateDoc(doc(asVerified("bob"), "threads/a/replies/r1"), { body: "Doi.", status: "pending", editedAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(asVerified("bob"), "threads/a/replies/r1"), { body: "Trei.", status: "pending", reportCount: 0 }));
+  });
+  it("only a moderator can list held replies from all discussions", async () => {
+    await seed("threads/a", thread({ status: "approved" }));
+    await seed("threads/a/replies/r1", { authorUid: "bob", authorName: "Bob", body: "0722 123 456", status: "needs_review", reportCount: 0, createdAt: 2 });
+    const held = (uid: string) => query(collectionGroup(as(uid), "replies"), where("status", "==", "needs_review"), orderBy("createdAt"));
+    await assertSucceeds(getDocs(held("mod")));
+    await assertFails(getDocs(held("alice")));
+  });
   it("anyone signed in can report, only moderators read reports", async () => {
-    const rep = { reporterUid: "bob", path: "threads/a", reason: "jignire", createdAt: 3 };
+    const rep = { reporterUid: "bob", path: "threads/a", reason: "jignire", createdAt: serverTimestamp() };
     await assertSucceeds(setDoc(doc(as("bob"), "reports/x"), rep));
     await assertFails(setDoc(doc(as("bob"), "reports/y"), { ...rep, reporterUid: "alice" }));
+    await assertFails(setDoc(doc(as("bob"), "reports/z"), { ...rep, path: "users/alice" }));
+    await assertFails(setDoc(doc(as("bob"), "reports/w"), { ...rep, reason: "x".repeat(501) }));
     await assertFails(getDoc(doc(as("bob"), "reports/x")));
     await assertSucceeds(getDoc(doc(as("mod"), "reports/x")));
   });
