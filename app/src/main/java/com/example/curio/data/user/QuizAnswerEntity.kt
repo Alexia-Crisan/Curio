@@ -27,4 +27,7 @@ interface QuizAnswerDao {
 
     @Query("SELECT * FROM quiz_answer")
     fun observeAll(): Flow<List<QuizAnswerEntity>>
+
+    @Query("DELETE FROM quiz_answer")
+    suspend fun deleteAll()
 }

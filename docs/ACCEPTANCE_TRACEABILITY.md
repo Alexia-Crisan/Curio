@@ -69,6 +69,8 @@
 | AC-R20 | One optional review card per day (wrong quiz at +1/+3/+7 days, detail read at +7), never counted for the day | `ReviewScheduleTest`, `FeedAssemblerReviewTest`, `ProgressReviewTest` | B10 checks 5–6 | `FeedRecommender.reviewCard`, `ViewSource.REVIEW` |
 | AC-R21 | A short "why this" line explains the pick, in RO and EN, read by TalkBack | `FeedReasonLineTest` | B10 checks 4, 7, 8 | `reason_*`, `FeedCards` |
 | AC-R22 | Updating the app keeps all user data (database 2 → 3) | `RoomMigrationTest.migrate2To3`, `RoomMigrationTest.openAfterMigration` | B10 check 1 | `MIGRATION_2_3`, `fallbackToDestructiveMigrationOnDowngrade` |
+| AC-R23 | The "why this" line keeps the topic name after leaving the app and after a restart | `DayPlanRepositoryTest.theStoredReasonKeepsTheTopicName` | Leave and reopen the app on a "Continui ..." day | `DayPlanRepository`, `named` |
+| AC-R24 | The review card counts days from the mistake or the reading, stays all day, and never repeats another card | `ReviewCardRulesTest` | Wrong quiz answer, next day, restart the app | `FeedRecommender.reviewCard`, `FeedAssembler` |
 | AC-D1  | Finishing today's 6th card shows a "Zi completă" overlay with topic and streak, plus the vibration | `DayCompleteCelebrationTest`, `FeedViewModelTest` | Step 8.2 | `DayCompleteCelebration`, `FeedEvent.DayCompleted` |
 | AC-D2  | For the rest of the day the feed shows green segments and a "Zi completă" chip | none | Step 8.4 | `SegmentedProgress(complete)`, `todayComplete` |
 | AC-D3  | The Full-day badge banner waits for the overlay and is never lost | `UnlockBannerHostTest` | Step 8.3 | `UnlockBannerHost(paused)` |

@@ -107,7 +107,7 @@ object FeedRecommender {
     ): ReviewPick? {
         val candidates = mutableListOf<Triple<String, LocalDate, ReviewReason>>().apply {
             // 1. Quizzes
-            val quizByDiscovery = signals.quizAnswers.groupBy { it.discoveryId }
+            val quizByDiscovery = signals.quizAnswers.filter { it.date.isBefore(date) }.groupBy { it.discoveryId }
             for ((discoveryId, answers) in quizByDiscovery) {
                 val card = cards[discoveryId] ?: continue
                 if (card.topicId == todaysTopicId) continue
@@ -127,7 +127,7 @@ object FeedRecommender {
 
                 for (step in steps) {
                     val dueDate = wrongDate.plusDays(step)
-                    val reviewDates = signals.reviewShownDates[discoveryId].orEmpty()
+                    val reviewDates = signals.reviewShownDates[discoveryId].orEmpty().filter { it.isBefore(date) }
                     val done = reviewDates.any { !it.isBefore(dueDate) }
                     if (step == 7L && done) {
                         isDone7 = true
@@ -143,7 +143,7 @@ object FeedRecommender {
 
                 if (isDone7) continue
                 if (dueTodayDate != null) {
-                    val daysAgo = ChronoUnit.DAYS.between(dueTodayDate, date).toInt()
+                    val daysAgo = ChronoUnit.DAYS.between(wrongDate, date).toInt()
                     add(Triple(discoveryId, dueTodayDate, ReviewReason.WrongQuiz(daysAgo)))
                 }
             }
@@ -154,12 +154,12 @@ object FeedRecommender {
                 if (card.topicId == todaysTopicId) continue
                 if (card.type != ContentType.KNOWLEDGE) continue
 
-                val reviewDates = signals.reviewShownDates[discoveryId].orEmpty()
+                val reviewDates = signals.reviewShownDates[discoveryId].orEmpty().filter { it.isBefore(date) }
                 if (reviewDates.isNotEmpty()) continue
 
                 val dueDate = firstReadDate.plusDays(7)
                 if (dueDate <= date) {
-                    val daysAgo = ChronoUnit.DAYS.between(dueDate, date).toInt()
+                    val daysAgo = ChronoUnit.DAYS.between(firstReadDate, date).toInt()
                     add(Triple(discoveryId, dueDate, ReviewReason.DetailRead(daysAgo)))
                 }
             }

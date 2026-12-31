@@ -19,12 +19,15 @@ class DayPlanRepository(
     private val choices = db.dayChoiceDao()
     private val views = db.viewEventDao()
 
-    suspend fun peek(date: LocalDate): DayChoice? = choices.find(date.toString())?.toDomain()
+    private fun DayChoiceEntity.named(): DayChoice =
+        toDomain(contentIndex.topics.firstOrNull { it.id == topicId }?.title.orEmpty())
+
+    suspend fun peek(date: LocalDate): DayChoice? = choices.find(date.toString())?.named()
 
     suspend fun ensureToday(themeId: String, topicIds: List<String>, mode: DailyMode): DayPlan = db.withTransaction {
         val today = LocalDate.now(clock)
         val key = today.toString()
-        val existing = choices.find(key)?.toDomain()
+        val existing = choices.find(key)?.named()
         val locked = views.completedFeedCount(key) > 0
 
         if (existing != null) {
@@ -54,7 +57,7 @@ class DayPlanRepository(
             }
             DailyMode.SURPRISE -> {
                 val avoid = if (TopicConfig.SURPRISE_AVOIDS_YESTERDAY) {
-                    choices.find(today.minusDays(1).toString())?.toDomain()?.topicId
+                    choices.find(today.minusDays(1).toString())?.named()?.topicId
                 } else {
                     null
                 }
@@ -86,7 +89,7 @@ class DayPlanRepository(
         val key = today.toString()
 
         if (views.completedFeedCount(key) > 0) {
-            choices.find(key)?.toDomain()?.let { return@withTransaction DayPlan.Ready(it, settingsLocked = true) }
+            choices.find(key)?.named()?.let { return@withTransaction DayPlan.Ready(it, settingsLocked = true) }
         }
         val choice = DayChoice(today, themeId, topicId, DailyMode.CHOOSE, null)
         choices.upsert(choice.toEntity())

@@ -63,9 +63,13 @@ class ResetProgressTest {
             tracker.leave(t).forEach { sink.record(it) }
         }
         userActivity.setSaved("a1", true, ViewSource.FEED)
+        db.quizAnswerDao().upsert(QuizAnswerEntity("a1", "2026-10-26", false, 1L))
+        db.shareEventDao().insert(ShareEventEntity(discoveryId = "a1", sharedAt = 1L))
 
         userActivity.resetAll()
 
+        assertEquals(0, count("quiz_answer"))
+        assertEquals(0, count("share_event"))
         assertEquals(0, count("view_event"))
         assertEquals(0, count("day_choice"))
         assertEquals(0, count("saved_discovery"))

@@ -19,7 +19,8 @@ object UserSignalsBuilder {
         val notedIds = notesList.filter { it.note.isNotBlank() }.map { it.discoveryId }.toSet()
         val detailReadDates = viewEvents
             .filter { it.detailDwellMs > 0 }
-            .associate { it.discoveryId to LocalDate.parse(it.date) }
+            .groupBy({ it.discoveryId }, { LocalDate.parse(it.date) })
+            .mapValues { (_, dates) -> dates.min() }
 
         val quizAnswers = quizEntities.map {
             QuizAnswer(it.discoveryId, LocalDate.parse(it.date), it.correct, it.answeredAt)
