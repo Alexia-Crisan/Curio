@@ -96,16 +96,12 @@
       "id": "space.mars.fact.02",
       "subcategoryId": "mars",
       "type": "FACT",
-      "title": "Detalii fascinante despre Marte.",
-      "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru.",
+      "title": "Apusurile pe Marte sunt de un albastru straniu.",
+      "body": "Particulele de praf fin din atmosferă permit luminii albastre să pătrundă mai eficient în jurul Soarelui, în timp ce restul cerului capătă o nuanță ruginie.",
       "source": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/mars/facts/",
-        "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "Fascinating details about Mars.",
-        "body": "Space exploration continues to reveal fundamental secrets about our universe."
+        "name": "NASA Photojournal",
+        "url": "https://science.nasa.gov/photojournal/the-sun-sets-on-mars/",
+        "license": "Public domain (NASA); credit NASA/JPL/Texas A&M/Cornell"
       }
     },
     {
@@ -195,16 +191,12 @@
       "id": "space.mars.know.01",
       "subcategoryId": "mars",
       "type": "KNOWLEDGE",
-      "title": "Pe scurt: Marte",
-      "body": "Informații esențiale rezumate pentru înțelegerea rapidă a fenomenului.",
+      "title": "Pe scurt: De ce este Marte roșu?",
+      "body": "Solul marțian este bogat în oxid de fier, adică rugină fină. Praful ridicat de vânturile puternice colorează cerul și peisajul în tonuri cărămizii.",
       "source": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/mars/facts/",
-        "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "In short: Mars",
-        "body": "Essential information summarized for quick understanding of the phenomenon."
+        "name": "NASA/JPL-Caltech, Mars at a Glance",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/insight/launch/facts/mars-at-a-glance",
+        "license": "Public domain (NASA); credit NASA/JPL-Caltech"
       }
     },
     {
@@ -278,16 +270,12 @@
       "id": "space.moon.fact.02",
       "subcategoryId": "moon",
       "type": "FACT",
-      "title": "Detalii fascinante despre Luna.",
-      "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru.",
+      "title": "Aceeași emisferă a Lunii este mereu îndreptată spre Pământ.",
+      "body": "Datorită rotației sincrone, perioada de rotație a Lunii în jurul axei sale este egală cu perioada sa de revoluție în jurul Pământului.",
       "source": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/moon/facts/",
+        "name": "NASA Science, Tidal Locking",
+        "url": "https://science.nasa.gov/moon/tidal-locking/",
         "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "Fascinating details about the Moon.",
-        "body": "Space exploration continues to reveal fundamental secrets about our universe."
       }
     },
     {
@@ -377,16 +365,12 @@
       "id": "space.moon.know.01",
       "subcategoryId": "moon",
       "type": "KNOWLEDGE",
-      "title": "Pe scurt: Luna",
-      "body": "Informații esențiale rezumate pentru înțelegerea rapidă a fenomenului.",
+      "title": "Pe scurt: Cum s-a format Luna?",
+      "body": "Teoria predominantă spune că un corp de mărimea lui Marte, numit Theia, s-a ciocnit cu Pământul primar, iar resturile rezultate s-au comasat formând Luna.",
       "source": {
-        "name": "NASA Science",
+        "name": "NASA Science, Moon Facts",
         "url": "https://science.nasa.gov/moon/facts/",
         "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "In short: The Moon",
-        "body": "Essential information summarized for quick understanding of the phenomenon."
       }
     },
     {
@@ -411,7 +395,7 @@
       "subcategoryId": "moon",
       "type": "FACT",
       "bonus": true,
-      "title": "Cratererele lunare sunt păstrate intacte timp de miliarde de ani.",
+      "title": "Craterele lunare sunt păstrate intacte timp de miliarde de ani.",
       "body": "Lipsa vântului și a apei înseamnă că eroziunea este aproape inexistentă.",
       "source": {
         "name": "NASA Science",
@@ -419,7 +403,6 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Lunar craters are preserved intact for billions of years.",
         "body": "The lack of wind and water means that erosion is almost non-existent."
       }
     },
@@ -460,16 +443,12 @@
       "id": "space.sun.fact.02",
       "subcategoryId": "sun",
       "type": "FACT",
-      "title": "Detalii fascinante despre Soarele.",
-      "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru.",
+      "title": "Soarele este cam la jumătatea vieții sale.",
+      "body": "Are în jur de 4,6 miliarde de ani și mai are combustibil pentru încă aproximativ 5 miliarde de ani.",
       "source": {
-        "name": "NASA Science",
+        "name": "NASA",
         "url": "https://science.nasa.gov/sun/facts/",
-        "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "Fascinating details about the Sun.",
-        "body": "Space exploration continues to reveal fundamental secrets about our universe."
+        "license": "Public domain"
       }
     },
     {
@@ -559,16 +538,12 @@
       "id": "space.sun.know.01",
       "subcategoryId": "sun",
       "type": "KNOWLEDGE",
-      "title": "Pe scurt: Soarele",
-      "body": "Informații esențiale rezumate pentru înțelegerea rapidă a fenomenului.",
+      "title": "Pe scurt: Ciclul solar",
+      "body": "Soarele trece printr-un ciclu de activitate de aproximativ 11 ani, marcat de variații în numărul de pete solare, erupții și furtuni geomagnetice.",
       "source": {
-        "name": "NASA Science",
+        "name": "NASA Science, Sun Facts",
         "url": "https://science.nasa.gov/sun/facts/",
         "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "In short: The Sun",
-        "body": "Essential information summarized for quick understanding of the phenomenon."
       }
     },
     {
@@ -577,15 +552,14 @@
       "type": "FACT",
       "bonus": true,
       "title": "Lumina de la Soare ajunge la Pământ în aproximativ opt minute.",
-      "body": "Fotoni călătoresc 150 de milioane de kilometri prin vidul cosmic.",
+      "body": "Fotonii călătoresc 150 de milioane de kilometri prin vidul cosmic.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/sun/facts/",
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "Light from the Sun reaches Earth in about eight minutes.",
-        "body": "Photons travel 150 million kilometers through the cosmic vacuum."
+        "title": "Light from the Sun reaches Earth in about eight minutes."
       }
     },
     {
@@ -594,15 +568,14 @@
       "type": "FACT",
       "bonus": true,
       "title": "Soarele generează energie prin fuziune nucleară în nucleul său.",
-      "body": "Miliarde de tone de hidrogen sunt transformate în heliu în fiecare secundă.",
+      "body": "Aproximativ 600 de milioane de tone de hidrogen sunt transformate în heliu în fiecare secundă.",
       "source": {
         "name": "NASA Science",
         "url": "https://science.nasa.gov/sun/facts/",
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "The sun generates energy through nuclear fusion in its core.",
-        "body": "Billions of tons of hydrogen are converted into helium every second."
+        "title": "The sun generates energy through nuclear fusion in its core."
       }
     },
     {
@@ -642,16 +615,12 @@
       "id": "space.jupiter.fact.02",
       "subcategoryId": "jupiter",
       "type": "FACT",
-      "title": "Detalii fascinante despre Jupiter.",
-      "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru.",
+      "title": "O zi pe Jupiter durează doar aproximativ 10 ore.",
+      "body": "Deși este cea mai mare planetă din sistemul solar, Jupiter se rotește cel mai repede: o zi durează circa 9,9 ore, de aproximativ 2,4 ori mai puțin decât una pe Pământ.",
       "source": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/jupiter/facts/",
+        "name": "NASA Science, Jupiter Facts",
+        "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
         "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "Fascinating details about Jupiter.",
-        "body": "Space exploration continues to reveal fundamental secrets about our universe."
       }
     },
     {
@@ -741,16 +710,12 @@
       "id": "space.jupiter.know.01",
       "subcategoryId": "jupiter",
       "type": "KNOWLEDGE",
-      "title": "Pe scurt: Jupiter",
-      "body": "Informații esențiale rezumate pentru înțelegerea rapidă a fenomenului.",
+      "title": "Pe scurt: Ganymede, cel mai mare satelit din sistemul solar",
+      "body": "Ganymede, unul dintre sateliții lui Jupiter, este mai mare chiar decât planeta Mercur și este singurul satelit cunoscut care are propriul câmp magnetic.",
       "source": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/jupiter/facts/",
+        "name": "NASA Science, Jupiter Facts",
+        "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
         "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "In short: Jupiter",
-        "body": "Essential information summarized for quick understanding of the phenomenon."
       }
     },
     {
@@ -824,16 +789,12 @@
       "id": "space.saturn.fact.02",
       "subcategoryId": "saturn",
       "type": "FACT",
-      "title": "Detalii fascinante despre Saturn.",
-      "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru.",
+      "title": "Un an pe Saturn durează aproape 29,5 ani tereștri.",
+      "body": "În schimb, o zi este foarte scurtă: Saturn face o rotație completă în jurul axei sale în aproximativ 10,7 ore.",
       "source": {
-        "name": "NASA Science",
+        "name": "NASA Science, Saturn Facts",
         "url": "https://science.nasa.gov/saturn/facts/",
         "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "Fascinating details about Saturn.",
-        "body": "Space exploration continues to reveal fundamental secrets about our universe."
       }
     },
     {
@@ -923,16 +884,12 @@
       "id": "space.saturn.know.01",
       "subcategoryId": "saturn",
       "type": "KNOWLEDGE",
-      "title": "Pe scurt: Saturn",
-      "body": "Informații esențiale rezumate pentru înțelegerea rapidă a fenomenului.",
+      "title": "Pe scurt: Titan, luna cu lacuri de metan",
+      "body": "Titan, cel mai mare satelit al lui Saturn, are o atmosferă densă și lacuri și mări de metan și etan lichid – singurul loc în afară de Pământ cu lichide stabile la suprafață.",
       "source": {
-        "name": "NASA Science",
+        "name": "NASA Science, Saturn Facts",
         "url": "https://science.nasa.gov/saturn/facts/",
         "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "In short: Saturn",
-        "body": "Essential information summarized for quick understanding of the phenomenon."
       }
     },
     {
@@ -957,16 +914,12 @@
       "subcategoryId": "saturn",
       "type": "FACT",
       "bonus": true,
-      "title": "Titan, cel mai mare satelit al lui Saturn, are o atmosferă densă.",
-      "body": "Este singurul corp ceresc cunoscut în afara Pământului care are lacuri și râuri de lichide la suprafață.",
+      "title": "Luna Enceladus aruncă gheizere de apă în spațiu.",
+      "body": "Prin crăpăturile de la polul sud al lui Enceladus țâșnesc jeturi de vapori și cristale de gheață, provenite dintr-un ocean ascuns sub suprafață.",
       "source": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/saturn/facts/",
-        "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "Titan, Saturn's largest satellite, has a dense atmosphere.",
-        "body": "It is the only known celestial body outside of Earth that has lakes and rivers of liquid on its surface."
+        "name": "NASA",
+        "url": "https://science.nasa.gov/saturn/moons/enceladus/",
+        "license": "Public domain"
       }
     },
     {
@@ -1006,16 +959,12 @@
       "id": "space.venus.fact.02",
       "subcategoryId": "venus",
       "type": "FACT",
-      "title": "Detalii fascinante despre Venus.",
-      "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru.",
+      "title": "Pe Venus, o zi durează mai mult decât un an.",
+      "body": "Venus are nevoie de aproximativ 243 de zile terestre ca să se rotească o dată în jurul axei sale, dar doar de circa 225 de zile ca să înconjoare Soarele.",
       "source": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/venus/facts/",
+        "name": "NASA Science, Venus Facts",
+        "url": "https://science.nasa.gov/venus/venus-facts/",
         "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "Fascinating details about Venus.",
-        "body": "Space exploration continues to reveal fundamental secrets about our universe."
       }
     },
     {
@@ -1105,16 +1054,12 @@
       "id": "space.venus.know.01",
       "subcategoryId": "venus",
       "type": "KNOWLEDGE",
-      "title": "Pe scurt: Venus",
-      "body": "Informații esențiale rezumate pentru înțelegerea rapidă a fenomenului.",
+      "title": "Pe scurt: Luceafărul de pe cer",
+      "body": "După Lună, Venus este cel mai strălucitor obiect de pe cerul nopții. Norii săi groși, din acid sulfuric, reflectă foarte bine lumina Soarelui, motiv pentru care e numită „Luceafărul de dimineață” sau „de seară”.",
       "source": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/venus/facts/",
+        "name": "NASA Science, Venus Facts",
+        "url": "https://science.nasa.gov/venus/venus-facts/",
         "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "In short: Venus",
-        "body": "Essential information summarized for quick understanding of the phenomenon."
       }
     },
     {
@@ -1156,16 +1101,12 @@
       "subcategoryId": "venus",
       "type": "FACT",
       "bonus": true,
-      "title": "Venus este cel mai luminos obiect ceresc natural de pe cerul nocturn după Lună.",
-      "body": "Din acest motiv este adesea numită Steaua de Dimineață sau Luceafărul.",
+      "title": "Venus nu are niciun satelit și niciun inel.",
+      "body": "Alături de Mercur, este una dintre singurele două planete din sistemul solar care nu are nicio lună.",
       "source": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/venus/facts/",
-        "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "Venus is the brightest natural celestial object in the night sky after the Moon.",
-        "body": "For this reason it is often called the Morning Star or the Dawn Star."
+        "name": "NASA",
+        "url": "https://science.nasa.gov/venus/venus-facts/",
+        "license": "Public domain"
       }
     },
     {
@@ -1188,16 +1129,12 @@
       "id": "space.comets.fact.02",
       "subcategoryId": "comets",
       "type": "FACT",
-      "title": "Detalii fascinante despre Comete.",
-      "body": "Explorarea spațială continuă să dezvăluie secrete fundamentale despre universul nostru.",
+      "title": "Cometa Halley revine aproximativ o dată la 76 de ani.",
+      "body": "A fost văzută ultima dată de pe Pământ în 1986 și se va întoarce în 2061 – unii oameni au șansa s-o vadă de două ori în viață.",
       "source": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/comets/facts/",
+        "name": "NASA Science, Comets",
+        "url": "https://science.nasa.gov/solar-system/comets/",
         "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "Fascinating details about Comets.",
-        "body": "Space exploration continues to reveal fundamental secrets about our universe."
       }
     },
     {
@@ -1287,16 +1224,12 @@
       "id": "space.comets.know.01",
       "subcategoryId": "comets",
       "type": "KNOWLEDGE",
-      "title": "Pe scurt: Comete",
-      "body": "Informații esențiale rezumate pentru înțelegerea rapidă a fenomenului.",
+      "title": "Pe scurt: De unde vin cometele?",
+      "body": "Majoritatea cometelor vin din două „rezervoare” îndepărtate: Centura Kuiper, dincolo de Neptun, și Norul lui Oort, un înveliș uriaș de corpuri înghețate aflat la marginea sistemului solar.",
       "source": {
-        "name": "NASA Science",
-        "url": "https://science.nasa.gov/comets/facts/",
+        "name": "NASA Science, Comets",
+        "url": "https://science.nasa.gov/solar-system/comets/",
         "license": "Public domain (NASA); credit NASA"
-      },
-      "en": {
-        "title": "In short: Comets",
-        "body": "Essential information summarized for quick understanding of the phenomenon."
       }
     },
     {
@@ -1338,7 +1271,7 @@
       "subcategoryId": "comets",
       "type": "FACT",
       "bonus": true,
-      "title": "Nucleul unei comete este adesea descris ca un 'dihleț murdar'.",
+      "title": "Nucleul unei comete este adesea descris ca un „bulgăre de zăpadă murdar”.",
       "body": "Acesta este format din gheață amestecată cu compuși organici și rocă întunecată.",
       "source": {
         "name": "NASA Science",
@@ -1346,7 +1279,6 @@
         "license": "Public domain (NASA); credit NASA"
       },
       "en": {
-        "title": "The nucleus of a comet is often described as a 'dirty mess'.",
         "body": "It is made up of ice mixed with organic compounds and dark rock."
       }
     }
