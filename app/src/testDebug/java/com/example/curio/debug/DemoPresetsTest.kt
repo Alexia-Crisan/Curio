@@ -15,6 +15,14 @@ import com.example.curio.domain.AchievementEvaluator
 import com.example.curio.domain.AchievementId
 import com.example.curio.domain.ActivitySnapshotBuilder
 import com.example.curio.domain.ContentIndex
+import com.example.curio.domain.ContentType
+import com.example.curio.domain.DailyMode
+import com.example.curio.domain.DayChoice
+import com.example.curio.domain.DayStreak
+import com.example.curio.domain.FeedRecommender
+import com.example.curio.domain.PickReason
+import com.example.curio.domain.ReviewReason
+import com.example.curio.domain.UserSignals
 import com.example.curio.domain.DAY
 import com.example.curio.domain.ProgressCalculator
 import com.example.curio.domain.TestContent
@@ -167,5 +175,59 @@ class DemoPresetsTest {
             val p2 = DemoPresets.build(preset, TestContent.index, D, NOW, "t1")
             assertEquals(p1, p2)
         }
+    }
+
+    private val quizIndex = ContentIndex(
+        TestContent.index.themes,
+        TestContent.index.discoveries.map { if (it.id == "a5") it.copy(type = ContentType.QUIZ) else it },
+    )
+    private val demo by lazy { DemoPresets.build(DemoPreset.DEMO_DAY, quizIndex, D, NOW, null, "animals")!! }
+
+    private fun signals() = UserSignals(
+        shownTopicsByDate = demo.choices.associate { it.date to it.topicId },
+        completedIds = demo.touches.map { it.discoveryId }.toSet(),
+        savedIds = demo.notes.map { it.discoveryId }.toSet(),
+        notedIds = demo.notes.map { it.discoveryId }.toSet(),
+        quizAnswers = demo.quizAnswers,
+    )
+
+    @Test
+    fun demoDayContinuesTheStartedTopicOnAnyDate() {
+        val topics = quizIndex.topicsOf("animals")
+        val cards = topics.associate { t -> t.id to quizIndex.discoveriesOf(t.id).map { it.id } }
+        (0L..13L).forEach { offset ->
+            val plan = DemoPresets.build(DemoPreset.DEMO_DAY, quizIndex, D.plusDays(offset), NOW, null, "animals")!!
+            val signals = UserSignals(
+                shownTopicsByDate = plan.choices.associate { it.date to it.topicId },
+                completedIds = plan.touches.map { it.discoveryId }.toSet(),
+                savedIds = plan.notes.map { it.discoveryId }.toSet(),
+                notedIds = plan.notes.map { it.discoveryId }.toSet(),
+            )
+            val pick = FeedRecommender.pickTopic(D.plusDays(offset), topics, cards, signals)
+            assertEquals("t3", pick.topicId)
+            assertTrue(pick.reason is PickReason.Continue)
+        }
+    }
+
+    @Test
+    fun demoDayBringsYesterdaysWrongAnswerBack() {
+        val pick = FeedRecommender.reviewCard(D, "t3", signals(), quizIndex.discoveries.associateBy { it.id })
+        assertEquals("a5", pick?.discoveryId)
+        assertEquals(ReviewReason.WrongQuiz(1), pick?.reason)
+    }
+
+    @Test
+    fun demoDayMakesThreeDaysInARowAndLeavesOneBonusForTheBadge() {
+        val choices = demo.choices + DayChoice(D, "animals", "t3", DailyMode.GUIDED)
+        val finished = events(demo) + quizIndex.discoveriesOf("t3").map { ev(it.id) }
+        val snapshot = ActivitySnapshotBuilder.build(finished, emptySet(), choices, quizIndex)
+        assertEquals(3, DayStreak.current(snapshot.completedDays, D))
+        assertEquals(2, snapshot(demo).bonusCompletedIds.size)
+    }
+
+    @Test
+    fun demoDayNeedsThreeTopicsAndATheme() {
+        assertNull(DemoPresets.build(DemoPreset.DEMO_DAY, TestContent.index, D, NOW, null, "space"))
+        assertNull(DemoPresets.build(DemoPreset.DEMO_DAY, TestContent.index, D, NOW, null, null))
     }
 }

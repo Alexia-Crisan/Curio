@@ -1,4 +1,4 @@
-// Demo data for the forum: 6 test accounts, threads and replies on Space and Art,
+// Demo data for the forum: 6 test accounts and a moderator, threads and replies on Space and Art,
 // plus one post waiting for a moderator and one rejected post.
 //
 // Everything this script creates has an id that starts with "demo-", and every account
@@ -62,6 +62,8 @@ export const USERS = [
   { uid: "demo-vlad", name: "Vlad C.", email: "vlad@curio.test", themes: ["space"] },
   { uid: "demo-mara", name: "Mara S.", email: "mara@curio.test", themes: ["art", "space"] },
   { uid: "demo-teo", name: "Teo D.", email: "teo@curio.test", themes: ["art"] },
+  // Can approve and reject posts on the real project: run --reset after the presentation.
+  { uid: "demo-moderator", name: "Moderator", email: "moderator@curio.test", themes: ["space", "art"], role: "moderator" },
 ];
 const nameOf = (uid) => USERS.find((u) => u.uid === uid).name;
 
@@ -177,7 +179,7 @@ async function seed() {
   for (const u of USERS) {
     await upsertUser(u);
     await db.doc(`users/${u.uid}`).set({
-      displayName: u.name, themes: u.themes, role: "user", createdAt: at(12, 9),
+      displayName: u.name, themes: u.themes, role: u.role ?? "user", createdAt: at(12, 9),
     });
   }
 
