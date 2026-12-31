@@ -10,6 +10,7 @@ const verdict = (o: Partial<ModerationVerdict> = {}): ModerationVerdict => ({
 });
 const deps = (o: Partial<Deps> = {}): Deps => ({
   countRecent: async () => 1,
+  countCheck: async () => 1,
   fetchSourceText: async () => "Olympus Mons are aproape 22 km.",
   classify: async () => verdict(),
   ...o,
@@ -29,6 +30,18 @@ describe("moderatePost", () => {
     const r = await moderatePost(post, deps({ countRecent: async () => 11, classify: s.classify }));
     expect(r).toMatchObject({ status: "rejected", code: "rate_limit" });
     expect(s.calls).toHaveLength(0);
+  });
+  it("after 30 checks in a day a moderator decides, without calling the LLM", async () => {
+    const s = spy();
+    const r = await moderatePost(post, deps({ countCheck: async () => 31, classify: s.classify }));
+    expect(r).toMatchObject({ status: "needs_review", code: "rate_limit" });
+    expect(s.calls).toHaveLength(0);
+    expect((await moderatePost(post, deps({ countCheck: async () => 30 }))).status).toBe("approved");
+  });
+  it("a post with personal data does not use up a check", async () => {
+    let used = 0;
+    await moderatePost({ ...post, body: "Sună-mă la 0722 123 456" }, deps({ countCheck: async () => ++used }));
+    expect(used).toBe(0);
   });
   it("unreadable source -> needs_review with a clear reason", async () => {
     const r = await moderatePost(post, deps({ fetchSourceText: async () => { throw new Error("private"); } }));

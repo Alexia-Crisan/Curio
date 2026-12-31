@@ -11,23 +11,16 @@ import { fetchSourceText } from "./source";
 import type { Post } from "./checks";
 import { planCleanup, ANONYMOUS } from "./accountCleanup";
 import { authorsToRecount, STATS_FIELD } from "./stats";
+import { needsModeration, writeOutcome } from "./outcome";
+import { shouldHold } from "./reports";
+import { nextUsage } from "./usage";
 
 initializeApp();
 setGlobalOptions({ region: "europe-west3", maxInstances: 3 });
 
 const ANTHROPIC_API_KEY = defineSecret("ANTHROPIC_API_KEY");
 const db = getFirestore();
-const FAILED_PRECONDITION = 9;
 const NOT_FOUND = 5;
-
-function needsModeration(before: DocumentData | undefined, after: DocumentData | undefined): boolean {
-  if (!after || after.status !== "pending") return false;
-  if (!before) return true;
-  return before.status !== "pending"
-    || before.title !== after.title
-    || before.body !== after.body
-    || before.sourceUrl !== after.sourceUrl;
-}
 
 async function countRecent(uid: string): Promise<number> {
   const since = Timestamp.fromMillis(Date.now() - 24 * 60 * 60 * 1000);
@@ -38,12 +31,22 @@ async function countRecent(uid: string): Promise<number> {
   return threads.data().count + replies.data().count;
 }
 
-async function runModeration(ref: DocumentReference, post: Post, updateTime: Timestamp): Promise<void> {
+async function countCheck(uid: string): Promise<number> {
+  const ref = db.doc(`moderationUsage/${uid}`);
+  return db.runTransaction(async (tx) => {
+    const usage = nextUsage((await tx.get(ref)).data(), new Date());
+    tx.set(ref, usage);
+    return usage.checks;
+  });
+}
+
+async function runModeration(ref: DocumentReference, data: DocumentData, post: Post, updateTime: Timestamp): Promise<void> {
   const client = new Anthropic({ apiKey: ANTHROPIC_API_KEY.value(), timeout: 20_000, maxRetries: 1 });
   let outcome: Outcome;
   try {
     outcome = await moderatePost(post, {
       countRecent,
+      countCheck,
       fetchSourceText: (u) => fetchSourceText(u),
       classify: (input) => classify(client, input),
     });
@@ -51,25 +54,26 @@ async function runModeration(ref: DocumentReference, post: Post, updateTime: Tim
     logger.error("moderation failed", { path: ref.path, error: String(e) });
     outcome = { status: "needs_review", reason: "Verificarea automată nu a reușit", code: "auto_failed", sourceSupports: null };
   }
-  try {
-    await ref.update(
+  const written = await writeOutcome<Timestamp>({
+    update: (o, readAt) => ref.update(
       {
-        status: outcome.status,
+        status: o.status,
         moderation: {
-          reason: outcome.reason,
-          code: outcome.code,
-          sourceSupports: outcome.sourceSupports,
+          reason: o.reason,
+          code: o.code,
+          sourceSupports: o.sourceSupports,
           by: "auto",
           at: FieldValue.serverTimestamp(),
         },
       },
-      { lastUpdateTime: updateTime },
-    );
-    logger.info("moderated", { path: ref.path, status: outcome.status });
-  } catch (e: unknown) {
-    if ((e as { code?: number }).code === FAILED_PRECONDITION) return;
-    throw e;
-  }
+      { lastUpdateTime: readAt },
+    ),
+    read: async () => {
+      const snap = await ref.get();
+      return { data: snap.data(), readAt: snap.updateTime };
+    },
+  }, data, updateTime, outcome);
+  if (written) logger.info("moderated", { path: ref.path, status: outcome.status, code: outcome.code });
 }
 
 export const moderateThread = onDocumentWritten(
@@ -78,7 +82,7 @@ export const moderateThread = onDocumentWritten(
     const after = event.data?.after;
     const data = after?.data();
     if (!after?.exists || !data || !needsModeration(event.data?.before.data(), data)) return;
-    await runModeration(after.ref, {
+    await runModeration(after.ref, data, {
       kind: "thread",
       themeId: String(data.themeId ?? ""),
       title: String(data.title ?? ""),
@@ -97,7 +101,7 @@ export const moderateReply = onDocumentWritten(
     if (!after?.exists || !data || !needsModeration(event.data?.before.data(), data)) return;
     const thread = await db.doc(`threads/${event.params.threadId}`).get();
     if (!thread.exists) return;
-    await runModeration(after.ref, {
+    await runModeration(after.ref, data, {
       kind: "reply",
       themeId: String(thread.get("themeId") ?? ""),
       title: "",
@@ -137,7 +141,7 @@ export const onReport = onDocumentCreated("reports/{reportId}", async (event) =>
     if (!snap.exists) return;
     const n = Number(snap.get("reportCount") ?? 0) + 1;
     const update: DocumentData = { reportCount: n };
-    if (n >= 3 && snap.get("status") === "approved") {
+    if (shouldHold(n, snap.get("status"))) {
       update.status = "needs_review";
       update.moderation = {
         reason: "Raportată de 3 utilizatori", code: "reported", sourceSupports: null, by: "reports", at: FieldValue.serverTimestamp(),

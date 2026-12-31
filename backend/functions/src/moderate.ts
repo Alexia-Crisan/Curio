@@ -2,10 +2,13 @@ import { basicChecks, personalDataCheck, rateCheck, type Post } from "./checks";
 import { decide, type Decision } from "./decide";
 import type { ClassifyInput } from "./llm";
 import { themeInfo } from "./themes";
+import { MAX_CHECKS_PER_DAY } from "./usage";
 import type { ModerationVerdict } from "./verdict";
 
 export type Deps = {
   countRecent(uid: string): Promise<number>;
+  /** Counts this check and returns how many the author has used today. */
+  countCheck(uid: string): Promise<number>;
   fetchSourceText(url: string): Promise<string>;
   classify(input: ClassifyInput): Promise<ModerationVerdict | null>;
 };
@@ -27,6 +30,11 @@ export async function moderatePost(p: Post, deps: Deps): Promise<Outcome> {
   // Checked before the LLM on purpose: personal data is never sent to the external model.
   const personal = personalDataCheck(p);
   if (!personal.ok) return stop("needs_review", personal.reason, personal.code);
+
+  // Edits are not new posts, so the limit above does not stop them. This one limits what the model can cost.
+  if (await deps.countCheck(p.authorUid) > MAX_CHECKS_PER_DAY) {
+    return stop("needs_review", "Prea multe verificări automate azi", "rate_limit");
+  }
 
   let pageText = "";
   if (p.sourceUrl) {

@@ -269,4 +269,12 @@ describe("social counters (A7)", () => {
       status: "approved", moderation: { reason: "", code: "manual", by: "mod" },
     }));
   });
+
+  it("nobody but the server sees or changes the count of automatic checks", async () => {
+    await seed("moderationUsage/alice", { day: "2027-01-05", checks: 30 });
+    for (const uid of ["alice", "mod"]) {
+      await assertFails(getDoc(doc(as(uid), "moderationUsage/alice")));
+      await assertFails(setDoc(doc(as(uid), "moderationUsage/alice"), { day: "2027-01-05", checks: 0 }));
+    }
+  });
 });
