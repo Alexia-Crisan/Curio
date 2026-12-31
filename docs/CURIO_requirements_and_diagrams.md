@@ -184,6 +184,7 @@ PF --> LO : Sign out
 | FR8 | Keep every new or edited post hidden until it is approved. |
 | FR9 | Hold a post with an e-mail address, a phone number or a CNP for a moderator, and never send it to the language model. |
 | FR10 | Accept at most 10 posts per person in 24 hours. |
+| FR11 | Run at most 30 automatic checks per person per day, edits included; after that a moderator decides. |
 
 **Non-functional requirements**
 
@@ -1905,10 +1906,11 @@ Every seventh day only topics never shown before compete, if any are left.
 if length, link or theme is wrong         -> rejected
 if more than 10 posts in 24 hours         -> rejected
 if e-mail, phone or CNP found             -> held for a moderator, language model not called
+if more than 30 checks today              -> held for a moderator, language model not called
 read the linked source, ask the language model
 clear result                              -> approved or rejected
 uncertain result or technical error       -> held for a moderator
-3 reports from different people           -> held for a moderator
+every 3 reports from different people     -> held for a moderator
 ```
 
 # 4. State of the art
@@ -1944,4 +1946,5 @@ uncertain result or technical error       -> held for a moderator
 # 5. Verification
 
 - The acceptance criteria, their tests and their manual checks are in `docs/ACCEPTANCE_TRACEABILITY.md`.
+- The results on phones and on the real server are in `docs/TEST_RECORD_1.0.md`.
 - Test results of the final version: *fill in from the last CI run and the last run on a phone*.
