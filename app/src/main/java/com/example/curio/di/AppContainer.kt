@@ -3,8 +3,6 @@ package com.example.curio.di
 import android.content.Context
 import com.example.curio.data.RealClock
 import com.example.curio.data.content.ContentBootstrap
-import com.example.curio.data.fake.FakeDiscoveryRepository
-import com.example.curio.data.fake.FakeInteractionRepository
 import com.example.curio.data.settings.PreferencesSettingsStore
 import com.example.curio.data.settings.PreferencesTreeVisitStore
 import com.example.curio.data.settings.SettingsRepository
@@ -28,9 +26,7 @@ import com.example.curio.domain.ContentIndex
 import com.example.curio.domain.CurrentThemeSource
 import com.example.curio.domain.DailyModeSource
 import com.example.curio.domain.DetailSaves
-import com.example.curio.domain.DiscoveryRepository
 import com.example.curio.domain.FreshnessSource
-import com.example.curio.domain.InteractionRepository
 import com.example.curio.domain.ProgressResetter
 import com.example.curio.domain.SavedNotes
 import com.example.curio.domain.SettingsStore
@@ -58,8 +54,6 @@ class AppContainer(context: Context) {
     val javaClock: java.time.Clock = java.time.Clock.systemDefaultZone()
     val clock: Clock = RealClock()
 
-    val discoveryRepository: DiscoveryRepository = FakeDiscoveryRepository()
-    val interactionRepository: InteractionRepository = FakeInteractionRepository()
     val settingsRepository: SettingsRepository = SettingsRepository(context)
     val accounts: AccountRepository = FirebaseAccountRepository(FirebaseAuth.getInstance(), FirebaseFirestore.getInstance())
     val forumRepository: ForumRepository = FirestoreForumRepository(FirebaseAuth.getInstance(), FirebaseFirestore.getInstance())

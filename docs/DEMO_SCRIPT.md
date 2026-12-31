@@ -33,7 +33,7 @@
 
 ## 7. Scene 6: Privacy & Trust Summary (1 min)
 - **Data Minimization:** Summarize that user emails reside strictly in Firebase Authentication and never in Firestore.
-- **AI Safety:** Explain that personal data is filtered locally before AI calls, and the Anthropic key lives securely in Google Cloud Secret Manager.
+- **AI Safety:** Explain that personal data is detected on our server before any AI call, and such posts are never sent to the AI, and the Anthropic key lives securely in Google Cloud Secret Manager.
 
 ## 8. After the Demo
 - Reset demo state using `adb shell am start -n com.example.curio/com.example.curio.debug.DebugDemoActivity --es preset fresh` (or run `node scripts/seed-demo.mjs --project curio-65354 --reset`).
