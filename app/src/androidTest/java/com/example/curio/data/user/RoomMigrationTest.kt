@@ -22,6 +22,32 @@ class RoomMigrationTest {
     )
 
     @Test
+    fun migrate1To2() {
+        helper.createDatabase(TEST_DB, 1).apply {
+            execSQL("INSERT INTO view_event (discoveryId, date, firstViewedAt, dwellMs, completed, skipped, source, detailDwellMs) VALUES ('d1', '2026-03-01', 1000, 2000, 1, 0, 'FEED', 0)")
+            execSQL("INSERT INTO day_choice (date, themeId, topicId, mode) VALUES ('2026-03-01', 'theme1', 'topic1', 'GUIDED')")
+            execSQL("INSERT INTO saved_discovery (discoveryId, savedAt) VALUES ('d1', 1000)")
+            execSQL("INSERT INTO achievement_unlock (achievementId, unlockedAt, notifiedAt, seenAt) VALUES ('a1', 1000, NULL, NULL)")
+            close()
+        }
+
+        val migratedDb = helper.runMigrationsAndValidate(TEST_DB, 2, true, CurioDatabase.MIGRATION_1_2)
+
+        listOf("view_event", "day_choice", "achievement_unlock").forEach { table ->
+            migratedDb.query("SELECT * FROM $table").use { cursor ->
+                assertEquals(1, cursor.count)
+            }
+        }
+        migratedDb.query("SELECT * FROM saved_discovery").use { cursor ->
+            assertEquals(1, cursor.count)
+            cursor.moveToFirst()
+            val noteIndex = cursor.getColumnIndex("note")
+            assertTrue(noteIndex >= 0)
+            assertTrue(cursor.isNull(noteIndex))
+        }
+    }
+
+    @Test
     fun migrate2To3() {
         helper.createDatabase(TEST_DB, 2).apply {
             execSQL("INSERT INTO view_event (discoveryId, date, firstViewedAt, dwellMs, completed, skipped, source, detailDwellMs) VALUES ('d1', '2026-03-01', 1000, 2000, 1, 0, 'FEED', 0)")

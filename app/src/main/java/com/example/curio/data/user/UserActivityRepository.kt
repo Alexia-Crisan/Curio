@@ -88,6 +88,7 @@ class UserActivityRepository(
         savedDao.deleteAll()
         unlocks.deleteAll()
         shares.deleteAll()
+        db.quizAnswerDao().deleteAll()
     }
 
     fun observeRecentViews(limit: Int = 50): Flow<List<ViewEvent>> = views.observeRecent(limit).map { rows -> rows.map { it.toDomain() } }

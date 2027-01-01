@@ -18,14 +18,28 @@ android {
         applicationId = "com.example.curio"
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
+        versionCode = 4
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Set in %USERPROFILE%/.gradle/gradle.properties, never in the project.
+    val storePath = providers.gradleProperty("CURIO_STORE_FILE").orNull
+    signingConfigs {
+        if (storePath != null) {
+            create("release") {
+                storeFile = file(storePath)
+                storePassword = providers.gradleProperty("CURIO_STORE_PASSWORD").get()
+                keyAlias = providers.gradleProperty("CURIO_KEY_ALIAS").get()
+                keyPassword = providers.gradleProperty("CURIO_KEY_PASSWORD").get()
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")

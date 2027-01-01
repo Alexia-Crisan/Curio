@@ -5,6 +5,7 @@
 | `users/{uid}` | `displayName` (1–40), `themes: string[]` (≤5), `role: "user" \| "moderator"`, `createdAt`, `stats?: {threadsApproved, repliesApproved, updatedAt}` | the user (role always "user"); moderators set by hand in the console; `stats` only by the server |
 | `threads/{id}` | `themeId`, `authorUid`, `authorName`, `title` (3–120), `body` (1–2000), `sourceUrl?` (https, ≤500), `status`, `moderation?: {reason, code, sourceSupports, by, at}`, `reportCount`, `replyCount`, `createdAt`, `editedAt?` | the author creates and edits with `status: "pending"`; moderators and the server change `status` and `moderation` |
 | `threads/{id}/replies/{id}` | `authorUid`, `authorName`, `body`, `sourceUrl?`, `status`, `moderation?`, `reportCount`, `createdAt`, `editedAt?` | same as threads |
+| `moderationUsage/{uid}` | `day` (UTC, `2027-01-05`), `checks` | only the server; no client can read it |
 | `reports/{id}` | `reporterUid`, `path` (e.g. `threads/abc` or `threads/abc/replies/xyz`), `reason`, `createdAt` | any signed-in user; read only by moderators |
 
 `status` is one of `pending`, `approved`, `rejected`, `needs_review`.
@@ -25,7 +26,9 @@ Timestamps are `serverTimestamp()` when written from the app.
 - They write `status` (`approved` | `rejected` | `needs_review`) and `moderation: { reason, sourceSupports, by: "auto" | "reports", at }`. Moderators from the app write `by: "<their uid>"`.
 - `reason` is a short Romanian text the app shows to the author when `status == "rejected"`.
 - `replyCount` on a thread = number of approved replies (kept by `countReplies`).
-- `reportCount` is incremented by `onReport`; at 3 distinct reporters an approved post goes to `needs_review`.
+- `reportCount` is incremented by `onReport`; at every third report an approved post goes to `needs_review`, so after a moderator approves it again, three new reports are needed.
+- An author gets at most 30 automatic checks a day, edits included. After that, posts wait for a moderator with the code `rate_limit` and the LLM is not called.
+- If a counter changes while a post is being checked, the result is still written. If the text changes, the new text gets its own check.
 - Deleting a thread deletes its replies (`cleanupThread`).
 - The app must NOT write `replyCount` or `reportCount` after creation (create them as 0).
 

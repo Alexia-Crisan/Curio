@@ -29,15 +29,16 @@ object FeedAssembler {
     ): List<FeedItem> {
         val regular = FreshFirst.order(FeedComposer.feedFor(topicId, discoveries), completedBefore).take(DAILY_FEED_SIZE)
         val regularIds = regular.map { it.id }.toSet()
-        val extra = bonus.distinctBy { it.id }.filter { it.id !in regularIds }
 
         val regularItems = regular.mapIndexed { index, disc ->
             FeedItem(disc, FeedItemKind.REGULAR, pickReason = if (index == 0) dayReason else null)
         }
         val reviewItem = reviewPick?.let { pick ->
-            val disc = allDiscoveries[pick.discoveryId] ?: return@let emptyList()
+            val disc = allDiscoveries[pick.discoveryId]?.takeIf { it.id !in regularIds } ?: return@let emptyList()
             listOf(FeedItem(disc, FeedItemKind.REVIEW, reviewReason = pick.reason))
         }.orEmpty()
+        val usedIds = regularIds + reviewItem.map { it.discovery.id }
+        val extra = bonus.distinctBy { it.id }.filter { it.id !in usedIds }
 
         return regularItems +
             reviewItem +

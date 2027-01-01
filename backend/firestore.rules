@@ -27,6 +27,21 @@ service cloud.firestore {
     function validReply(d) {
       return d.body is string && d.body.size() >= 1 && d.body.size() <= 2000 && validSource(d);
     }
+    // Counters start at 0 and the date is the server's, so the daily limit cannot be avoided.
+    function freshPost(d) {
+      return d.authorUid == me()
+        && d.authorName is string && d.authorName.size() >= 1 && d.authorName.size() <= 40
+        && d.status == 'pending'
+        && d.reportCount == 0
+        && d.createdAt == request.time;
+    }
+    // An author edits only the text and the source; counters, dates and moderation stay as they are.
+    function authorEdit(keys) {
+      return verified()
+        && resource.data.authorUid == me()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
     function onlyModerationChanged() {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'moderation']);
     }
@@ -48,14 +63,11 @@ service cloud.firestore {
         || (signedIn() && resource.data.authorUid == me())
         || isModerator();
       allow create: if verified()
-        && request.resource.data.authorUid == me()
-        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['themeId', 'authorUid', 'authorName', 'title', 'body', 'sourceUrl', 'status', 'reportCount', 'replyCount', 'createdAt'])
+        && freshPost(request.resource.data)
+        && request.resource.data.replyCount == 0
         && validThread(request.resource.data);
-      allow update: if (signedIn()
-          && resource.data.authorUid == me()
-          && request.resource.data.authorUid == me()
-          && request.resource.data.status == 'pending'
-          && validThread(request.resource.data))
+      allow update: if (authorEdit(['title', 'body', 'sourceUrl', 'status', 'editedAt']) && validThread(request.resource.data))
         || (isModerator() && onlyModerationChanged());
       allow delete: if signedIn() && (resource.data.authorUid == me() || isModerator());
 
@@ -64,21 +76,28 @@ service cloud.firestore {
           || (signedIn() && resource.data.authorUid == me())
           || isModerator();
         allow create: if verified()
-          && request.resource.data.authorUid == me()
-          && request.resource.data.status == 'pending'
+          && request.resource.data.keys().hasOnly(['authorUid', 'authorName', 'body', 'sourceUrl', 'status', 'reportCount', 'createdAt'])
+          && freshPost(request.resource.data)
           && validReply(request.resource.data);
-        allow update: if (signedIn()
-            && resource.data.authorUid == me()
-            && request.resource.data.authorUid == me()
-            && request.resource.data.status == 'pending'
-            && validReply(request.resource.data))
+        allow update: if (authorEdit(['body', 'sourceUrl', 'status', 'editedAt']) && validReply(request.resource.data))
           || (isModerator() && onlyModerationChanged());
         allow delete: if signedIn() && (resource.data.authorUid == me() || isModerator());
       }
     }
 
+    // The moderator queue lists held replies from every thread.
+    match /{path=**}/replies/{r} {
+      allow read: if isModerator();
+    }
+
     match /reports/{r} {
-      allow create: if signedIn() && request.resource.data.reporterUid == me();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['reporterUid', 'path', 'reason', 'createdAt'])
+        && request.resource.data.reporterUid == me()
+        && request.resource.data.path is string
+        && request.resource.data.path.matches('threads/[A-Za-z0-9_-]+(/replies/[A-Za-z0-9_-]+)?')
+        && request.resource.data.reason is string && request.resource.data.reason.size() <= 500
+        && request.resource.data.createdAt == request.time;
       allow read, delete: if isModerator();
     }
   }

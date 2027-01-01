@@ -106,6 +106,7 @@ class FirebaseAccountRepository(
         }
 
         runCatching {
+            auth.useAppLanguage()
             user.sendEmailVerification().await()
         }
 
@@ -164,6 +165,7 @@ class FirebaseAccountRepository(
 
     override suspend fun sendEmailVerification(): Result<Unit> = runCatching {
         val user = auth.currentUser ?: throw AccountException(R.string.account_err_not_signed_in)
+        auth.useAppLanguage()
         user.sendEmailVerification().await()
         Unit
     }.mapError()

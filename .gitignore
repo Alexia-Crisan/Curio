@@ -10,6 +10,9 @@
 .DS_Store
 /build
 /captures
+*.jks
+*.keystore
+keystore.properties
 .externalNativeBuild
 .cxx
 local.properties
@@ -28,3 +31,5 @@ backend/functions/.secret.local
 .artifacts/
 .idea/
 *.secret.local
+.cache/
+__pycache__/

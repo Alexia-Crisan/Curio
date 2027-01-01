@@ -46,7 +46,7 @@
    - Who decides: Engineering
 
 10. **Submission date**
-    - Default: TBD
+    - Default: 13 January 2027 (check with the teacher)
     - Where: Project plan
     - Who decides: Management
 

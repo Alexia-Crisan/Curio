@@ -1,12 +1,12 @@
 # Curio
 
-Curio is an adaptive, offline-first Android discovery and learning app that delivers one daily feed of bite-sized educational cards, helping users cultivate lifelong curiosity habits through curated themes in Space and Art.
+Curio is an adaptive Android discovery and learning app. Its learning features work offline. It delivers one daily feed of bite-sized educational cards, helping users cultivate lifelong curiosity habits through curated themes in Space and Art.
 
 ## Features
 - **Daily Feed:** 6 cards per day with a personalized topic selection, featuring a "why this" explanation line and optional daily review cards.
 - **Hardware Integration:** Tilt cards (gyroscope), shake-to-discover bonus cards (accelerometer), haptic vibration feedback on day completion, and automatic dark mode switching via the ambient light sensor.
 - **Library & Notes:** Saved bookmarks and personal journal notes for any discovery.
-- **Progress & Knowledge Tree:** Interactive progress calendar, 9 unlockable achievement badges (12 with the forum badges), and a growing visual knowledge tree.
+- **Progress & Knowledge Tree:** Interactive progress calendar, 12 unlockable achievement badges (3 of them for the forum), and a growing visual knowledge tree.
 - **Sharing & Social:** Card sharing with Messenger badge integration.
 - **Bilingual (RO/EN):** Full Romanian and English interface and content localization.
 - **Community Forum:** User registration, email verification, profile privacy, secure Firestore rules, automated server-side moderation (Cloud Functions + Anthropic AI with on-topic and personal data checks), and community thread/reply discussions.
@@ -29,7 +29,8 @@ Curio is an adaptive, offline-first Android discovery and learning app that deli
 - **Secret Manager:** The Anthropic AI API key is securely stored in Google Cloud Secret Manager and accessed exclusively by Cloud Functions.
 
 ## Privacy Summary
+- **Learning data:** Progress, saved cards, notes and answers stay on the phone. They are excluded from cloud backup.
 - **Authentication:** User email addresses reside exclusively in Firebase Authentication and are never stored in Firestore documents.
 - **Forum Privacy:** User profiles (`users/{uid}`) are readable only by their respective owners and moderators.
-- **Data Moderation & Filtering:** Personal data (emails, phone numbers, CNPs) is locally filtered and held for review before any AI call is made.
-- **Offline First:** Card content, media, and forum discussions function smoothly across devices with robust local caching and security rules.
+- **Data Moderation & Filtering:** Personal data (emails, phone numbers, CNPs) is detected on the server by fixed rules, before any AI call. Such posts are held for a moderator and never sent to the AI.
+- **Offline:** Cards, pictures, videos, notes and progress work without internet. Accounts, the forum and downloading the translation model need a connection.

@@ -91,5 +91,6 @@ The Space images and videos in app/src/main/assets/content/space.json (fields me
 1. `py -m curio_ingest media-candidates --query "<topic>" --media-type image|video` lists candidates from the NASA Images API.
 2. A shortlist per topic was ranked with an LLM (curio_ingest/media_match.py, model in curio_ingest/llm.py); media_match.validate_match rejects alt texts over 200 characters or with cedillas.
 3. A person reviewed every pick and wrote or corrected the Romanian mediaAlt.
-4. The approved files were downloaded with the scripts in this folder (fetch_space_media.py searches the API; fetch_real_media.py and download_all_space_media.py download the approved URLs into app/src/main/assets/content/media/space/) and referenced in space.json.
+4. The approved files were downloaded with the scripts in this folder (fetch_space_media.py searches the API; fetch_real_media.py and download_all_space_media.py downloaded the approved URLs) and referenced in space.json. The files the app uses are in app/src/main/assets/content/media/<topic>/; do not run these scripts again, they write a second copy to media/space/.
+5. Each caption says what the file really shows, checked against its NASA record and by watching the whole video.
 Size limits are checked by ContentAssetsTest (images up to 300 KB, videos up to 4 MB, all media up to 40 MB). The credit for each file is shown in Settings → Sources and licenses.

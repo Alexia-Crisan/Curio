@@ -17,6 +17,9 @@ import com.example.curio.domain.DailyMode.SURPRISE
 import com.example.curio.domain.ContentIndex
 import com.example.curio.domain.DayChoice
 import com.example.curio.domain.DayPlan
+import com.example.curio.domain.PickReason
+import com.example.curio.domain.Theme
+import com.example.curio.domain.Topic
 import com.example.curio.domain.TopicSelector
 import com.example.curio.domain.ViewSource.BONUS
 import com.example.curio.domain.ViewSource.DETAIL
@@ -54,6 +57,21 @@ class DayPlanRepositoryTest {
         val res2 = repo().ensureToday("animals", topics, GUIDED) as DayPlan.Ready
         assertEquals(res.choice, res2.choice)
         assertEquals("t4", db.dayChoiceDao().find(d1.toString())?.topicId)
+    }
+
+    @Test fun theStoredReasonKeepsTheTopicName() = runBlocking {
+        val theme = Theme("space", "Spațiu", listOf(Topic("mars", "space", "Marte"), Topic("moon", "space", "Luna")))
+        val plans = DayPlanRepository(
+            db,
+            ContentIndex(listOf(theme), emptyList()),
+            Clock.fixed(d1.atStartOfDay(ZoneOffset.UTC).toInstant(), ZoneOffset.UTC),
+        )
+        db.dayChoiceDao().upsert(DayChoiceEntity(d1.toString(), "space", "mars", "GUIDED", "CONTINUE"))
+
+        val plan = plans.ensureToday("space", listOf("mars", "moon"), GUIDED) as DayPlan.Ready
+
+        assertEquals(PickReason.Continue("Marte"), plan.choice.reason)
+        assertEquals(PickReason.Continue("Marte"), plans.peek(d1)?.reason)
     }
 
     @Test fun surpriseIsWrittenAndStable() = runBlocking {

@@ -203,14 +203,12 @@ class FeedViewModel(
         _state.value = if (choice == null) {
             FeedUiState.PastDayMissing(date)
         } else {
-            val reviewPick = getOrCreateReviewPick(date, choice.topicId)
             FeedUiState.Ready(
                 date = date, themeId = choice.themeId, topicId = choice.topicId,
                 items = FeedAssembler.assemble(
                     topicId = choice.topicId,
                     discoveries = content.discoveries,
                     completedBefore = if (FeedConfig.FRESH_FIRST) freshness.seenBefore(date) else emptySet(),
-                    reviewPick = reviewPick,
                     dayReason = choice.reason,
                     allDiscoveries = content.discoveries.associateBy { it.id },
                 ),

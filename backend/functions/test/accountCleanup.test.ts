@@ -13,6 +13,7 @@ describe("accountCleanup", () => {
     const plan = planCleanup("u123", posts);
     expect(plan.deletePaths).toEqual([
       "users/u123",
+      "moderationUsage/u123",
       "threads/t2",
       "threads/t1/replies/r2",
       "threads/t3",
@@ -25,7 +26,7 @@ describe("accountCleanup", () => {
 
   it("deletes user profile when user has no posts", () => {
     const plan = planCleanup("u456", []);
-    expect(plan.deletePaths).toEqual(["users/u456"]);
+    expect(plan.deletePaths).toEqual(["users/u456", "moderationUsage/u456"]);
     expect(plan.anonymizePaths).toEqual([]);
   });
 
