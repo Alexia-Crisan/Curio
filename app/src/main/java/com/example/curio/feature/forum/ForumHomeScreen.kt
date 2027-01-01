@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.example.curio.R
 import com.example.curio.domain.Theme
 import com.example.curio.domain.Thread
+import com.example.curio.ui.displayTitle
 import com.example.curio.ui.theme.Spacing
 import com.example.curio.ui.theme.curioCardBorder
 import com.example.curio.ui.theme.curioCardColors
@@ -141,7 +142,7 @@ fun ForumHomeScreen(
                     items(sortedThemes, key = { it.id }) { theme ->
                         AssistChip(
                             onClick = { onSelectTheme(theme.id) },
-                            label = { Text(theme.title) },
+                            label = { Text(theme.displayTitle()) },
                             enabled = theme.available,
                             modifier = Modifier.heightIn(min = 48.dp)
                         )

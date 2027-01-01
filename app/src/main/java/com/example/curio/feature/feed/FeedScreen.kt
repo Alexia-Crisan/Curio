@@ -1,6 +1,7 @@
 package com.example.curio.feature.feed
 
 import com.example.curio.domain.FeedItemKind
+import com.example.curio.ui.displayTitle
 import android.app.Activity
 import androidx.core.view.WindowCompat
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
@@ -147,7 +148,7 @@ fun FeedScreen(
                             LazyColumn {
                                 items(s.topics) { topic ->
                                     Text(
-                                        text = topic.title,
+                                        text = topic.displayTitle(),
                                         color = MaterialTheme.colorScheme.onBackground,
                                         modifier = Modifier
                                             .fillMaxWidth()

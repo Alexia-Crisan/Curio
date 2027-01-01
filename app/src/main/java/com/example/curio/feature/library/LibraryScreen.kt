@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.example.curio.R
 import com.example.curio.domain.AccentContrast
 import com.example.curio.domain.Discovery
+import com.example.curio.ui.displayTitle
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -140,7 +141,7 @@ private fun SavedList(savedCards: List<Discovery>, notes: Map<String, String>, o
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        text = card.title,
+                        text = card.displayTitle(),
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
@@ -177,7 +178,7 @@ private fun HistoryList(days: List<HistoryDay>, onCardClick: (String) -> Unit) {
             }
             items(day.items, key = { "${day.date}-${it.id}" }) { d ->
                 ListItem(
-                    headlineContent = { Text(d.title) },
+                    headlineContent = { Text(d.displayTitle()) },
                     supportingContent = { Text(d.source.name) },
                     modifier = Modifier.clickable { onCardClick(d.id) },
                 )

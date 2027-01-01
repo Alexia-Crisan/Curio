@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import com.example.curio.R
 import com.example.curio.domain.LeafNode
 import com.example.curio.domain.NextStep
+import com.example.curio.ui.displayTitle
 import com.example.curio.domain.TopicNode
 import com.example.curio.ui.components.BadgeTreeCard
 import com.example.curio.ui.theme.CurioTheme
@@ -88,7 +89,7 @@ fun TreeScreen(
                                     FilterChip(
                                         selected = t.theme.id == tree.theme.id,
                                         onClick = { onThemeSelected(t.theme.id) },
-                                        label = { Text(t.theme.title) },
+                                        label = { Text(t.theme.displayTitle()) },
                                     )
                                 }
                             }
@@ -166,7 +167,7 @@ private fun BranchRow(branch: TopicNode, onTopicTap: (String) -> Unit, onLeafTap
                     .clickable(role = Role.Button) { onTopicTap(branch.topic.id) }
                     .semantics { contentDescription = description },
             ) {
-                Text(branch.topic.title, style = MaterialTheme.typography.titleMedium)
+                Text(branch.topic.displayTitle(), style = MaterialTheme.typography.titleMedium)
                 Text(stateText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(
                     stringResource(R.string.tree_topic_progress, branch.completed, branch.total),
@@ -201,7 +202,7 @@ fun NodeSheetContent(sheet: NodeSheet, onOpenDetail: (String) -> Unit, onClose: 
         when (sheet) {
             is NodeSheet.TopicSheet -> {
                 val e = sheet.explanation
-                Text(sheet.node.topic.title, style = MaterialTheme.typography.headlineSmall)
+                Text(sheet.node.topic.displayTitle(), style = MaterialTheme.typography.headlineSmall)
                 Text(stringResource(TreeVisuals.state(e.state)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(stringResource(R.string.tree_topic_progress, e.completed, e.total), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                 Text(

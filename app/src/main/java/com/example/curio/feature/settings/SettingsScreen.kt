@@ -43,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.curio.ui.displayTitle
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.example.curio.R
@@ -274,7 +275,7 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.spacedBy(Spacing.md),
                         ) {
                             RadioButton(selected = theme.id == ui.themeId, onClick = null, enabled = theme.available)
-                            Text(theme.title, style = MaterialTheme.typography.bodyLarge)
+                            Text(theme.displayTitle(), style = MaterialTheme.typography.bodyLarge)
                             if (!theme.available) Text(stringResource(R.string.theme_coming_soon), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }

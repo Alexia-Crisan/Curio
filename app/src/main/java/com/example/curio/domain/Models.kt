@@ -20,6 +20,19 @@ data class Quiz(
     val explanation: String,
 )
 
+data class QuizText(
+    val question: String,
+    val options: List<String>,
+    val explanation: String,
+)
+
+data class DiscoveryEn(
+    val title: String? = null,
+    val body: String? = null,
+    val mediaAlt: String? = null,
+    val quiz: QuizText? = null,
+)
+
 data class Discovery(
     val id: String,
     val themeId: String,
@@ -34,6 +47,7 @@ data class Discovery(
     val mediaAlt: String? = null,
     val bonus: Boolean = false,
     val mediaSource: Source? = null,
+    val en: DiscoveryEn? = null,
 ) {
     val topicId: String get() = subcategoryId
 }
@@ -42,6 +56,7 @@ data class Topic(
     val id: String,
     val themeId: String,
     val title: String,
+    val titleEn: String? = null,
 )
 
 data class Theme(
@@ -49,4 +64,5 @@ data class Theme(
     val title: String,
     val topics: List<Topic>,
     val available: Boolean = true,
+    val titleEn: String? = null,
 )

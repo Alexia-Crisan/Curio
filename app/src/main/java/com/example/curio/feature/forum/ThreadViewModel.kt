@@ -13,6 +13,7 @@ import com.example.curio.domain.Reply
 import com.example.curio.domain.Thread
 import com.example.curio.domain.UserProfile
 import com.example.curio.ui.current
+import com.example.curio.ui.titleFor
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -74,7 +75,7 @@ class ThreadViewModel(
         combine(_detectedLanguages, _translations, _errorMessageRes) { langs, trans, errRes -> Triple(langs, trans, errRes) }
     ) { (t, r, user), (langs, trans, errRes) ->
         val themeTitle = t?.let { threadObj ->
-            contentIndex.themes.find { it.id == threadObj.themeId }?.title ?: threadObj.themeId
+            contentIndex.themes.find { it.id == threadObj.themeId }?.titleFor(current()) ?: threadObj.themeId
         }.orEmpty()
         ThreadUiState(
             thread = t,

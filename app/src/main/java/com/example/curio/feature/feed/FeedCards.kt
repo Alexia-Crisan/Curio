@@ -2,6 +2,13 @@ package com.example.curio.feature.feed
 
 import android.net.Uri
 import com.example.curio.domain.AccentContrast
+import com.example.curio.ui.bodyFor
+import com.example.curio.ui.current
+import com.example.curio.ui.displayBody
+import com.example.curio.ui.displayMediaAlt
+import com.example.curio.ui.displayQuiz
+import com.example.curio.ui.displayTitle
+import com.example.curio.ui.titleFor
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -167,7 +174,7 @@ private fun CardScaffold(
     val uriHandler = LocalUriHandler.current
     val accent = Color(AccentContrast.readable(d.accentColor))
     val cd = buildString {
-        append(d.title)
+        append(d.displayTitle())
         if (!reasonText.isNullOrBlank()) {
             append(", ")
             append(reasonText)
@@ -264,7 +271,7 @@ private fun CardScaffold(
                             .clip(RoundedCornerShape(50))
                             .background(Color.White.copy(alpha = 0.16f))
                             .clickable(onClickLabel = shareText) {
-                                com.example.curio.data.user.ShareHelper.shareDiscovery(context, d.id, d.title, d.body, d.source.url)
+                                com.example.curio.data.user.ShareHelper.shareDiscovery(context, d.id, d.titleFor(current()), d.bodyFor(current()), d.source.url)
                             }
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -341,8 +348,8 @@ private fun Label(text: String, reason: String? = null) {
 @Composable
 private fun ColumnScope.FactContent(d: Discovery, labelText: String, reasonText: String?) {
     Label(labelText, reasonText)
-    Text(d.title, color = Color.White, fontSize = 38.sp, lineHeight = 44.sp, fontWeight = FontWeight.Bold)
-    d.body?.let {
+    Text(d.displayTitle(), color = Color.White, fontSize = 38.sp, lineHeight = 44.sp, fontWeight = FontWeight.Bold)
+    d.displayBody()?.let {
         Spacer(Modifier.height(20.dp))
         Text(it, color = Color.White.copy(alpha = 0.9f), fontSize = 18.sp, lineHeight = 26.sp)
     }
@@ -351,7 +358,7 @@ private fun ColumnScope.FactContent(d: Discovery, labelText: String, reasonText:
 @Composable
 private fun ColumnScope.ArticleContent(d: Discovery, labelText: String, reasonText: String?) {
     Label(labelText, reasonText)
-    Text(d.title, color = Color.White, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold)
+    Text(d.displayTitle(), color = Color.White, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(16.dp))
     Box(
         Modifier
@@ -359,7 +366,7 @@ private fun ColumnScope.ArticleContent(d: Discovery, labelText: String, reasonTe
             .height(3.dp)
             .background(Color.White.copy(alpha = 0.6f))
     )
-    d.body?.let {
+    d.displayBody()?.let {
         Spacer(Modifier.height(16.dp))
         Text(it, color = Color.White.copy(alpha = 0.92f), fontSize = 17.sp, lineHeight = 26.sp)
     }
@@ -367,7 +374,7 @@ private fun ColumnScope.ArticleContent(d: Discovery, labelText: String, reasonTe
 
 @Composable
 private fun ColumnScope.QuizContent(d: Discovery, labelText: String, reasonText: String?, onAnswered: (Boolean) -> Unit) {
-    val quiz = d.quiz ?: return
+    val quiz = d.displayQuiz() ?: return
     var selected by rememberSaveable(d.id) { mutableStateOf<Int?>(null) }
 
     Label(labelText, reasonText)
@@ -413,7 +420,7 @@ private fun ColumnScope.ImageContent(d: Discovery, labelText: String, reasonText
     d.mediaUrl?.let { url ->
         AsyncImage(
             model = url,
-            contentDescription = d.mediaAlt ?: d.title,
+            contentDescription = d.displayMediaAlt() ?: d.displayTitle(),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(240.dp)
@@ -422,8 +429,8 @@ private fun ColumnScope.ImageContent(d: Discovery, labelText: String, reasonText
         )
         Spacer(Modifier.height(16.dp))
     }
-    Text(d.title, color = Color.White, fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold)
-    d.body?.let {
+    Text(d.displayTitle(), color = Color.White, fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold)
+    d.displayBody()?.let {
         Spacer(Modifier.height(12.dp))
         Text(it, color = Color.White.copy(alpha = 0.9f), fontSize = 16.sp, lineHeight = 22.sp)
     }
@@ -524,8 +531,8 @@ private fun ColumnScope.VideoContent(d: Discovery, labelText: String, reasonText
         }
     }
     Spacer(Modifier.height(16.dp))
-    Text(d.title, color = Color.White, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
-    d.body?.let {
+    Text(d.displayTitle(), color = Color.White, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
+    d.displayBody()?.let {
         Spacer(Modifier.height(8.dp))
         Text(it, color = Color.White.copy(alpha = 0.9f), fontSize = 15.sp, lineHeight = 22.sp)
     }

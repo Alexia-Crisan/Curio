@@ -38,6 +38,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import com.example.curio.ui.displayTitle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -205,7 +206,7 @@ fun ProfileScreen(
                                     selectedThemes.add(theme.id)
                                 }
                             },
-                            label = { Text(theme.title) },
+                            label = { Text(theme.displayTitle()) },
                             modifier = Modifier.heightIn(min = 48.dp),
                         )
                     }
