@@ -52,7 +52,7 @@ class FeedRecommenderTest {
         val signals = UserSignals(completedIds = setOf("d1"))
         val pick = FeedRecommender.pickTopic(LocalDate.now(), topics, topicCards, signals)
         assertEquals("t1", pick.topicId)
-        assertEquals(PickReason.Continue("One"), pick.reason)
+        assertEquals(PickReason.Continue("One", "t1"), pick.reason)
     }
 
     @Test

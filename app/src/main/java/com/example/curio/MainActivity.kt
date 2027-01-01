@@ -26,6 +26,7 @@ import com.example.curio.feature.feed.FeedViewModel
 import com.example.curio.feature.progress.TreeViewModel
 import com.example.curio.hardware.AutoDarkDecider
 import com.example.curio.navigation.CurioNavHost
+import com.example.curio.ui.LocalContentIndex
 import com.example.curio.ui.LocalContentLanguage
 import com.example.curio.ui.current
 import com.example.curio.ui.ensureDefault
@@ -112,6 +113,7 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
                 val systemHaptics = LocalHapticFeedback.current
                 CompositionLocalProvider(
                     LocalContentLanguage provides current(),
+                    LocalContentIndex provides container.contentIndex,
                     LocalHapticFeedback provides if (hapticsEnabled) systemHaptics else NoHaptics
                 ) {
                     CurioNavHost(

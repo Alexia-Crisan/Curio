@@ -39,6 +39,7 @@ import com.example.curio.R
 import com.example.curio.domain.LeafNode
 import com.example.curio.domain.NextStep
 import com.example.curio.ui.displayTitle
+import com.example.curio.ui.leafDisplayTitle
 import com.example.curio.domain.TopicNode
 import com.example.curio.ui.components.BadgeTreeCard
 import com.example.curio.ui.theme.CurioTheme
@@ -152,7 +153,7 @@ fun TreeScreen(
 @Composable
 private fun BranchRow(branch: TopicNode, onTopicTap: (String) -> Unit, onLeafTap: (String, LeafNode) -> Unit) {
     val stateText = stringResource(TreeVisuals.state(branch.state))
-    val description = stringResource(R.string.tree_cd_topic, branch.topic.title, stateText, branch.completed, branch.total)
+    val description = stringResource(R.string.tree_cd_topic, branch.topic.displayTitle(), stateText, branch.completed, branch.total)
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = curioCardColors(),
@@ -178,13 +179,13 @@ private fun BranchRow(branch: TopicNode, onTopicTap: (String) -> Unit, onLeafTap
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 branch.leaves.forEach { leaf ->
                     val leafDescription = if (leaf.completed) {
-                        stringResource(R.string.tree_cd_leaf_done, leaf.title.orEmpty())
+                        stringResource(R.string.tree_cd_leaf_done, leafDisplayTitle(leaf.discoveryId, leaf.title).orEmpty())
                     } else {
                         stringResource(R.string.tree_cd_leaf_locked)
                     }
                     AssistChip(
                         onClick = { onLeafTap(branch.topic.id, leaf) },
-                        label = { Text(if (leaf.completed) leaf.title.orEmpty() else stringResource(R.string.tree_leaf_hidden)) },
+                        label = { Text(if (leaf.completed) leafDisplayTitle(leaf.discoveryId, leaf.title).orEmpty() else stringResource(R.string.tree_leaf_hidden)) },
                         modifier = Modifier.heightIn(min = Spacing.xxxl).semantics { contentDescription = leafDescription },
                     )
                 }
@@ -232,7 +233,7 @@ fun NodeSheetContent(sheet: NodeSheet, onOpenDetail: (String) -> Unit, onClose: 
             is NodeSheet.LeafSheet -> {
                 val e = sheet.explanation
                 Text(
-                    if (e.completed) e.title.orEmpty() else stringResource(R.string.tree_leaf_hidden),
+                    if (e.completed) leafDisplayTitle(e.discoveryId, e.title).orEmpty() else stringResource(R.string.tree_leaf_hidden),
                     style = MaterialTheme.typography.headlineSmall,
                 )
                 if (e.isLandmark) Text(stringResource(R.string.tree_leaf_landmark), style = MaterialTheme.typography.labelSmall, color = CurioTheme.colors.reward)

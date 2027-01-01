@@ -2,12 +2,30 @@ package com.example.curio.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
+import com.example.curio.domain.ContentIndex
 import com.example.curio.domain.Discovery
 import com.example.curio.domain.Quiz
 import com.example.curio.domain.Theme
 import com.example.curio.domain.Topic
 
 val LocalContentLanguage = staticCompositionLocalOf { AppLanguage.RO }
+val LocalContentIndex = staticCompositionLocalOf<ContentIndex?> { null }
+
+/** Topic name in the app language; falls back to [fallback] when the id is unknown. */
+fun ContentIndex.topicTitleFor(topicId: String?, fallback: String, lang: AppLanguage): String =
+    topicId?.let { id -> topics.firstOrNull { it.id == id } }?.titleFor(lang) ?: fallback
+
+/** Card title in the app language for a discovery id; falls back to [fallback]. */
+fun ContentIndex.discoveryTitleFor(discoveryId: String, fallback: String?, lang: AppLanguage): String? =
+    discovery(discoveryId)?.titleFor(lang) ?: fallback
+
+@Composable
+fun topicDisplayName(topicId: String?, fallback: String): String =
+    LocalContentIndex.current?.topicTitleFor(topicId, fallback, LocalContentLanguage.current) ?: fallback
+
+@Composable
+fun leafDisplayTitle(discoveryId: String, fallback: String?): String? =
+    LocalContentIndex.current?.discoveryTitleFor(discoveryId, fallback, LocalContentLanguage.current) ?: fallback
 
 fun Discovery.titleFor(lang: AppLanguage): String =
     if (lang == AppLanguage.EN) en?.title?.takeIf { it.isNotBlank() } ?: title else title

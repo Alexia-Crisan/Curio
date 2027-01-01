@@ -22,14 +22,15 @@ data class DayChoiceEntity(
 
 fun DayChoiceEntity.toDomain(topicTitle: String = ""): DayChoice {
     val pickReason = when {
-        reason == "CONTINUE" -> PickReason.Continue(topicTitle)
+        reason == "CONTINUE" -> PickReason.Continue(topicTitle, topicId)
         reason?.startsWith("INTEREST:") == true -> {
             val parts = reason.split(":")
             PickReason.Interest(
                 parts.getOrNull(1)?.toInt() ?: 0,
                 parts.getOrNull(2)?.toInt() ?: 0,
                 parts.getOrNull(3)?.toInt() ?: 0,
-                topicTitle
+                topicTitle,
+                topicId,
             )
         }
         reason == "NEW_TOPIC" -> PickReason.NewTopic

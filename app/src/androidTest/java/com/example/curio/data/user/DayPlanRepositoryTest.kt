@@ -70,8 +70,8 @@ class DayPlanRepositoryTest {
 
         val plan = plans.ensureToday("space", listOf("mars", "moon"), GUIDED) as DayPlan.Ready
 
-        assertEquals(PickReason.Continue("Marte"), plan.choice.reason)
-        assertEquals(PickReason.Continue("Marte"), plans.peek(d1)?.reason)
+        assertEquals(PickReason.Continue("Marte", "mars"), plan.choice.reason)
+        assertEquals(PickReason.Continue("Marte", "mars"), plans.peek(d1)?.reason)
     }
 
     @Test fun surpriseIsWrittenAndStable() = runBlocking {

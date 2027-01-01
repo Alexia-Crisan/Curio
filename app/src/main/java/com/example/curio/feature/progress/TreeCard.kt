@@ -37,6 +37,7 @@ import com.example.curio.R
 import com.example.curio.domain.LeafNode
 import com.example.curio.domain.NodeState
 import com.example.curio.ui.displayTitle
+import com.example.curio.ui.leafDisplayTitle
 import com.example.curio.domain.TopicNode
 import com.example.curio.feature.tree.TreeVisuals
 
@@ -223,7 +224,7 @@ private fun LeafRow(leaf: LeafNode, onLeafClick: (String) -> Unit) {
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            text = leaf.title ?: "?",
+            text = leafDisplayTitle(leaf.discoveryId, leaf.title)?.takeIf { leaf.completed } ?: "?",
             color = if (leaf.completed) Color.White else Color.Gray,
             fontSize = 13.sp,
             fontWeight = if (leaf.completed) FontWeight.Medium else FontWeight.Normal,

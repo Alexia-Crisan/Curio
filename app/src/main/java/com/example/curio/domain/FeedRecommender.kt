@@ -5,8 +5,8 @@ import java.time.temporal.ChronoUnit
 import kotlin.math.min
 
 sealed interface PickReason {
-    data class Interest(val saved: Int, val noted: Int, val read: Int, val topicName: String) : PickReason
-    data class Continue(val topicName: String) : PickReason
+    data class Interest(val saved: Int, val noted: Int, val read: Int, val topicName: String, val topicId: String? = null) : PickReason
+    data class Continue(val topicName: String, val topicId: String? = null) : PickReason
     data object NewTopic : PickReason
     data object Rotation : PickReason
 }
@@ -83,8 +83,8 @@ object FeedRecommender {
             val tieHash = fnv1aHash("${date.toEpochDay()}:$topicId")
 
             val reason = when {
-                unfinished -> PickReason.Continue(topicName)
-                interestScore > 0 -> PickReason.Interest(saved, noted, read, topicName)
+                unfinished -> PickReason.Continue(topicName, topicId)
+                interestScore > 0 -> PickReason.Interest(saved, noted, read, topicName, topicId)
                 neverShown -> PickReason.NewTopic
                 else -> PickReason.Rotation
             }

@@ -34,6 +34,7 @@ import com.example.curio.R
 import com.example.curio.domain.LeafNode
 import com.example.curio.domain.TopicNode
 import com.example.curio.ui.displayTitle
+import com.example.curio.ui.leafDisplayTitle
 import com.example.curio.feature.progress.TreeUiState
 import com.example.curio.feature.tree.TreeVisuals
 import com.example.curio.ui.theme.CurioTheme
@@ -117,7 +118,7 @@ private fun TopicRow(branch: TopicNode, expanded: Boolean, onTopicClick: (String
 
 @Composable
 private fun LeafRow(leaf: LeafNode, onLeafClick: (LeafNode) -> Unit) {
-    val title = leaf.title
+    val title = if (leaf.completed) leafDisplayTitle(leaf.discoveryId, leaf.title) else null
     val description = if (leaf.completed && title != null) stringResource(R.string.tree_cd_leaf_done, title)
     else stringResource(R.string.tree_cd_leaf_locked)
     Row(
