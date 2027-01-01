@@ -8,6 +8,7 @@ import com.example.curio.ui.displayBody
 import com.example.curio.ui.displayMediaAlt
 import com.example.curio.ui.displayQuiz
 import com.example.curio.ui.displayTitle
+import com.example.curio.ui.topicDisplayName
 import com.example.curio.ui.titleFor
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
@@ -142,15 +143,15 @@ private fun formatReason(pickReason: PickReason?, reviewReason: ReviewReason?): 
             pluralStringResource(R.plurals.reason_review_read, count, count)
         }
         pickReason is PickReason.Continue -> {
-            stringResource(R.string.reason_continue, pickReason.topicName)
+            stringResource(R.string.reason_continue, topicDisplayName(pickReason.topicId, pickReason.topicName))
         }
         pickReason is PickReason.Interest -> {
             if (pickReason.saved > 0) {
-                pluralStringResource(R.plurals.reason_interest_saved, pickReason.saved, pickReason.saved, pickReason.topicName)
+                pluralStringResource(R.plurals.reason_interest_saved, pickReason.saved, pickReason.saved, topicDisplayName(pickReason.topicId, pickReason.topicName))
             } else if (pickReason.noted > 0) {
-                stringResource(R.string.reason_interest_noted, pickReason.topicName)
+                stringResource(R.string.reason_interest_noted, topicDisplayName(pickReason.topicId, pickReason.topicName))
             } else if (pickReason.read > 0) {
-                stringResource(R.string.reason_interest_read, pickReason.topicName)
+                stringResource(R.string.reason_interest_read, topicDisplayName(pickReason.topicId, pickReason.topicName))
             } else {
                 null
             }
