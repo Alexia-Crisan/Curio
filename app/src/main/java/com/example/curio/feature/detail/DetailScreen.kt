@@ -30,6 +30,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.curio.R
 import com.example.curio.di.AppContainer
 import com.example.curio.ui.theme.Spacing
+import com.example.curio.ui.bodyFor
+import com.example.curio.ui.current
+import com.example.curio.ui.displayBody
+import com.example.curio.ui.displayTitle
+import com.example.curio.ui.titleFor
+import com.example.curio.ui.displayTitle
+import com.example.curio.ui.titleFor
 
 import androidx.compose.material.icons.filled.Share
 
@@ -66,7 +73,7 @@ fun DetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(d.title, style = MaterialTheme.typography.titleLarge) },
+                title = { Text(d.displayTitle(), style = MaterialTheme.typography.titleLarge) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.common_back))
@@ -76,7 +83,7 @@ fun DetailScreen(
                     val shareText = stringResource(R.string.share_action)
                     val context = androidx.compose.ui.platform.LocalContext.current
                     IconButton(onClick = {
-                        com.example.curio.data.user.ShareHelper.shareDiscovery(context, d.id, d.title, d.body, d.source.url)
+                        com.example.curio.data.user.ShareHelper.shareDiscovery(context, d.id, d.titleFor(current()), d.bodyFor(current()), d.source.url)
                     }) {
                         Icon(
                             Icons.Default.Share,
@@ -109,8 +116,8 @@ fun DetailScreen(
                 isCurrentPage = true,
             )
             Spacer(Modifier.height(Spacing.lg))
-            Text(d.title, style = MaterialTheme.typography.headlineMedium)
-            d.body?.let { body ->
+            Text(d.displayTitle(), style = MaterialTheme.typography.headlineMedium)
+            d.displayBody()?.let { body ->
                 Spacer(Modifier.height(Spacing.md))
                 Text(body, style = MaterialTheme.typography.bodyLarge)
             }

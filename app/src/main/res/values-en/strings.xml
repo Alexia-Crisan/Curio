@@ -289,7 +289,7 @@
     <string name="forum_status_published">Published</string>
     <string name="forum_submit_success">Sent. Others will see it after review.</string>
     <string name="settings_language" translatable="false">Language</string>
-    <string name="settings_language_desc">Language of the menus. Cards are in Romanian.</string>
+    <string name="settings_language_desc">Language of the app and the cards (where a translation exists).</string>
     <string name="lang_ro" translatable="false">Română</string>
     <string name="lang_en" translatable="false">English</string>
     <string name="tree_card_title">Knowledge Tree</string>

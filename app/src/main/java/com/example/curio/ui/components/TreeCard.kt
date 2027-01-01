@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.example.curio.R
 import com.example.curio.domain.LeafNode
 import com.example.curio.domain.TopicNode
+import com.example.curio.ui.displayTitle
 import com.example.curio.feature.progress.TreeUiState
 import com.example.curio.feature.tree.TreeVisuals
 import com.example.curio.ui.theme.CurioTheme
@@ -72,7 +73,7 @@ fun TreeCard(
                                 FilterChip(
                                     selected = t.theme.id == tree.theme.id,
                                     onClick = { onThemeSelected(t.theme.id) },
-                                    label = { Text(t.theme.title) },
+                                    label = { Text(t.theme.displayTitle()) },
                                 )
                             }
                         }
@@ -96,7 +97,7 @@ fun TreeCard(
 @Composable
 private fun TopicRow(branch: TopicNode, expanded: Boolean, onTopicClick: (String) -> Unit, onLeafClick: (LeafNode) -> Unit) {
     val stateLabel = stringResource(TreeVisuals.state(branch.state))
-    val description = stringResource(R.string.tree_cd_topic, branch.topic.title, stateLabel, branch.completed, branch.total)
+    val description = stringResource(R.string.tree_cd_topic, branch.topic.displayTitle(), stateLabel, branch.completed, branch.total)
     Column {
         Row(
             Modifier.fillMaxWidth().heightIn(min = Spacing.xxxl)
@@ -105,7 +106,7 @@ private fun TopicRow(branch: TopicNode, expanded: Boolean, onTopicClick: (String
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text(branch.topic.title, style = MaterialTheme.typography.titleSmall)
+                Text(branch.topic.displayTitle(), style = MaterialTheme.typography.titleSmall)
                 Text(stateLabel, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text(stringResource(R.string.tree_topic_progress, branch.completed, branch.total), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)

@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.curio.R
 import com.example.curio.domain.DailyMode
+import com.example.curio.ui.displayTitle
 import com.example.curio.ui.theme.Spacing
 import com.example.curio.ui.theme.curioCardBorder
 import com.example.curio.ui.theme.curioCardColors
@@ -84,7 +85,7 @@ fun OnboardingScreen(viewModel: OnboardingViewModel, onFinished: () -> Unit) {
                         ) {
                             RadioButton(selected = selected, onClick = null, enabled = theme.available)
                             Column {
-                                Text(theme.title, style = MaterialTheme.typography.titleMedium)
+                                Text(theme.displayTitle(), style = MaterialTheme.typography.titleMedium)
                                 if (!theme.available) {
                                     Text(stringResource(R.string.theme_coming_soon), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }

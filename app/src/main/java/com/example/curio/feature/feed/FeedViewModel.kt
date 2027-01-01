@@ -23,6 +23,9 @@ import com.example.curio.domain.Discovery
 import com.example.curio.domain.DwellTracker
 import com.example.curio.domain.EndCardTeaser
 import com.example.curio.domain.FeedAssembler
+import com.example.curio.ui.AppLanguage
+import com.example.curio.ui.current
+import com.example.curio.ui.titleFor
 import com.example.curio.domain.FeedConfig
 import com.example.curio.domain.FeedItem
 import com.example.curio.domain.FeedRecommender
@@ -140,7 +143,7 @@ class FeedViewModel(
         }
     }
 
-    fun topicTitle(topicId: String): String = content.topics.firstOrNull { it.id == topicId }?.title.orEmpty()
+    fun topicTitle(topicId: String): String = content.topics.firstOrNull { it.id == topicId }?.titleFor(current()).orEmpty()
 
     private suspend fun loadLive() {
         var themeId = lastTheme

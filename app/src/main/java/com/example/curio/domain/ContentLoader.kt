@@ -34,7 +34,7 @@ object ContentLoader {
     private val HEX = Regex("(0x|0X)?[0-9A-Fa-f]{8}")
     private val HASH = Regex("#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})")
 
-    private class SubDef(val id: String, val title: String, val order: Int, val accent: Long?, val position: Int)
+    private class SubDef(val id: String, val title: String, val order: Int, val accent: Long?, val position: Int, val titleEn: String?)
 
     fun load(files: List<ContentFile>): ContentLoadResult {
         val issues = mutableListOf<ContentIssue>()
@@ -98,6 +98,7 @@ object ContentLoader {
             issue("theme.name", "missing theme name", false)
             title = themeId
         }
+        val titleEn = themeObject.obj("en")?.str("name")?.trim()?.takeIf { it.isNotBlank() }
         val declaredAvailable = themeObject.bool("available") ?: true
         val themeAccent = accent(themeObject.str("accentColor"), "theme.accentColor", ::issue)
 
@@ -122,7 +123,8 @@ object ContentLoader {
                 issue(where, "missing name for $id", false)
                 id
             }
-            subs[id] = SubDef(id, name, o.int("guidedOrder") ?: Int.MAX_VALUE, accent(o.str("accentColor"), "$where.accentColor", ::issue), i)
+            val subEn = o.obj("en")?.str("name")?.trim()?.takeIf { it.isNotBlank() }
+            subs[id] = SubDef(id, name, o.int("guidedOrder") ?: Int.MAX_VALUE, accent(o.str("accentColor"), "$where.accentColor", ::issue), i, subEn)
         }
 
         val kept = mutableListOf<Discovery>()
@@ -156,13 +158,13 @@ object ContentLoader {
                 issue("subcategory ${sub.id}", "has ${extra.size} bonus discoveries, maximum is ${ShakeBonusSelector.MAX_BONUS_PER_DAY}, keeping first ${ShakeBonusSelector.MAX_BONUS_PER_DAY}", false)
             }
             val keptExtra = extra.take(ShakeBonusSelector.MAX_BONUS_PER_DAY)
-            topics += Topic(sub.id, themeId, sub.title)
+            topics += Topic(sub.id, themeId, sub.title, sub.titleEn)
             finalDiscoveries += daily + keptExtra
         }
         if (declaredAvailable && topics.isEmpty()) {
             issue("theme", "declared available but has no complete topic", false)
         }
-        return Theme(themeId, title, topics, declaredAvailable && topics.isNotEmpty()) to finalDiscoveries
+        return Theme(themeId, title, topics, declaredAvailable && topics.isNotEmpty(), titleEn) to finalDiscoveries
     }
 
     private fun buildDiscovery(
@@ -259,6 +261,36 @@ object ContentLoader {
             }
         }
 
+        val enObj = o.obj("en")
+        var discoveryEn: DiscoveryEn? = null
+        if (enObj != null) {
+            val enTitle = enObj.str("title")?.trim()?.takeIf { it.isNotBlank() }
+            val enBody = enObj.str("body")?.trim()?.takeIf { it.isNotBlank() }
+            val enMediaAlt = enObj.str("mediaAlt")?.trim()?.takeIf { it.isNotBlank() }
+            val enQuizObjActual = enObj.obj("quiz")
+            var enQuiz: QuizText? = null
+            if (enQuizObjActual != null) {
+                val q = enQuizObjActual.str("question")?.trim().orEmpty()
+                val e = enQuizObjActual.str("explanation")?.trim().orEmpty()
+                val opts = enQuizObjActual.arr("options")?.map { (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content?.trim().orEmpty() }
+                if (q.isNotEmpty() && e.isNotEmpty() && opts != null && opts.size >= 2 && opts.any { it.isNotEmpty() } && opts.toSet().size == opts.size) {
+                    val candidate = QuizText(q, opts, e)
+                    if (quiz != null) {
+                        if (candidate.options.size != quiz.options.size) {
+                            issue(label, "English quiz options count (${candidate.options.size}) differs from Romanian quiz (${quiz.options.size}), dropping English quiz", false)
+                        } else {
+                            enQuiz = candidate
+                        }
+                    } else {
+                        issue(label, "English quiz provided but no Romanian quiz exists, dropping English quiz", false)
+                    }
+                } else {
+                    issue(label, "invalid English quiz structure, dropping English quiz", false)
+                }
+            }
+            discoveryEn = DiscoveryEn(enTitle, enBody, enMediaAlt, enQuiz)
+        }
+
         val accentValue = sub.accent ?: themeAccent ?: DEFAULT_ACCENT
         return Discovery(
             id = id,
@@ -274,6 +306,7 @@ object ContentLoader {
             mediaAlt = mediaAlt,
             bonus = isBonus,
             mediaSource = mediaSource,
+            en = discoveryEn,
         )
     }
 

@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import com.example.curio.R
 import com.example.curio.domain.LeafNode
 import com.example.curio.domain.NodeState
+import com.example.curio.ui.displayTitle
 import com.example.curio.domain.TopicNode
 import com.example.curio.feature.tree.TreeVisuals
 
@@ -108,7 +109,7 @@ fun TreeCard(
                             .padding(horizontal = 12.dp, vertical = 6.dp),
                     ) {
                         Text(
-                            text = tree.theme.title,
+                            text = tree.theme.displayTitle(),
                             color = Color.White,
                             fontSize = 13.sp,
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
@@ -170,7 +171,7 @@ private fun TopicBranchRow(
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    text = node.topic.title,
+                    text = node.topic.displayTitle(),
                     color = Color.White,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
