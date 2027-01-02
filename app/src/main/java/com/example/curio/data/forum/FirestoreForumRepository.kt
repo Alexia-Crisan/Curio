@@ -340,6 +340,24 @@ class FirestoreForumRepository(
         awaitClose { listener.remove() }
     }
 
+    override fun heldReplies(): Flow<List<Reply>> = callbackFlow {
+        val listener = firestore.collectionGroup("replies")
+            .whereEqualTo("status", "needs_review")
+            .orderBy("createdAt", Query.Direction.ASCENDING)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    Log.w("FirestoreForumRepository", "Error listening to held replies", error)
+                    trySend(emptyList())
+                    return@addSnapshotListener
+                }
+                val list = snapshot?.documents.orEmpty().mapNotNull { doc ->
+                    doc.reference.parent.parent?.id?.let { threadId -> parseReply(threadId, doc) }
+                }
+                trySend(list)
+            }
+        awaitClose { listener.remove() }
+    }
+
     override suspend fun setStatus(
         path: String,
         status: String,

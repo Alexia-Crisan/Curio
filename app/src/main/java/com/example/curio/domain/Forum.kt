@@ -79,6 +79,8 @@ interface ForumRepository {
     suspend fun deleteReply(threadId: String, replyId: String): Result<Unit>
     suspend fun report(path: String, reason: String): Result<Unit>
     fun moderationQueue(): Flow<List<Thread>>
+    /** Held replies from every discussion, oldest first. Moderators only. */
+    fun heldReplies(): Flow<List<Reply>>
     suspend fun setStatus(path: String, status: String, reason: String?): Result<Unit>
 }
 

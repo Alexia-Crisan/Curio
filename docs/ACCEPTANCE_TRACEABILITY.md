@@ -99,6 +99,7 @@
 | AC-F11 | A moderator can approve and reject from the queue | rules test "a moderator decision may not add other fields" | Step 1 check 6 | `FirestoreForumRepository.setStatus` |
 | AC-F12 | A new discussion is saved under the theme open in the forum | `ComposeViewModelTest.newThreadUsesTheGivenTheme` | Post once in Space and once in Art | `Route.Compose`, `selectedThemeId` |
 | AC-F13 | Only moderators can list the replies held for review | `firestore.rules.test.ts` | - | `match /{path=**}/replies/{r}` |
+| AC-F14 | A moderator sees held replies next to held discussions, with the reason, and can approve or reject them | `ModeratorViewModelTest`, `ModeratorScreenTest` | Reply with a phone number, then approve it as a moderator | `heldReplies`, `ModeratorScreen` |
 | AC-F15 | A post never stays in review for ever when a report or a reply arrives during the check, and a text that changed is never approved unchecked | `outcome.test.ts` | - | `writeOutcome` |
 | AC-F16 | Each person gets at most 30 automatic checks a day, edits included; later posts wait for a moderator | `moderate.test.ts`, `outcome.test.ts` | - | `MAX_CHECKS_PER_DAY`, `moderationUsage` |
 | AC-U9  | Opening the app goes straight to the feed (onboarding only on a fresh install), with the right theme from the first frame | `StartupViewModelTest` | 5 cold starts; dark theme; fresh install | `StartupViewModel`, `installSplashScreen` |
