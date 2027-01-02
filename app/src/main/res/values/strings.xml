@@ -270,6 +270,10 @@
     <string name="forum_status_rejected">Respinsă</string>
     <string name="forum_status_needs_review">La moderatori</string>
     <string name="forum_moderation">Moderare</string>
+    <string name="forum_moderation_threads">Discuții</string>
+    <string name="forum_moderation_replies">Răspunsuri</string>
+    <string name="forum_moderation_empty">Nicio postare nu așteaptă verificare.</string>
+    <string name="forum_moderation_reason">Motiv: %1$s</string>
     <string name="forum_report">Raportează</string>
     <string name="forum_reply">Răspunde</string>
     <string name="forum_source">Sursă: %1$s</string>

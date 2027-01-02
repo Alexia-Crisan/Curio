@@ -11,6 +11,8 @@ class FakeForumRepository : ForumRepository {
     val threadsFlow = MutableStateFlow<List<Thread>>(emptyList())
     val repliesMap = MutableStateFlow<Map<String, List<Reply>>>(emptyMap())
     val moderationQueueFlow = MutableStateFlow<List<Thread>>(emptyList())
+    val heldRepliesFlow = MutableStateFlow<List<Reply>>(emptyList())
+    val statusCalls = mutableListOf<Triple<String, String, String?>>()
 
     var createThreadResult: Result<Unit> = Result.success(Unit)
     var updateThreadResult: Result<Unit> = Result.success(Unit)
@@ -132,7 +134,10 @@ class FakeForumRepository : ForumRepository {
         return moderationQueueFlow
     }
 
+    override fun heldReplies(): Flow<List<Reply>> = heldRepliesFlow
+
     override suspend fun setStatus(path: String, status: String, reason: String?): Result<Unit> {
+        statusCalls += Triple(path, status, reason)
         if (setStatusResult.isSuccess) {
             val id = path.substringAfterLast("/")
             threadsFlow.value = threadsFlow.value.map {

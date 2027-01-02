@@ -269,6 +269,10 @@
     <string name="forum_status_rejected">Rejected</string>
     <string name="forum_status_needs_review">Needs review</string>
     <string name="forum_moderation">Moderation</string>
+    <string name="forum_moderation_threads">Discussions</string>
+    <string name="forum_moderation_replies">Replies</string>
+    <string name="forum_moderation_empty">No posts are waiting for review.</string>
+    <string name="forum_moderation_reason">Reason: %1$s</string>
     <string name="forum_report">Report</string>
     <string name="forum_reply">Reply</string>
     <string name="forum_source">Source: %1$s</string>

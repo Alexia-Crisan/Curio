@@ -29,9 +29,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.curio.R
+import com.example.curio.domain.ModerationCodeText
+import com.example.curio.domain.Reply
 import com.example.curio.domain.Thread
 import com.example.curio.ui.theme.Spacing
 import com.example.curio.ui.theme.curioCardBorder
@@ -43,9 +46,11 @@ import com.example.curio.ui.theme.curioCardElevation
 fun ModeratorScreen(
     viewModel: ModeratorViewModel,
     queue: List<Thread>,
+    heldReplies: List<Reply> = emptyList(),
+    themeTitleOf: (String) -> String = { it },
     onBack: () -> Unit,
 ) {
-    var rejectingThreadId by remember { mutableStateOf<String?>(null) }
+    var rejectingPath by remember { mutableStateOf<String?>(null) }
     var rejectReason by remember { mutableStateOf("") }
 
     Scaffold(
@@ -60,12 +65,12 @@ fun ModeratorScreen(
             )
         }
     ) { padding ->
-        if (queue.isEmpty()) {
+        if (queue.isEmpty() && heldReplies.isEmpty()) {
             Column(
                 modifier = Modifier.fillMaxSize().padding(padding).padding(Spacing.xl),
                 verticalArrangement = Arrangement.Center,
             ) {
-                Text(stringResource(R.string.forum_empty_threads))
+                Text(stringResource(R.string.forum_moderation_empty))
             }
             return@Scaffold
         }
@@ -77,42 +82,42 @@ fun ModeratorScreen(
                 .padding(horizontal = Spacing.lg),
             verticalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
-            items(queue, key = { it.id }) { thread ->
-                Card(
-                    colors = curioCardColors(),
-                    elevation = curioCardElevation(),
-                    border = curioCardBorder(false),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                        Text(thread.title, style = MaterialTheme.typography.titleMedium)
-                        Text(thread.body, style = MaterialTheme.typography.bodyMedium)
-                        if (!thread.sourceUrl.isNullOrBlank()) {
-                            Text(stringResource(R.string.forum_source, thread.sourceUrl), style = MaterialTheme.typography.bodySmall)
-                        }
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Button(
-                                onClick = { viewModel.setStatus("threads/${thread.id}", "approved", null) },
-                                modifier = Modifier.heightIn(min = 48.dp)
-                            ) {
-                                Text(stringResource(R.string.forum_approve))
-                            }
-                            Button(
-                                onClick = { rejectingThreadId = thread.id },
-                                modifier = Modifier.heightIn(min = 48.dp)
-                            ) {
-                                Text(stringResource(R.string.forum_reject))
-                            }
-                        }
-                    }
+            if (queue.isNotEmpty()) {
+                item(key = "h-threads") { SectionTitle(stringResource(R.string.forum_moderation_threads)) }
+                items(queue, key = { "t-${it.id}" }) { thread ->
+                    val path = "threads/${thread.id}"
+                    HeldPostCard(
+                        title = thread.title,
+                        author = thread.authorName,
+                        body = thread.body,
+                        sourceUrl = thread.sourceUrl,
+                        reason = heldReason(thread.moderationCode, thread.moderationReason, themeTitleOf(thread.themeId)),
+                        onApprove = { viewModel.setStatus(path, "approved", null) },
+                        onReject = { rejectingPath = path },
+                    )
+                }
+            }
+            if (heldReplies.isNotEmpty()) {
+                item(key = "h-replies") { SectionTitle(stringResource(R.string.forum_moderation_replies)) }
+                items(heldReplies, key = { "r-${it.threadId}-${it.id}" }) { reply ->
+                    val path = "threads/${reply.threadId}/replies/${reply.id}"
+                    HeldPostCard(
+                        title = null,
+                        author = reply.authorName,
+                        body = reply.body,
+                        sourceUrl = reply.sourceUrl,
+                        reason = heldReason(reply.moderationCode, reply.moderationReason, ""),
+                        onApprove = { viewModel.setStatus(path, "approved", null) },
+                        onReject = { rejectingPath = path },
+                    )
                 }
             }
         }
     }
 
-    if (rejectingThreadId != null) {
+    if (rejectingPath != null) {
         AlertDialog(
-            onDismissRequest = { rejectingThreadId = null },
+            onDismissRequest = { rejectingPath = null },
             title = { Text(stringResource(R.string.forum_reject)) },
             text = {
                 OutlinedTextField(
@@ -125,10 +130,10 @@ fun ModeratorScreen(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        rejectingThreadId?.let { id ->
-                            viewModel.setStatus("threads/$id", "rejected", rejectReason)
+                        rejectingPath?.let { path ->
+                            viewModel.setStatus(path, "rejected", rejectReason)
                         }
-                        rejectingThreadId = null
+                        rejectingPath = null
                         rejectReason = ""
                     },
                     modifier = Modifier.heightIn(min = 48.dp)
@@ -138,12 +143,68 @@ fun ModeratorScreen(
             },
             dismissButton = {
                 TextButton(
-                    onClick = { rejectingThreadId = null },
+                    onClick = { rejectingPath = null },
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) {
                     Text(stringResource(R.string.settings_reset_cancel))
                 }
             }
         )
+    }
+}
+
+/** Codes about the theme need its name; a reply does not know it, so it shows the text written by the server. */
+@Composable
+private fun heldReason(code: String?, serverText: String?, themeTitle: String): String? {
+    val context = LocalContext.current
+    val needsTheme = code == "off_topic" || code == "partly_off_topic"
+    if (needsTheme && themeTitle.isBlank()) return serverText
+    return ModerationCodeText.resolve(code, serverText, themeTitle, context)
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = Spacing.sm))
+}
+
+@Composable
+private fun HeldPostCard(
+    title: String?,
+    author: String,
+    body: String,
+    sourceUrl: String?,
+    reason: String?,
+    onApprove: () -> Unit,
+    onReject: () -> Unit,
+) {
+    Card(
+        colors = curioCardColors(),
+        elevation = curioCardElevation(),
+        border = curioCardBorder(false),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            if (title != null) Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(author, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(body, style = MaterialTheme.typography.bodyMedium)
+            if (!sourceUrl.isNullOrBlank()) {
+                Text(stringResource(R.string.forum_source, sourceUrl), style = MaterialTheme.typography.bodySmall)
+            }
+            if (!reason.isNullOrBlank()) {
+                Text(
+                    stringResource(R.string.forum_moderation_reason, reason),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Button(onClick = onApprove, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.forum_approve))
+                }
+                Button(onClick = onReject, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.forum_reject))
+                }
+            }
+        }
     }
 }

@@ -447,9 +447,13 @@ fun CurioNavHost(
                         }
                     )
                     val queue by moderatorVm.queue.collectAsStateWithLifecycle()
+                    val heldReplies by moderatorVm.heldReplies.collectAsStateWithLifecycle()
+                    val themeTitles = container.availableThemes.associate { it.id to it.displayTitle() }
                     ModeratorScreen(
                         viewModel = moderatorVm,
                         queue = queue,
+                        heldReplies = heldReplies,
+                        themeTitleOf = { id -> themeTitles[id] ?: id },
                         onBack = { navController.popBackStack() }
                     )
                 }
