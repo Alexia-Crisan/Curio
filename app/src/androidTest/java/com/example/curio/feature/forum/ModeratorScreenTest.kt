@@ -30,8 +30,9 @@ class ModeratorScreenTest {
     @Test
     fun aHeldReplyShowsItsReasonAndCanBeApproved() {
         val repo = FakeForumRepository()
+        val viewModel = ModeratorViewModel(repo)
         rule.setContent {
-            CurioTheme { ModeratorScreen(ModeratorViewModel(repo), queue = emptyList(), heldReplies = listOf(reply), onBack = {}) }
+            CurioTheme { ModeratorScreen(viewModel, queue = emptyList(), heldReplies = listOf(reply), onBack = {}) }
         }
         rule.onNodeWithText("Call me at 0700 000 000").assertIsDisplayed()
         val reason = ctx.getString(R.string.mod_code_personal_data)
@@ -43,8 +44,9 @@ class ModeratorScreenTest {
 
     @Test
     fun nothingHeldShowsTheEmptyText() {
+        val viewModel = ModeratorViewModel(FakeForumRepository())
         rule.setContent {
-            CurioTheme { ModeratorScreen(ModeratorViewModel(FakeForumRepository()), queue = emptyList(), onBack = {}) }
+            CurioTheme { ModeratorScreen(viewModel, queue = emptyList(), onBack = {}) }
         }
         rule.onNodeWithText(ctx.getString(R.string.forum_moderation_empty)).assertIsDisplayed()
     }
