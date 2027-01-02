@@ -2,6 +2,7 @@ package com.example.curio.feature.feed
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.curio.domain.ContentType
@@ -39,5 +40,26 @@ class VideoCardTest {
             )
         }
         composeRule.onNodeWithText("Test Video").assertIsDisplayed()
+    }
+
+    @Test
+    fun aMissingVideoShowsItsDescription() {
+        val discovery = Discovery(
+            id = "space.mars.video.02",
+            themeId = "space",
+            subcategoryId = "mars",
+            type = ContentType.VIDEO,
+            title = "Missing video",
+            body = "Test body",
+            mediaUrl = "asset:///content/media/mars/missing.mp4",
+            mediaAlt = "What the video shows",
+            source = Source("NASA", "https://nasa.gov", "PD", "NASA"),
+        )
+        composeRule.setContent {
+            DiscoveryCard(d = discovery, saved = false, onSave = {}, isCurrentPage = true)
+        }
+        composeRule.waitUntil(5_000) {
+            composeRule.onAllNodesWithText("What the video shows").fetchSemanticsNodes().isNotEmpty()
+        }
     }
 }

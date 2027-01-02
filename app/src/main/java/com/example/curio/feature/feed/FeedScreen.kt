@@ -75,7 +75,7 @@ fun FeedScreen(
     viewModel: FeedViewModel,
     shakes: Flow<Unit> = emptyFlow(),
     shakeEnabled: Boolean = false,
-    onShakeDetected: () -> Unit = {},
+    onBonusRevealed: () -> Unit = {},
     tilt: Flow<TiltState> = emptyFlow(),
     useGyroscope: Boolean = false,
     onOpenDetail: (String) -> Unit = {},
@@ -92,10 +92,7 @@ fun FeedScreen(
     LaunchedEffect(shakes, shakeEnabled) {
         if (!shakeEnabled) return@LaunchedEffect
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            shakes.collect {
-                onShakeDetected()
-                viewModel.onShake()
-            }
+            shakes.collect { viewModel.onShake() }
         }
     }
 
@@ -173,7 +170,10 @@ fun FeedScreen(
                             LaunchedEffect(Unit) {
                                 viewModel.events.collect { e ->
                                     when (e) {
-                                        is FeedEvent.ScrollTo -> pagerState.animateScrollToPage(e.index)
+                                        is FeedEvent.ScrollTo -> {
+                                            onBonusRevealed()
+                                            pagerState.animateScrollToPage(e.index)
+                                        }
                                         FeedEvent.BonusCapReached -> snackbarHostState.showSnackbar(bonusCapText)
                                         FeedEvent.BonusNothingLeft -> snackbarHostState.showSnackbar(bonusNothingText)
                                         is FeedEvent.DayCompleted -> {

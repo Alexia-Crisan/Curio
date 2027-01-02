@@ -299,6 +299,7 @@
     <string name="forum_field_source">Sursă https:// (opțional)</string>
     <string name="video_play">Redă</string>
     <string name="video_pause">Pauză</string>
+    <string name="media_unavailable">Conținutul nu poate fi afișat.</string>
     <string name="video_sound_on">Sunet activat</string>
     <string name="video_sound_off">Sunet dezactivat</string>
     <string name="video_mute">Mut</string>
