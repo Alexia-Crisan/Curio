@@ -352,6 +352,7 @@
     <string name="forum_error_generic">An error occurred</string>
     <string name="video_play">Play</string>
     <string name="video_pause">Pause</string>
+    <string name="media_unavailable">This content cannot be shown.</string>
     <string name="video_sound_on">Sound on</string>
     <string name="video_sound_off">Sound off</string>
     <string name="video_mute">Mute</string>

@@ -76,11 +76,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
@@ -415,19 +420,47 @@ private fun ColumnScope.QuizContent(d: Discovery, labelText: String, reasonText:
     }
 }
 
+/** Shown in place of a picture or video that cannot be loaded, so the card still says what it was about. */
+@Composable
+private fun MediaFallback(alt: String?, height: Dp) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(height)
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color.Black.copy(alpha = 0.45f))
+            .padding(20.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = alt ?: stringResource(R.string.media_unavailable),
+            color = Color.White,
+            fontSize = 15.sp,
+            lineHeight = 22.sp,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
 @Composable
 private fun ColumnScope.ImageContent(d: Discovery, labelText: String, reasonText: String?) {
     Label(labelText, reasonText)
     d.mediaUrl?.let { url ->
-        AsyncImage(
-            model = url,
-            contentDescription = d.displayMediaAlt() ?: d.displayTitle(),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(240.dp)
-                .clip(RoundedCornerShape(16.dp)),
-            contentScale = ContentScale.Crop,
-        )
+        var failed by remember(url) { mutableStateOf(false) }
+        if (failed) {
+            MediaFallback(d.displayMediaAlt(), 240.dp)
+        } else {
+            AsyncImage(
+                model = url,
+                contentDescription = d.displayMediaAlt() ?: d.displayTitle(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(240.dp)
+                    .clip(RoundedCornerShape(16.dp)),
+                contentScale = ContentScale.Crop,
+                onError = { failed = true },
+            )
+        }
         Spacer(Modifier.height(16.dp))
     }
     Text(d.displayTitle(), color = Color.White, fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold)
@@ -442,15 +475,22 @@ private fun ColumnScope.ImageContent(d: Discovery, labelText: String, reasonText
 private fun ColumnScope.VideoContent(d: Discovery, labelText: String, reasonText: String?, isCurrentPage: Boolean) {
     val context = LocalContext.current
     var isMuted by remember { mutableStateOf(true) }
-    var isPlayingByUser by remember { mutableStateOf(true) }
     val animatorsEnabled = android.provider.Settings.Global.getFloat(
         context.contentResolver,
         android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
         1f
     ) > 0f
+    // With animations off on the phone, a video waits for a tap.
+    var isPlayingByUser by remember { mutableStateOf(animatorsEnabled) }
+    var failed by remember(d.mediaUrl) { mutableStateOf(d.mediaUrl == null) }
 
     val exoPlayer = remember(d.mediaUrl) {
         ExoPlayer.Builder(context).build().apply {
+            addListener(object : Player.Listener {
+                override fun onPlayerError(error: PlaybackException) {
+                    failed = true
+                }
+            })
             d.mediaUrl?.let { url ->
                 setMediaItem(MediaItem.fromUri(Uri.parse(url)))
                 prepare()
@@ -463,71 +503,82 @@ private fun ColumnScope.VideoContent(d: Discovery, labelText: String, reasonText
         exoPlayer.playWhenReady = isCurrentPage && isPlayingByUser
     }
 
+    // Directly on the event: after Home there may be no new frame that would run an effect.
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { exoPlayer.playWhenReady = false }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { exoPlayer.playWhenReady = isCurrentPage && isPlayingByUser }
+
     LaunchedEffect(isMuted) {
         exoPlayer.volume = if (isMuted) 0f else 1f
     }
 
-    DisposableEffect(Unit) {
+    DisposableEffect(exoPlayer) {
         onDispose {
             exoPlayer.release()
         }
     }
 
     Label(labelText, reasonText)
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .height(220.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(Color.Black)
-    ) {
-        AndroidView(
-            factory = { ctx ->
-                PlayerView(ctx).apply {
-                    player = exoPlayer
-                    useController = false
-                }
-            },
-            modifier = Modifier.fillMaxSize()
-        )
+    if (failed) {
+        MediaFallback(d.displayMediaAlt(), 220.dp)
+    } else {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(220.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(Color.Black)
+        ) {
+            AndroidView(
+                factory = { ctx ->
+                    PlayerView(ctx).apply {
+                        player = exoPlayer
+                        useController = false
+                    }
+                },
+                modifier = Modifier.fillMaxSize()
+            )
 
-        if (!animatorsEnabled || !isPlayingByUser) {
+            val playPauseText = stringResource(if (isPlayingByUser) R.string.video_pause else R.string.video_play)
+            val videoText = d.displayMediaAlt() ?: d.displayTitle()
             Box(
                 Modifier
                     .fillMaxSize()
-                    .clickable { isPlayingByUser = !isPlayingByUser },
-                contentAlignment = Alignment.Center
+                    .clickable(onClickLabel = playPauseText) { isPlayingByUser = !isPlayingByUser }
+                    .semantics { contentDescription = videoText },
+                contentAlignment = Alignment.Center,
             ) {
-                Icon(
-                    imageVector = Icons.Default.PlayArrow,
-                    contentDescription = stringResource(R.string.video_play),
-                    tint = Color.White,
-                    modifier = Modifier.size(64.dp)
-                )
+                if (!isPlayingByUser) {
+                    Icon(
+                        imageVector = Icons.Default.PlayArrow,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(64.dp),
+                    )
+                }
             }
-        }
 
-        Row(
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
+            Row(
                 modifier = Modifier
-                    .size(48.dp)
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(Color.Black.copy(alpha = 0.6f))
-                    .clickable { isMuted = !isMuted },
-                contentAlignment = Alignment.Center
+                    .align(Alignment.BottomEnd)
+                    .padding(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = if (isMuted) Icons.Default.VolumeOff else Icons.Default.VolumeUp,
-                    contentDescription = if (isMuted) stringResource(R.string.video_sound_off) else stringResource(R.string.video_sound_on),
-                    tint = Color.White,
-                    modifier = Modifier.size(24.dp)
-                )
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(Color.Black.copy(alpha = 0.6f))
+                        .clickable { isMuted = !isMuted },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = if (isMuted) Icons.Default.VolumeOff else Icons.Default.VolumeUp,
+                        contentDescription = if (isMuted) stringResource(R.string.video_sound_off) else stringResource(R.string.video_sound_on),
+                        tint = Color.White,
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
             }
         }
     }

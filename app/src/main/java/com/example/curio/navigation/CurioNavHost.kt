@@ -201,7 +201,7 @@ fun CurioNavHost(
                         viewModel = feedViewModel,
                         shakes = shakes,
                         shakeEnabled = shakeEnabled,
-                        onShakeDetected = {
+                        onBonusRevealed = {
                             if (hapticsEnabled) container.vibrationMotor.play(VibrationPattern.SHAKE_BONUS)
                         },
                         tilt = tilt,
@@ -295,15 +295,9 @@ fun CurioNavHost(
                         LaunchedEffect(Unit) { navController.popBackStack() }
                     } else {
                         val vm: FeedViewModel = viewModel(factory = FeedViewModel.factory(container, date))
-                        val shakes = remember { container.shakeSensor.shakes() }
                         val tilt = remember { container.tiltSensor.tilt() }
                         FeedScreen(
                             viewModel = vm,
-                            shakes = shakes,
-                            shakeEnabled = shakeEnabled,
-                            onShakeDetected = {
-                                if (hapticsEnabled) container.vibrationMotor.play(VibrationPattern.SHAKE_BONUS)
-                            },
                             tilt = tilt,
                             useGyroscope = tiltEnabled && container.tiltSensor.isAvailable,
                             onOpenDetail = { id -> navController.navigate(Route.Detail(id)) },
