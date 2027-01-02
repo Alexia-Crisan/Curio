@@ -52,7 +52,7 @@ sealed interface Route {
     data class Thread(val id: String) : Route
 
     @Serializable
-    data class Compose(val threadId: String? = null) : Route
+    data class Compose(val threadId: String? = null, val themeId: String? = null) : Route
 
     @Serializable
     data object Moderation : Route

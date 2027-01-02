@@ -57,6 +57,7 @@
 | AC-U10 | The save heart sits at the top of every feed card and never covers "Detalii" or the source; no debug shake button in the feed | none | Save on several cards; "Detalii" and source fully visible; real shake still gives a bonus | `FeedCards`, `FeedScreen` |
 | AC-U11 | Long card texts never go under "Detalii" or the source; they scroll inside the card, and the next swipe still moves to the next card | `FeedCardScrollTest` | Long Art card after revealing the detail; short cards still centered | `CardScaffold`, `TiltCard` |
 | AC-U12 | Detail shows the picture, the video or the quiz of the card, and the text of the others | `DetailContentTest` | Open Detail for each card type, then with the largest font | `DetailContent`, `DetailScreen` |
+| AC-U13 | Forum errors say what to do (verify e-mail, no connection) in the app language; the exception text never shows | `ComposeViewModelTest`, `StringsParityTest` | Unverified account; airplane mode; English | `ForumException`, `mapNetworkError` |
 | AC-G1  | A share counts only when a target app is chosen; Messenger after 1 share, Ambassador after 5 different cards | `ShareReceiverTest`, `AchievementEvaluatorTest` | Share the same card twice (1/5), dismiss the chooser (no change), 4 more different cards (unlocked) | `ShareRepository`, `EXTRA_CHOSEN_COMPONENT` |
 | AC-G2 | Forum badges (First thread, First reply, Conversationalist) unlock from the server counters; signed out they show "Account needed"; the badge tree has 12 places | `AchievementEvaluatorTest`, `BadgeTreeLayoutTest` | Post + approve a thread; sign out; 12 places in the tree | `ForumStats`, `AchievementRepository`, `stats.ts` |
 | AC-G3  | Updating the app keeps all data after the share table is added | `RoomMigrationTest` (new step) | Install over the previous version | `share_event` migration |
@@ -96,6 +97,7 @@
 | AC-F9  | Posts with an e-mail, phone or CNP go to review and are never sent to the LLM | `checks.test.ts`, `moderate.test.ts` | Step 1 check 2 | `checks.ts`, `moderate.ts` |
 | AC-F10 | Approved threads and replies are counted per user by the server only | `stats.test.ts`, rules tests "social counters" | Step 1 checks 7–8 | `stats.ts`, `threadStats`, `replyStats` |
 | AC-F11 | A moderator can approve and reject from the queue | rules test "a moderator decision may not add other fields" | Step 1 check 6 | `FirestoreForumRepository.setStatus` |
+| AC-F12 | A new discussion is saved under the theme open in the forum | `ComposeViewModelTest.newThreadUsesTheGivenTheme` | Post once in Space and once in Art | `Route.Compose`, `selectedThemeId` |
 | AC-F13 | Only moderators can list the replies held for review | `firestore.rules.test.ts` | - | `match /{path=**}/replies/{r}` |
 | AC-F15 | A post never stays in review for ever when a report or a reply arrives during the check, and a text that changed is never approved unchecked | `outcome.test.ts` | - | `writeOutcome` |
 | AC-F16 | Each person gets at most 30 automatic checks a day, edits included; later posts wait for a moderator | `moderate.test.ts`, `outcome.test.ts` | - | `MAX_CHECKS_PER_DAY`, `moderationUsage` |

@@ -1,13 +1,17 @@
 package com.example.curio.feature.forum
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.curio.R
+import com.example.curio.domain.ForumException
 import com.example.curio.domain.ForumRepository
 import com.example.curio.domain.PostRules
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 
@@ -38,19 +42,17 @@ class ComposeViewModel(
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
-    private val _errorMessage = MutableStateFlow<String?>(null)
-    val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
+    private val _errorMessageRes = MutableStateFlow<Int?>(null)
+    val errorMessageRes: StateFlow<Int?> = _errorMessageRes.asStateFlow()
 
     init {
         if (threadId != null) {
             viewModelScope.launch {
-                forumRepository.thread(threadId).collect { t ->
-                    if (t != null) {
-                        _title.value = t.title
-                        _body.value = t.body
-                        _sourceUrl.value = t.sourceUrl.orEmpty()
-                    }
-                }
+                // Once: a later change on the server must not replace what the user is typing.
+                val t = forumRepository.thread(threadId).filterNotNull().firstOrNull() ?: return@launch
+                _title.value = t.title
+                _body.value = t.body
+                _sourceUrl.value = t.sourceUrl.orEmpty()
             }
         }
     }
@@ -101,10 +103,10 @@ class ComposeViewModel(
     fun submit(onSuccess: () -> Unit) {
         if (!validate()) return
         _isLoading.value = true
-        _errorMessage.value = null
+        _errorMessageRes.value = null
         viewModelScope.launch {
             val sUrl = _sourceUrl.value.takeIf { it.isNotBlank() }?.trim()
-            val result = runCatching {
+            val result = try {
                 withTimeout(15_000) {
                     if (threadId == null) {
                         forumRepository.createThread(themeId, _title.value, _body.value, sUrl)
@@ -112,22 +114,15 @@ class ComposeViewModel(
                         forumRepository.updateThread(threadId, _title.value, _body.value, sUrl)
                     }
                 }
+            } catch (e: TimeoutCancellationException) {
+                Result.failure(ForumException(R.string.forum_error_timeout, e))
             }
             _isLoading.value = false
             result.fold(
-                onSuccess = { res ->
-                    res.fold(
-                        onSuccess = { onSuccess() },
-                        onFailure = { e ->
-                            Log.w("CurioForum", "Failed to submit thread", e)
-                            _errorMessage.value = e.message ?: "A apărut o eroare"
-                        }
-                    )
-                },
+                onSuccess = { onSuccess() },
                 onFailure = { e ->
-                    Log.w("CurioForum", "Submission timeout or error", e)
-                    _errorMessage.value = e.message ?: "A apărut o eroare"
-                }
+                    _errorMessageRes.value = (e as? ForumException)?.messageRes ?: R.string.forum_error_generic
+                },
             )
         }
     }

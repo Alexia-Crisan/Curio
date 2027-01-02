@@ -15,10 +15,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -50,7 +50,7 @@ fun ForumHomeScreen(
     availableThemes: List<Theme>,
     onSelectTheme: (String) -> Unit,
     onOpenThread: (String) -> Unit,
-    onOpenCompose: (String?) -> Unit,
+    onOpenCompose: (themeId: String?) -> Unit,
     onOpenProfile: () -> Unit,
     onOpenLogin: () -> Unit,
     onOpenModeration: () -> Unit,
@@ -123,7 +123,7 @@ fun ForumHomeScreen(
         },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = { onOpenCompose(null) },
+                onClick = { onOpenCompose(uiState.selectedThemeId.takeIf { it.isNotBlank() }) },
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
                 Icon(Icons.Default.Add, contentDescription = stringResource(R.string.forum_new_thread))
@@ -140,7 +140,8 @@ fun ForumHomeScreen(
             item {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                     items(sortedThemes, key = { it.id }) { theme ->
-                        AssistChip(
+                        FilterChip(
+                            selected = theme.id == uiState.selectedThemeId,
                             onClick = { onSelectTheme(theme.id) },
                             label = { Text(theme.displayTitle()) },
                             enabled = theme.available,

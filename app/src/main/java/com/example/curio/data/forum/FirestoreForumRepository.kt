@@ -12,6 +12,8 @@ import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreSettings
 import com.google.firebase.firestore.Query
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -200,7 +202,7 @@ class FirestoreForumRepository(
         body: String,
         sourceUrl: String?,
     ): Result<Unit> = runCatching {
-        val user = auth.currentUser ?: throw Exception("Nu ești autentificat")
+        val user = auth.currentUser ?: throw ForumException(R.string.account_err_not_signed_in)
         if (!user.isEmailVerified) throw ForumException(R.string.forum_err_verify_email)
         val sUrl = sourceUrl?.takeIf { it.isNotBlank() }?.trim()
         val data = mutableMapOf<String, Any>(
@@ -259,7 +261,7 @@ class FirestoreForumRepository(
         body: String,
         sourceUrl: String?,
     ): Result<Unit> = runCatching {
-        val user = auth.currentUser ?: throw Exception("Nu ești autentificat")
+        val user = auth.currentUser ?: throw ForumException(R.string.account_err_not_signed_in)
         if (!user.isEmailVerified) throw ForumException(R.string.forum_err_verify_email)
         val sUrl = sourceUrl?.takeIf { it.isNotBlank() }?.trim()
         val data = mutableMapOf<String, Any>(
@@ -310,7 +312,7 @@ class FirestoreForumRepository(
     }.mapNetworkError()
 
     override suspend fun report(path: String, reason: String): Result<Unit> = runCatching {
-        val user = auth.currentUser ?: throw Exception("Nu ești autentificat")
+        val user = auth.currentUser ?: throw ForumException(R.string.account_err_not_signed_in)
         val data = mapOf(
             "reporterUid" to user.uid,
             "path" to path,
@@ -343,7 +345,7 @@ class FirestoreForumRepository(
         status: String,
         reason: String?,
     ): Result<Unit> = runCatching {
-        val user = auth.currentUser ?: throw Exception("Nu ești autentificat")
+        val user = auth.currentUser ?: throw ForumException(R.string.account_err_not_signed_in)
         val moderationMap = mapOf(
             "reason" to reason,
             "code" to "manual",
@@ -363,11 +365,14 @@ class FirestoreForumRepository(
 
     private fun <T> Result<T>.mapNetworkError(): Result<T> = onFailure { e ->
         Log.w("FirestoreForumRepository", e.localizedMessage ?: "Operation failed", e)
-        val msg = if (e is com.google.firebase.FirebaseNetworkException || e.message?.contains("network", ignoreCase = true) == true) {
-            "Fără conexiune"
-        } else {
-            e.message ?: "A apărut o eroare"
+        if (e is ForumException) return this
+        val res = when {
+            e is TimeoutCancellationException -> R.string.forum_error_timeout
+            e is CancellationException -> throw e
+            e is com.google.firebase.FirebaseNetworkException || e.message?.contains("network", ignoreCase = true) == true ->
+                R.string.forum_error_network
+            else -> R.string.forum_error_generic
         }
-        return Result.failure(Exception(msg, e))
+        return Result.failure(ForumException(res, e))
     }
 }

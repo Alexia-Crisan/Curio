@@ -34,7 +34,7 @@ data class Reply(
     val moderationCode: String? = null,
 )
 
-class ForumException(@StringRes val messageRes: Int) : Exception()
+class ForumException(@StringRes val messageRes: Int, cause: Throwable? = null) : Exception(cause)
 
 object ModerationCodeText {
     fun resolve(code: String?, fallbackReason: String?, themeTitle: String, context: Context): String? {

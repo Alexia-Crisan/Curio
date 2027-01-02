@@ -288,6 +288,10 @@
     <string name="forum_reason_hint">Reason...</string>
     <string name="forum_status_published">Published</string>
     <string name="forum_submit_success">Sent. Others will see it after review.</string>
+    <string name="forum_field_theme">Theme: %1$s</string>
+    <string name="forum_field_title">Title (3-120 characters)</string>
+    <string name="forum_field_body">Text (max 2000 characters)</string>
+    <string name="forum_field_source">Source https:// (optional)</string>
     <string name="settings_language" translatable="false">Language</string>
     <string name="settings_language_desc">Language of the app and the cards (where a translation exists).</string>
     <string name="lang_ro" translatable="false">Română</string>
