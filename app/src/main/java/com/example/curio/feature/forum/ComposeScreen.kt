@@ -38,6 +38,7 @@ import com.example.curio.ui.theme.Spacing
 @Composable
 fun ComposeScreen(
     viewModel: ComposeViewModel,
+    themeTitle: String? = null,
     onBack: () -> Unit,
     onSuccess: () -> Unit,
 ) {
@@ -50,7 +51,7 @@ fun ComposeScreen(
     val sourceProblem by viewModel.sourceProblem.collectAsStateWithLifecycle()
 
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
-    val errorMessage by viewModel.errorMessage.collectAsStateWithLifecycle()
+    val errorMessageRes by viewModel.errorMessageRes.collectAsStateWithLifecycle()
 
     val titleErrorText = when (titleProblem) {
         PostRules.Problem.TITLE_SHORT -> stringResource(R.string.forum_error_title_short)
@@ -91,10 +92,18 @@ fun ComposeScreen(
             verticalArrangement = Arrangement.spacedBy(Spacing.md),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            if (!themeTitle.isNullOrBlank()) {
+                Text(
+                    stringResource(R.string.forum_field_theme, themeTitle),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
             OutlinedTextField(
                 value = title,
                 onValueChange = viewModel::onTitleChanged,
-                label = { Text("Titlu (3-120 caractere)") },
+                label = { Text(stringResource(R.string.forum_field_title)) },
                 isError = titleErrorText != null,
                 supportingText = {
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -114,7 +123,7 @@ fun ComposeScreen(
             OutlinedTextField(
                 value = body,
                 onValueChange = viewModel::onBodyChanged,
-                label = { Text("Conținut (max 2000 caractere)") },
+                label = { Text(stringResource(R.string.forum_field_body)) },
                 isError = bodyErrorText != null,
                 supportingText = {
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -134,7 +143,7 @@ fun ComposeScreen(
             OutlinedTextField(
                 value = sourceUrl,
                 onValueChange = viewModel::onSourceChanged,
-                label = { Text("Sursă https:// (opțional)") },
+                label = { Text(stringResource(R.string.forum_field_source)) },
                 isError = sourceErrorText != null,
                 supportingText = {
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -151,8 +160,8 @@ fun ComposeScreen(
                     }
             )
 
-            errorMessage?.let { msg ->
-                Text(msg, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+            errorMessageRes?.let { res ->
+                Text(stringResource(res), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             }
 
             if (isLoading) {

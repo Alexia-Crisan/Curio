@@ -90,6 +90,7 @@ import com.example.curio.feature.forum.ModeratorViewModel
 import com.example.curio.feature.forum.ThreadScreen
 import com.example.curio.feature.forum.ThreadViewModel
 import com.example.curio.hardware.VibrationPattern
+import com.example.curio.ui.displayTitle
 import java.time.LocalDate
 import kotlinx.coroutines.launch
 
@@ -366,7 +367,7 @@ fun CurioNavHost(
                         availableThemes = container.availableThemes,
                         onSelectTheme = forumVm::selectTheme,
                         onOpenThread = { id -> navController.navigate(Route.Thread(id)) },
-                        onOpenCompose = { threadId -> navController.navigate(Route.Compose(threadId)) },
+                        onOpenCompose = { themeId -> navController.navigate(Route.Compose(themeId = themeId)) },
                         onOpenProfile = { navController.navigate(Route.Profile) { launchSingleTop = true } },
                         onOpenLogin = { navController.navigate(Route.Login) { launchSingleTop = true } },
                         onOpenModeration = { navController.navigate(Route.Moderation) { launchSingleTop = true } },
@@ -393,7 +394,7 @@ fun CurioNavHost(
                     ThreadScreen(
                         uiState = uiState,
                         onBack = { navController.popBackStack() },
-                        onEditThread = { navController.navigate(Route.Compose(route.id)) },
+                        onEditThread = { navController.navigate(Route.Compose(threadId = route.id)) },
                         onDeleteThread = {
                             threadVm.deleteThread {
                                 navController.popBackStack()
@@ -418,8 +419,9 @@ fun CurioNavHost(
 
                 composable<Route.Compose> { backStackEntry ->
                     val route = backStackEntry.toRoute<Route.Compose>()
-                    val selectedThemeId = container.settingsStore.observe().collectAsStateWithLifecycle(initialValue = null).value?.themeId
+                    val selectedThemeId = route.themeId
                         ?: container.availableThemes.firstOrNull { it.available }?.id ?: "space"
+                    val themeTitle = container.availableThemes.firstOrNull { it.id == selectedThemeId }?.displayTitle()
                     val composeVm: ComposeViewModel = viewModel(
                         factory = viewModelFactory {
                             initializer { ComposeViewModel(container.forumRepository, selectedThemeId, route.threadId) }
@@ -427,6 +429,7 @@ fun CurioNavHost(
                     )
                     ComposeScreen(
                         viewModel = composeVm,
+                        themeTitle = themeTitle.takeIf { route.threadId == null },
                         onBack = { navController.popBackStack() },
                         onSuccess = {
                             scope.launch {

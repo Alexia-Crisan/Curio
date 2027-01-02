@@ -289,6 +289,10 @@
     <string name="forum_reason_hint">Motivul...</string>
     <string name="forum_status_published">Publicată</string>
     <string name="forum_submit_success">Trimis. Apare pentru ceilalți după verificare.</string>
+    <string name="forum_field_theme">Tema: %1$s</string>
+    <string name="forum_field_title">Titlu (3-120 caractere)</string>
+    <string name="forum_field_body">Conținut (max 2000 caractere)</string>
+    <string name="forum_field_source">Sursă https:// (opțional)</string>
     <string name="video_play">Redă</string>
     <string name="video_pause">Pauză</string>
     <string name="video_sound_on">Sunet activat</string>
