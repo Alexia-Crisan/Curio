@@ -249,7 +249,7 @@ fun CurioNavHost(
 
                     val treeUiState by treeViewModel.uiState.collectAsStateWithLifecycle()
                     val badgeSummaryFlow = remember(achievementSource) { achievementSource.observeSummary() }
-                    val badgeSummary by badgeSummaryFlow.collectAsStateWithLifecycle(initialValue = BadgeSummary(0, 7, false))
+                    val badgeSummary by badgeSummaryFlow.collectAsStateWithLifecycle(initialValue = BadgeSummary(0, 12, false))
                     val scope = rememberCoroutineScope()
 
                     ProgressScreen(

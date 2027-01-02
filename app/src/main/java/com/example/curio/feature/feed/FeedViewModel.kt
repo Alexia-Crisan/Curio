@@ -220,7 +220,12 @@ class FeedViewModel(
     fun onPageSettled(index: Int) {
         val s = _state.value as? FeedUiState.Ready ?: return
         if (s.readOnly || !isLive) return
-        val item = s.items.getOrNull(index) ?: return
+        val item = s.items.getOrNull(index)
+        if (item == null) {
+            // The end card: the time spent on it must not count for the last card.
+            endTracking()
+            return
+        }
         val tr = tracker?.takeIf { trackerDate == s.date } ?: DwellTracker(s.date).also { tracker = it; trackerDate = s.date }
         touches.offerAll(tr.show(item.discovery.id, item.source, clock.millis()))
         startCheckpoints(tr)

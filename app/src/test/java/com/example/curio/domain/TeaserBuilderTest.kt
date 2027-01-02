@@ -49,14 +49,23 @@ class TeaserBuilderTest {
 
     @Test
     fun carriesTheNextVisit() {
-        val teaser = TeaserBuilder.forFeed(trees, "animals", DailyMode.GUIDED, D, zone)
+        val teaser = TeaserBuilder.forFeed(trees, "animals", DailyMode.SURPRISE, D, zone, todayTopicId = "t1")
         assertNotNull(teaser)
-        assertEquals(TreeTeaser.nextVisit(trees[0], DailyMode.GUIDED, D), teaser!!.next)
+        val expected = TreeTeaser.nextVisit(
+            trees[0], DailyMode.SURPRISE, D, previousTopicId = "t1", avoidRepeats = TopicConfig.SURPRISE_AVOIDS_YESTERDAY,
+        )
+        assertNotNull(expected)
+        assertEquals(expected, teaser!!.next)
+    }
+
+    @Test
+    fun guidedModePromisesNoNextTopic() {
+        assertNull(TeaserBuilder.forFeed(trees, "animals", DailyMode.GUIDED, D, zone)!!.next)
     }
 
     @Test
     fun hasContentWhenOnlyTheNextVisitExists() {
-        val teaser = TeaserBuilder.forFeed(trees, "animals", DailyMode.GUIDED, D, zone)
+        val teaser = TeaserBuilder.forFeed(trees, "animals", DailyMode.SURPRISE, D, zone)
         assertNotNull(teaser)
         assertTrue(teaser!!.hasContent)
     }

@@ -161,7 +161,9 @@ fun FeedScreen(
                     }
                     is FeedUiState.Ready -> {
                         key(s.date, s.topicId) {
-                            val pagerState = rememberPagerState(pageCount = { s.items.size })
+                            val hasEndCard = !s.readOnly
+                            val pagerState = rememberPagerState(pageCount = { s.items.size + if (hasEndCard) 1 else 0 })
+                            val teaser by viewModel.teaser.collectAsStateWithLifecycle()
                             val bonusCapText = stringResource(R.string.feed_bonus_cap)
                             val bonusNothingText = stringResource(R.string.feed_bonus_nothing)
                             LaunchedEffect(pagerState.settledPage, s.items) {
@@ -197,6 +199,9 @@ fun FeedScreen(
                                     viewModel.onDetailOpened(id)
                                     onOpenDetail(id)
                                 },
+                                endCard = {
+                                    EndCard(teaser = teaser, topicTitleOf = viewModel::topicTitle, onOpenProgress = onOpenProgress)
+                                },
                             )
                         }
                     }
@@ -229,6 +234,8 @@ fun FeedScreen(
     }
 }
 
+private const val END_CARD_KEY = "end-card"
+
 @Composable
 private fun FeedPager(
     items: List<FeedItem>,
@@ -240,10 +247,15 @@ private fun FeedPager(
     tilt: Flow<TiltState>,
     useGyroscope: Boolean,
     onOpenDetail: (String) -> Unit = {},
+    endCard: @Composable () -> Unit = {},
 ) {
     Box(Modifier.fillMaxSize()) {
-        VerticalPager(state = pagerState, key = { items[it].discovery.id }) { page ->
-            val item = items[page]
+        VerticalPager(state = pagerState, key = { items.getOrNull(it)?.discovery?.id ?: END_CARD_KEY }) { page ->
+            val item = items.getOrNull(page)
+            if (item == null) {
+                endCard()
+                return@VerticalPager
+            }
             val d = item.discovery
             val isSaved = d.id in savedIds
             val card: @Composable (Discovery) -> Unit = { shown ->
@@ -331,11 +343,14 @@ internal fun SegmentedProgress(
     val count = items.size
     val current = currentIndex.coerceIn(0, (count - 1).coerceAtLeast(0))
     val currentItem = items.getOrNull(current)
-    val isBonus = currentItem?.kind == FeedItemKind.BONUS
-
-    val cdRes = if (isBonus) R.string.feed_bonus_progress_accessibility else R.string.feed_progress_accessibility
-    val cdArgs = if (isBonus) arrayOf(current - 5, 3) else arrayOf(current + 1, 6)
-    val cd = stringResource(cdRes, *cdArgs)
+    val cd = when (currentItem?.kind) {
+        FeedItemKind.REVIEW -> stringResource(R.string.feed_review_progress_accessibility)
+        FeedItemKind.BONUS -> {
+            val number = items.take(current + 1).count { it.kind == FeedItemKind.BONUS }
+            stringResource(R.string.feed_bonus_progress_accessibility, number, 3)
+        }
+        else -> stringResource(R.string.feed_progress_accessibility, current + 1, 6)
+    }
 
     Column(
         modifier = modifier

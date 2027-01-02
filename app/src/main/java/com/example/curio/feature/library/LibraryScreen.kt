@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.curio.R
 import com.example.curio.domain.AccentContrast
+import com.example.curio.domain.ContentType
 import com.example.curio.domain.Discovery
 import com.example.curio.ui.displayTitle
 import java.time.LocalDate
@@ -78,7 +79,7 @@ fun LibraryScreen(
         ) {
             val tabs = listOf(
                 "${stringResource(R.string.progress_saved)} (${savedCards.size})",
-                stringResource(R.string.history_today),
+                stringResource(R.string.library_history),
             )
             tabs.forEachIndexed { i, tab ->
                 Box(
@@ -135,7 +136,7 @@ private fun SavedList(savedCards: List<Discovery>, notes: Map<String, String>, o
             ) {
                 Column(Modifier.padding(20.dp)) {
                     Text(
-                        text = card.type.name,
+                        text = typeLabel(card.type),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color.White.copy(alpha = 0.9f),
                     )
@@ -161,6 +162,17 @@ private fun SavedList(savedCards: List<Discovery>, notes: Map<String, String>, o
         }
     }
 }
+
+@Composable
+private fun typeLabel(type: ContentType): String = stringResource(
+    when (type) {
+        ContentType.ARTICLE -> R.string.card_label_mini_article
+        ContentType.QUIZ -> R.string.card_label_test_yourself
+        ContentType.IMAGE -> R.string.card_label_image_discovery
+        ContentType.VIDEO -> R.string.card_label_video_discovery
+        else -> R.string.card_label_did_you_know
+    },
+)
 
 @Composable
 private fun HistoryList(days: List<HistoryDay>, onCardClick: (String) -> Unit) {
