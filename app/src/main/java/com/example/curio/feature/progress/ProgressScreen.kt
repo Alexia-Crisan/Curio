@@ -57,7 +57,7 @@ import java.time.format.FormatStyle
 @Composable
 fun ProgressScreen(
     treeUiState: TreeUiState = TreeUiState(),
-    badgeSummary: BadgeSummary = BadgeSummary(0, 7, false),
+    badgeSummary: BadgeSummary = BadgeSummary(0, 12, false),
     onOpenAchievements: () -> Unit = {},
     onSelectTheme: (String) -> Unit = {},
     onToggleTopicExpanded: (String) -> Unit = {},

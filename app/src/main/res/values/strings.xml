@@ -92,7 +92,7 @@
     <string name="onboarding_start">Începe</string>
     <string name="theme_coming_soon">În curând</string>
     <string name="mode_guided">Ghidat</string>
-    <string name="mode_guided_desc">Un topic nou în fiecare zi, într-o ordine fixă.</string>
+    <string name="mode_guided_desc">Un topic nou în fiecare zi, ales după ce ai citit și ai salvat.</string>
     <string name="mode_choose">Alegi tu</string>
     <string name="mode_choose_desc">Alegi tu topicul în fiecare zi.</string>
     <string name="mode_surprise">Surpriză</string>
@@ -157,6 +157,7 @@
 
     <string name="library_saved_empty">Nu există încă descoperiri salvate.\nApasă pe pictograma inimă de pe orice card pentru a-l salva!</string>
     <string name="library_history_empty">Nimic vizualizat încă.</string>
+    <string name="library_history">Istoric</string>
     <string name="history_today">Azi</string>
     <string name="history_yesterday">Ieri</string>
 
@@ -253,6 +254,8 @@
     <string name="day_complete_open_progress">Vezi progresul</string>
     <string name="day_complete_continue">Continuă</string>
     <string name="day_complete_chip">✓ Zi completă</string>
+    <string name="end_card_title">Gata pentru azi</string>
+    <string name="end_card_body">Acesta a fost ultimul card de azi. Ne vedem mâine.</string>
     <plurals name="day_streak">
         <item quantity="one">⭐ %d zi consecutivă</item>
         <item quantity="few">⭐ %d zile consecutive</item>
@@ -318,6 +321,7 @@
     <string name="forum_error_timeout">Timpul a expirat. Încearcă din nou.</string>
     <string name="feed_progress_accessibility">Cardul %1$d din %2$d</string>
     <string name="feed_bonus_progress_accessibility">Bonus %1$d din %2$d</string>
+    <string name="feed_review_progress_accessibility">Recapitulare</string>
     <plurals name="reason_interest_saved">
         <item quantity="one">Ales pentru tine: ai salvat un card despre %2$s</item>
         <item quantity="other">Ales pentru tine: ai salvat %1$d carduri despre %2$s</item>

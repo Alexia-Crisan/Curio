@@ -93,7 +93,7 @@ object TeaserBuilder {
             leavesToday = today.newLeafCount,
             stageChangedToday = today.stageChanged,
             stageNow = tree.stage,
-            next = TreeTeaser.nextVisit(
+            next = if (mode == DailyMode.GUIDED) null else TreeTeaser.nextVisit(
                 tree = tree,
                 mode = mode,
                 after = date,

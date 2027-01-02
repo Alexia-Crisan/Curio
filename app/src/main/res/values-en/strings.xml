@@ -93,7 +93,7 @@
     <string name="onboarding_start">Start</string>
     <string name="theme_coming_soon">Coming soon</string>
     <string name="mode_guided">Guided</string>
-    <string name="mode_guided_desc">A new topic every day, in a fixed order.</string>
+    <string name="mode_guided_desc">A new topic every day, picked from what you read and saved.</string>
     <string name="mode_choose">Choose</string>
     <string name="mode_choose_desc">You pick the topic each day.</string>
     <string name="mode_surprise">Surprise</string>
@@ -158,6 +158,7 @@
 
     <string name="library_saved_empty">No saved discoveries yet.\nTap the heart icon on any feed card to bookmark it!</string>
     <string name="library_history_empty">Nothing viewed yet.</string>
+    <string name="library_history">History</string>
     <string name="history_today">Today</string>
     <string name="history_yesterday">Yesterday</string>
 
@@ -253,6 +254,8 @@
     <string name="day_complete_open_progress">See progress</string>
     <string name="day_complete_continue">Keep going</string>
     <string name="day_complete_chip">✓ Day complete</string>
+    <string name="end_card_title">That is all for today</string>
+    <string name="end_card_body">This was the last card of the day. See you tomorrow.</string>
     <plurals name="day_streak">
         <item quantity="one">⭐ %d day in a row</item>
         <item quantity="other">⭐ %d days in a row</item>
@@ -310,6 +313,7 @@
     <string name="forum_error_timeout">Operation timed out. Try again.</string>
     <string name="feed_progress_accessibility">Card %1$d of %2$d</string>
     <string name="feed_bonus_progress_accessibility">Bonus %1$d of %2$d</string>
+    <string name="feed_review_progress_accessibility">Review</string>
     <plurals name="reason_interest_saved">
         <item quantity="one">Picked for you: you saved a card about %2$s</item>
         <item quantity="other">Picked for you: you saved %1$d cards about %2$s</item>

@@ -1,6 +1,7 @@
 package com.example.curio.feature.settings
 
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
@@ -109,6 +110,18 @@ class SettingsViewModelTest {
         assertFalse(vm.ui.value.resetDialogVisible)
         assertFalse(vm.ui.value.resetting)
         assertEquals(listOf(SettingsEvent.ResetDone), events)
+    }
+
+    @Test
+    fun aMessageIsShownOnlyOnce() = runTest {
+        vm.onResetRequested()
+        vm.onResetConfirmed()
+        assertEquals(SettingsEvent.ResetDone, vm.events.first())
+
+        val later = mutableListOf<SettingsEvent>()
+        backgroundScope.launch { vm.events.toList(later) }
+        yield()
+        assertTrue(later.isEmpty())
     }
 
     @Test

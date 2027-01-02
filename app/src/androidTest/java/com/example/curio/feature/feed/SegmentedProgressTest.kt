@@ -59,4 +59,25 @@ class SegmentedProgressTest {
 
         rule.onNodeWithContentDescription(expectedCd).assertExists()
     }
+
+    private fun item(id: String, kind: FeedItemKind) =
+        FeedItem(Discovery(id, "t1", "theme", ContentType.FACT, id, null, null, null, dummySource), kind)
+
+    @Test
+    fun aBonusAfterAReviewCardIsStillTheFirstBonus() {
+        val items = (0..5).map { item("d$it", FeedItemKind.REGULAR) } + item("r", FeedItemKind.REVIEW) + item("b", FeedItemKind.BONUS)
+        rule.setContent {
+            CurioTheme { SegmentedProgress(items = items, currentIndex = 7, complete = false) }
+        }
+        rule.onNodeWithContentDescription(ctx.getString(R.string.feed_bonus_progress_accessibility, 1, 3)).assertExists()
+    }
+
+    @Test
+    fun theReviewCardIsAnnouncedAsReview() {
+        val items = (0..5).map { item("d$it", FeedItemKind.REGULAR) } + item("r", FeedItemKind.REVIEW)
+        rule.setContent {
+            CurioTheme { SegmentedProgress(items = items, currentIndex = 6, complete = false) }
+        }
+        rule.onNodeWithContentDescription(ctx.getString(R.string.feed_review_progress_accessibility)).assertExists()
+    }
 }

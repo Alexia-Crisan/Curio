@@ -3,13 +3,13 @@ package com.example.curio.feature.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import com.example.curio.domain.DailyMode
@@ -39,8 +39,8 @@ class SettingsViewModel(
     private val dialogVisible = MutableStateFlow(false)
     private val resetting = MutableStateFlow(false)
 
-    private val _events = MutableSharedFlow<SettingsEvent>(replay = 4)
-    val events: SharedFlow<SettingsEvent> = _events.asSharedFlow()
+    private val _events = Channel<SettingsEvent>(Channel.BUFFERED)
+    val events: Flow<SettingsEvent> = _events.receiveAsFlow()
 
     val ui: StateFlow<SettingsUi> =
         combine(store.observe(), dialogVisible, resetting) { settings, dialog, busy ->
@@ -77,11 +77,11 @@ class SettingsViewModel(
         viewModelScope.launch {
             try {
                 resetter.resetAll()
-                _events.emit(SettingsEvent.ResetDone)
+                _events.send(SettingsEvent.ResetDone)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _events.emit(SettingsEvent.ResetFailed)
+                _events.send(SettingsEvent.ResetFailed)
             } finally {
                 resetting.value = false
             }
